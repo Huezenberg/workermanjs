@@ -13,6 +13,26 @@ export default {
     const u = localStorage.getItem('user')
     userStore.migrate(u)
 
+    // Desktop app hand-off: ?import=<relative json url> loads an empire exported by
+    // bdo-empire (same as Settings > Import), then drops the parameter from the URL.
+    const params = new URLSearchParams(window.location.search)
+    const importUrl = params.get('import')
+    if (importUrl && !/^[a-z]+:|^\/\//i.test(importUrl)) {
+      try {
+        const json = await (await fetch(importUrl)).json()
+        if ('effectivePrices' in json) delete json.effectivePrices
+        userStore.$patch(json)
+        localStorage.setItem('user', JSON.stringify(userStore.$state))
+        console.log('imported empire from', importUrl)
+      }
+      catch (error) {
+        console.warn('empire import failed', importUrl, error)
+      }
+      params.delete('import')
+      const rest = params.toString()
+      window.history.replaceState(null, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash)
+    }
+
     const mapStore = useMapStore()
     const p = localStorage.getItem('map')
     mapStore.$patch(JSON.parse(p))
