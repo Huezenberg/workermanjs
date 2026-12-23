@@ -18,6 +18,7 @@ export const useUserStore = defineStore({
     
     lodgingP2W: {},
     storageP2W: {},
+    plannedNodes: [],  // nodes chosen by bdo-empire, see routingPlanned
     storageVP: false,
     storagePersonal: {},
     lodgingTaken: {},

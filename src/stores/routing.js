@@ -39,40 +39,10 @@ export const useRoutingStore = defineStore({
       }
       return currentSolution
     },
-  },
 
-  getters: {
- 
-    routing(state) {
-      const userStore = useUserStore()
-      return userStore.wasmRouting ? state.routingWasm : state.routingOld
-    },
-
-    routingWasm(state) {
-      // wasm routing (by thell)
-      // simultaneous but in configurable order
-      const ret = {
-        autotakenNodes: new Set(),
-        autotakenNodesCP: 0,
-        autotakenWorkerNodes: new Set(),
-        autotakenWorkerNodesCP: 0,
-        autotakenGrindNodes: new Set(),
-        autotakenGrindNodesCP: 0,
-        autotakenWagonNodes: new Set(),
-        autotakenWagonNodesCP: 0,
-        linkColors: {},
-        pzWsJobs: {
-          pz: {},
-          ws: [],
-          map: [],
-          nodeUsedbyJob: {},
-        }
-      }
-
+    collectRoutees() {
       const gameStore = useGameStore()
-      if (!gameStore.ready) return ret
       const userStore = useUserStore()
-
       const firstUniques = new Set() // wasm router wants first arg to be unique
       const terminalPairs = []  // input of wasm noderouter
       const routees = [] // a routee can be either a grind node, a worker (pz/ws) or a wagon
@@ -128,30 +98,13 @@ export const useRoutingStore = defineStore({
         }
       }
 
-      let activatedNodes = []
-      if (terminalPairs.length > 0) {
-        const startTime = performance.now()
+      return { routees, terminalPairs }
+    },
 
-        const [list1, cost1] = gameStore.wasmRouter.solveForTerminalPairs(terminalPairs)
-        if (userStore.wasm.tryMoreFrontierRings) {
-          gameStore.wasmRouter.setOption("max_frontier_rings", "5")
-          const [list2, cost2] = gameStore.wasmRouter.solveForTerminalPairs(terminalPairs)
-          gameStore.wasmRouter.setOption("max_frontier_rings", "3")
-          activatedNodes = cost1 <= cost2 ? list1 : list2
-        }
-        else {
-          activatedNodes = list1
-        }
-
-        //console.log('terminalPairs for wasmRouter', terminalPairs)
-        const took = performance.now() - startTime
-        //console.log('wasm input', terminalPairs)
-        //console.log('wasm output', activatedNodes)
-        console.log('wasm took', took.toFixed(2), 'ms')
-      }
-
-      activatedNodes = this.applyWasmWorkarounds(activatedNodes, terminalPairs)
-
+    // routes of all routees using only `activatedNodes`, added to an empty routing `ret`
+    routeOver(activatedNodes, routees, ret) {
+      const gameStore = useGameStore()
+      const userStore = useUserStore()
       const routeInfos = {}
       const paidNodes = new Set()
 
@@ -276,6 +229,116 @@ export const useRoutingStore = defineStore({
       })
 
       return ret
+    },
+  },
+
+  getters: {
+ 
+    routing(state) {
+      const userStore = useUserStore()
+      const usual = userStore.wasmRouting ? state.routingWasm : state.routingOld
+      const planned = state.routingPlanned
+      return planned && planned.autotakenNodesCP <= usual.autotakenNodesCP ? planned : usual
+    },
+
+    routingPlanned(state) {
+      // an imported empire (bdo-empire) brings the nodes its optimizer chose for all workers at
+      // once, which cost less than routes found one by one. Jobs added later are connected to
+      // them by the cheapest way, and nodes that no job uses anymore are not taken.
+      const gameStore = useGameStore()
+      const userStore = useUserStore()
+      if (!gameStore.ready || !userStore.plannedNodes?.length) return null
+
+      const { routees } = this.collectRoutees()
+      const nodes = new Set(userStore.plannedNodes.filter(nk => nk in gameStore.nodes))
+      for (const routee of routees) {
+        let path
+        if (routee.type == 'grind' || routee.type == 'ancado') {
+          const from = routee.type == 'grind' ? Number(routee.nk) : 1343
+          const towns = gameStore.dijkstraNearestTowns(from, 4, nodes, false, true)
+          path = towns.sort((a, b) => a[1] - b[1])[0]?.[2]
+        }
+        else if (routee.type == 'worker') {
+          path = gameStore.dijkstraPath(routee.nk, routee.tnk, nodes)[0]
+        }
+        else {
+          path = gameStore.dijkstraPath(routee.destination, routee.origin, nodes)[0]
+        }
+        if (!path) return null
+        path.forEach(nk => nodes.add(Number(nk)))
+      }
+
+      return this.routeOver([...nodes], routees, {
+        autotakenNodes: new Set(),
+        autotakenNodesCP: 0,
+        autotakenWorkerNodes: new Set(),
+        autotakenWorkerNodesCP: 0,
+        autotakenGrindNodes: new Set(),
+        autotakenGrindNodesCP: 0,
+        autotakenWagonNodes: new Set(),
+        autotakenWagonNodesCP: 0,
+        linkColors: {},
+        pzWsJobs: {
+          pz: {},
+          ws: [],
+          map: [],
+          nodeUsedbyJob: {},
+        }
+      })
+    },
+
+    routingWasm(state) {
+      // wasm routing (by thell)
+      // simultaneous but in configurable order
+      const ret = {
+        autotakenNodes: new Set(),
+        autotakenNodesCP: 0,
+        autotakenWorkerNodes: new Set(),
+        autotakenWorkerNodesCP: 0,
+        autotakenGrindNodes: new Set(),
+        autotakenGrindNodesCP: 0,
+        autotakenWagonNodes: new Set(),
+        autotakenWagonNodesCP: 0,
+        linkColors: {},
+        pzWsJobs: {
+          pz: {},
+          ws: [],
+          map: [],
+          nodeUsedbyJob: {},
+        }
+      }
+
+      const gameStore = useGameStore()
+      if (!gameStore.ready) return ret
+      const userStore = useUserStore()
+
+      const { routees, terminalPairs } = this.collectRoutees()
+
+      let activatedNodes = []
+      if (terminalPairs.length > 0) {
+        const startTime = performance.now()
+
+        const [list1, cost1] = gameStore.wasmRouter.solveForTerminalPairs(terminalPairs)
+        if (userStore.wasm.tryMoreFrontierRings) {
+          gameStore.wasmRouter.setOption("max_frontier_rings", "5")
+          const [list2, cost2] = gameStore.wasmRouter.solveForTerminalPairs(terminalPairs)
+          gameStore.wasmRouter.setOption("max_frontier_rings", "3")
+          activatedNodes = cost1 <= cost2 ? list1 : list2
+        }
+        else {
+          activatedNodes = list1
+        }
+
+        //console.log('terminalPairs for wasmRouter', terminalPairs)
+        const took = performance.now() - startTime
+        //console.log('wasm input', terminalPairs)
+        //console.log('wasm output', activatedNodes)
+        console.log('wasm took', took.toFixed(2), 'ms')
+      }
+
+      activatedNodes = this.applyWasmWorkarounds(activatedNodes, terminalPairs)
+
+      return this.routeOver(activatedNodes, routees, ret)
     },
 
     routingOld(state) {
