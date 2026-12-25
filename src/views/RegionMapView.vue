@@ -318,9 +318,9 @@ export default {
         x: {{ hoverx }} y: {{ -hovery }}
         <div>
           <input type="radio" id="sr" value="R" v-model="currentLayer" />
-          <label for="sr">Regions</label>
+          <label for="sr">Regiões</label>
           <input type="radio" id="srg" value="RG" v-model="currentLayer" />
-          <label for="srg">RegionGroups</label>
+          <label for="srg">Grupos de regiões</label>
         </div>
       </div>
       

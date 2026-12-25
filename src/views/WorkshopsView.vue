@@ -92,20 +92,20 @@ export default {
 <template>
   <main>
     <div id="toptext">
-      Region:
+      Região:
       <select v-model="filterTown">
-        <option v-for="tk in towns" :value="tk">{{ (tk>=0 ? gameStore.uloc.town[tk] : 'any') }}</option>
+        <option v-for="tk in towns" :value="tk">{{ (tk>=0 ? gameStore.uloc.town[tk] : 'qualquer') }}</option>
       </select>
 
-      Usage:
+      Uso:
       <select v-model="filterUsage">
-        <option v-for="u in usages" :value="u">{{ u>=0 ? gameStore.uloc.housetype[u] + ' ' + u : 'any'}}</option>
+        <option v-for="u in usages" :value="u">{{ u>=0 ? gameStore.uloc.housetype[u] + ' ' + u : 'qualquer'}}</option>
       </select>
 
       <details v-if="filterUsage != -1">
-        <summary>{{ craftableCount }} craftables, {{ stackableCount }} stackable</summary>
+        <summary>{{ craftableCount }} itens fabricáveis, {{ stackableCount }} empilhável</summary>
         <div v-for="crafts, n in this.houseCrafts[filterUsage].groups">
-          level {{ n+1 }}:
+          nível {{ n+1 }}:
             <table>
             <tr v-for="craft in crafts">
               <template v-for="ik in this.gameStore.craftOutputs[craft]">
@@ -121,18 +121,18 @@ export default {
 
     <table>
     <tr>
-      <th>town</th>
+      <th>cidade</th>
       <th>node</th>
-      <th>name</th>
-      <th>CP (with chain)</th>
-      <th>usage/level</th>
+      <th>nome</th>
+      <th>CP (com a sequência)</th>
+      <th>uso/nível</th>
     </tr>
     <template v-for="v, k in houses">
       <tr v-if="(filterTown == -1 || v.affTown == filterTown) && (filterUsage == -1 || filterUsage in v.CraftList)">
         <td>{{ v.affTown }}</td>
         <td>{{ v.parentNode }}</td>
         <td>
-          <a :href="'https://bdocodex.com/us/npc/'+v.key">{{ gameStore.uloc.char[v.key] }}</a>
+          <a :href="'https://bdocodex.com/pt/npc/'+v.key">{{ gameStore.uloc.char[v.key] }}</a>
         </td>
         <td>{{ v.CP }} ({{ v.CPfull }})</td>
         <td>

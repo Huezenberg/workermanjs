@@ -155,27 +155,22 @@ export default {
   <main>
     <div id="toptext">
       <p>
-        Profits here are calculated using average level 40 stats for artisan workers 
-        at corresponding town (papu/dokkebi/etc), with only one skill (+5🔨). 
-        Home page has more tiers, levels, and skills.
+        Os lucros aqui usam os atributos médios de trabalhadores artesãos de nível 40 da cidade (papu, dokebi etc.), com só uma habilidade (+5🔨). O Início tem mais graus, níveis e habilidades.
       </p>
       <p>
-        Note that CP costs shown here are independent for each node. In practice however,
-        multiple resource nodes can reuse the same town connection, resulting in higher combined $/CP.
+        O CP mostrado aqui é separado para cada node. Na prática, vários nodes de recurso podem usar a mesma ligação até a cidade, e o $/CP do conjunto fica maior.
       </p>
       <p>
-        For example, taking both Shakatu Fig nodes should not be 3+3 but 3+1 CP. 
-        Use Home page instead of Plantzones to take into account connection reuse (and also lodging/storage costs).
+        Por exemplo, pegar os dois nodes de Figo de Shakatu não custa 3+3, e sim 3+1 CP. Use o Início em vez desta página para contar as ligações reaproveitadas (e também os custos de alojamento e armazém).
       </p>
       <p>
-        Don't forget to set up your server and prices on Settings page and maybe take a look at Resources as well.
-        👺=goblin, 👨=human, 🐢=giant, hover for more info
+        Não esqueça de escolher o servidor e os preços em Configurações, e veja também a página Recursos. 👺=goblin, 👨=humano, 🐢=gigante. Passe o mouse para saber mais
       </p>
-      Only show entries with best town = 
+      Só mostrar os que têm como melhor cidade = 
       <select v-model="filterTown">
-        <option v-for="tnk in townsFilter" :value="tnk">{{ tnk>=0 ? gameStore.nodeName(tnk) : 'any'}}</option>
+        <option v-for="tnk in townsFilter" :value="tnk">{{ tnk>=0 ? gameStore.nodeName(tnk) : 'qualquer'}}</option>
       </select>
-      hide taken <input type="checkbox" v-model="hideTaken">
+      esconder ocupados <input type="checkbox" v-model="hideTaken">
     </div>
 
     <div class="scroll">
@@ -183,37 +178,34 @@ export default {
         <thead>
           <tr>
             <th rowspan="2">Node</th>
-            <th colspan="3">cycle drops <span class="fss">[<input type="checkbox" v-model="showGiantValues"> as giant]</span></th>
-            <th colspan="3">best town</th>
-            <th colspan="2">best worker</th>
-            <th rowspan="2">workload</th>
-            <th colspan="3">daily</th>
+            <th colspan="3">drops por ciclo <span class="fss">[<input type="checkbox" v-model="showGiantValues"> como gigante]</span></th>
+            <th colspan="3">melhor cidade</th>
+            <th colspan="2">melhor trabalhador</th>
+            <th rowspan="2">carga de trabalho</th>
+            <th colspan="3">por dia</th>
             <th rowspan="2" v-if="userStore.workedPlantzones.size">
-              <abbr class="tooltip nound" title="assigned on Home page?
-  (hover for details)
-  'X% better' does not consider:
-  - worker stats
-  - worker skills
-  - connection reuse
-  - lodging and storage">🏠</abbr>
+              <abbr class="tooltip nound" title="enviado no Início? (passe o mouse para ver detalhes)
+'X% melhor' não considera:
+- atributos do trabalhador
+- habilidades do trabalhador
+- ligações reaproveitadas
+- alojamento e armazém">🏠</abbr>
             </th>
           </tr>
           <tr>
             <!--Node-->
-            <th class="rowspanned colspanned">unlucky</th>
+            <th class="rowspanned colspanned">sem sorte</th>
             <th class="colspanned">
-              lucky
-              <abbr title="you always get unlucky items;
-  these are ADDITIONAL, with
-    chance equal to luck stat" class="tooltip">ℹ</abbr>
+              com sorte
+              <abbr title="os itens sem sorte vêm sempre; estes são EXTRAS, com chance igual ao atributo sorte" class="tooltip">ℹ</abbr>
             </th>
-            <th class="colspanned">$ value</th>
-            <th class="colspanned">name</th>
-            <th class="colspanned">walk</th>
+            <th class="colspanned"> valor em $</th>
+            <th class="colspanned">nome</th>
+            <th class="colspanned">distância</th>
             <th class="colspanned">CP</th>
-            <th class="colspanned">type</th>
-            <th class="colspanned">wspd</th>
-            <th class="colspanned">cycles</th>
+            <th class="colspanned">tipo</th>
+            <th class="colspanned">vel. trab.</th>
+            <th class="colspanned">ciclos</th>
             <th class="colspanned">M$</th>
             <th class="colspanned">M$/CP</th>
             <!--taken-->

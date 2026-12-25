@@ -117,14 +117,14 @@ export default {
     <select :value="me.kind" @change="morph($event)">
       <option>Normal</option>
       <option>Triangular</option>
-      <option>Uniform</option>
-      <option>Gamma</option>
+      <option>Uniforme</option>
+      <option>Gama</option>
       <option>Lognormal</option>
     </select>
   </td>
   <component :is="componentName" v-model:me="me" />
   <td>
-    <button @click="$emit('delete')">delete</button>
+    <button @click="$emit('delete')">apagar</button>
   </td>
 
 </template>

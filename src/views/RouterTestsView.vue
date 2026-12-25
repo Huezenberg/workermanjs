@@ -370,33 +370,32 @@ export default {
 <template>
   <main>
     <div id="content">
-      <input type="checkbox" v-model="retry_until_red"> retry until first fail 
-      up to <input type="number" class="w5em" v-model.number="max_ms">ms
+      <input type="checkbox" v-model="retry_until_red"> repetir até a primeira falha, por no máximo <input type="number" class="w5em" v-model.number="max_ms">ms
       <template v-if="retry_until_red">
-        ({{ green_retries }}✔️ ignored)
+        ({{ green_retries }}✔️ ignorados)
       </template>
 
       <div class="column-container">
 
         <div class="column">
           <h3>
-            Random town-plantzone pairs
-            <abbr class="tooltip" title="completely random, including on the other side of the map">ℹ</abbr>
+            Pares aleatórios de cidade e node
+            <abbr class="tooltip" title="totalmente aleatórios, até do outro lado do mapa">ℹ</abbr>
           </h3>
-          Pairs <input 
+          Pares <input 
             type="range"
             v-model.number="rtp_pair_count" 
             min="1"
             max="80"
           > {{ rtp_pair_count }}<br/>
-          <button @click="run_rtp">run</button>
+          <button @click="run_rtp">rodar</button>
           <table>
             <thead>
               <tr>
-                <td>old</td>
+                <td>antigo</td>
                 <td>wasm</td>
                 <td>≥</td>
-                <td>details</td>
+                <td>detalhes</td>
               </tr>
             </thead>
             <tbody>
@@ -414,7 +413,7 @@ export default {
                   <details>
                     <summary>{{ r.testcase.label }}</summary>
                     <pre>{{ r.testcase.str }}</pre>
-                    old {{ [...r.resultOld.autotakenNodes] }}<br/>
+                    antigo {{ [...r.resultOld.autotakenNodes] }}<br/>
                     wasm {{ r.resultWasm.autotakenNodes }}
                   </details>
                 </td>
@@ -426,29 +425,29 @@ export default {
 
         <div class="column">
           <h3>
-            Realistic
-            <abbr class="tooltip" title="plantzones tend to be near hometowns (~sqrt of steps)">ℹ</abbr>
+            Realista
+            <abbr class="tooltip" title="os nodes ficam perto das cidades (~raiz quadrada dos passos)">ℹ</abbr>
           </h3>
-          Pairs <input 
+          Pares <input 
             type="range"
             v-model.number="real_pair_count" 
             min="1"
             max="80"
           > {{ real_pair_count }}<br/>
-          Steps <input 
+          Passos <input 
             type="range"
             v-model.number="real_steps" 
             min="1"
             max="80"
           > {{ real_steps }}<br/>
-          <button @click="run_real">run</button>
+          <button @click="run_real">rodar</button>
           <table>
             <thead>
               <tr>
-                <td>old</td>
+                <td>antigo</td>
                 <td>wasm</td>
                 <td>≥</td>
-                <td>details</td>
+                <td>detalhes</td>
               </tr>
             </thead>
             <tbody>
@@ -466,7 +465,7 @@ export default {
                   <details>
                     <summary>{{ r.testcase.label }}</summary>
                     <pre>{{ r.testcase.str }}</pre>
-                    old {{ [...r.resultOld.autotakenNodes] }}
+                    antigo {{ [...r.resultOld.autotakenNodes] }}
                     wasm {{ r.resultWasm.autotakenNodes }}
                   </details>
                 </td>

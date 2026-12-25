@@ -8,127 +8,110 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
   <!--<NodeMapTest />-->
 
   <div class="about">
-    <h2>Q&A</h2>
+    <h2>Perguntas e respostas</h2>
     <QnaItem>
       <template #q>
-        What is the purpose of this project?
+        Para que serve este projeto?
       </template>
-      Optimize your <a href="https://discord.gg/xs6Bf9w5">#worker-empire</a> to bring more silver.
+      Otimize o seu <a href="https://discord.gg/xs6Bf9w5">#worker-empire</a> para trazer mais prata.
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        How to use?
+        Como usar?
       </template>
-      First of all go to <strong>Settings</strong>, select your server and tax. After that, two options are available:
+      Primeiro, vá em <strong>Configurações</strong> e escolha o servidor e o imposto. Depois, há dois caminhos:
       <ul>
-        <li>Quick and simple: do nothing and just look at <strong>Plantzones</strong> page - nodes at the top are good, nodes at the bottom are bad. Use Plantzones page if just starting out.</li>
+        <li>Rápido e simples: só olhe a página <strong>Nodes</strong>. Os nodes do topo são bons, os do fim são ruins. Use essa página se você está começando.</li>
         <li>
-          Personalized and nuanced: go to <strong>Home</strong> page, 
-          select a town on the map, hire a worker, send to whatever node gives highest efficiency, repeat
-          (OR select a plantzone on the map and <strong>hire+assign</strong> a worker with a single button).
-          Use Home page if you want to improve or rework an existing empire (check Empire pane in top left for useful stats).
+          Do seu jeito e com detalhes: vá ao <strong>Início</strong>, escolha uma cidade no mapa, contrate um trabalhador, envie para o node com a maior eficiência e repita (OU escolha um node no mapa e use <strong>contratar+enviar</strong>, que faz tudo com um botão). Use o Início para melhorar ou refazer um império que já existe (o painel Império, no canto superior esquerdo, tem números úteis).
         </li>
       </ul>
     </QnaItem>
     
     <QnaItem>
       <template #q>
-        Is there any video or guide?
+        Tem vídeo ou guia?
       </template>
-      <a href="https://youtu.be/EknUHU1Lvq0">Setup and Usage</a> by Yura, <a href="https://youtu.be/sEHK7cX4SIE">Best Workers Video</a> by Summer
+      <a href="https://youtu.be/EknUHU1Lvq0">Preparação e uso</a>, de Yura, e <a href="https://youtu.be/sEHK7cX4SIE">vídeo dos melhores trabalhadores</a>, de Summer
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        Any way to support?
+        Como apoiar o projeto?
       </template>
       <a href="https://www.buymeacoffee.com/shrddr">buymeacoffee</a>
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        How do i make an empire optimized for cooking/alchemy?
+        Como faço um império para culinária/alquimia?
       </template>
-      Only difference is you don't tax cooking/alchemy mats (mark as <strong class="notranslate">Keep</strong> in Settings).
-      You are still going to be recommended nodes that have nothing to do with cooking/alchemy. 
-      Just sell the output and use that silver to buy whatever you need.
-      If you want to completely avoid some item, go to Settings and put 0 as its <strong class="notranslate">Custom Value</strong>.
+      A única diferença é não descontar imposto dos materiais de culinária/alquimia (marque <strong class="notranslate">Guardar</strong> em Configurações). Você ainda vai receber sugestões de nodes que não têm nada a ver com culinária/alquimia. Venda o que vier deles e use a prata para comprar o que precisa. Para evitar um item de vez, vá em Configurações e ponha 0 no <strong class="notranslate">preço personalizado</strong>.
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        In send worker dialog, what does <strong class="notranslate">+efficiency</strong> column mean and why is it mostly negative for me?
+        Na janela de enviar trabalhador, o que significa a coluna <strong class="notranslate">+eficiência</strong> e por que ela é quase sempre negativa para mim?
       </template>
-      It shows the change in total efficiency (M$/day/CP) of the empire after starting this job with this worker. 
-      It being negative is good - means you already own all the best nodes, so remaining nodes reduce the current efficiency.
-      You want to spend all available CP anyway, so just select those that are least negative (= highest in list).
+      Ela mostra quanto muda a eficiência total (M$/dia/CP) do império depois de começar este trabalho com este trabalhador. Ser negativa é bom: quer dizer que você já tem os melhores nodes, e os que sobraram baixam a eficiência atual. Como você quer gastar todo o CP de qualquer jeito, escolha os menos negativos (= os primeiros da lista).
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        What is <strong class="notranslate">M$/day/CP</strong>?
+        O que é <strong class="notranslate">M$/dia/CP</strong>?
       </template>
-      M$ is a million silver. M$/day is silver profit per IRL day. [M$/day] / CP is silver profit per one CP spent. In all cases, higher is better.
+      M$ é um milhão de prata. M$/dia é o lucro em prata por dia real. [M$/dia] / CP é o lucro em prata por cada CP gasto. Em todos os casos, quanto maior, melhor.
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        What is <strong class="notranslate">efficiency</strong>?
-        Why in <strong class="notranslate">Empire > Best Untaken</strong> last column is called <strong class="notranslate">M$/day/CP</strong>, but in <strong class="notranslate">Worst Taken</strong> it's called <strong class="notranslate">efficiency</strong>? 
-        Why after taking the job its efficiency ends up being considerably less than M$/day/CP promised by Best Untaken?
+        O que é <strong class="notranslate">eficiência</strong>? Por que em <strong class="notranslate">Império > Melhores livres</strong> a última coluna se chama <strong class="notranslate">M$/dia/CP</strong>, mas em <strong class="notranslate">Piores em uso</strong> ela se chama <strong class="notranslate">eficiência</strong>? Por que, depois de pegar o trabalho, a eficiência fica bem menor que o M$/dia/CP prometido em Melhores livres?
       </template>
-      Best Untaken doesn't consider connection sharing and infrastructure sharing.<br/>
-      In Best Untaken, M$/day/CP of an untaken plantzone is just its M$/day divided by its CP cost.<br/>
-      For example, taking Keplan Quarry Mining brings 2.8M$/day and only costs 1CP (integer) = 2.8 <strong class="notranslate">M$/day/CP</strong>.<br/>
-      But after actually taking the Mining job, it starts sharing the node connection and town infrastructure with other jobs.<br/>
-      1CP for Mining plantzone + 0.35CP shared connection + 0.45CP in lodging and storage = 1.8CP (fractional); 2.8M$/day / 1.8CP = 1.5 <strong class="notranslate">efficiency</strong>.<br/>
-      Taking this job however reduces other Keplan jobs shared CP costs and raises their efficiency; this is hard to represent concisely in Best Untaken.
+      Melhores livres não considera as ligações nem as casas compartilhadas.<br/>
+      Em Melhores livres, o M$/dia/CP de um node livre é só o M$/dia dividido pelo custo em CP.<br/>
+      Por exemplo, a Mineração da Pedreira de Keplan rende 2.8M$/dia e custa só 1CP (inteiro) = 2.8 <strong class="notranslate">M$/dia/CP</strong>.<br/>
+      Mas, depois de pegar esse trabalho, ele passa a dividir a ligação do node e as casas da cidade com os outros.<br/>
+      1CP do node de Mineração + 0.35CP da ligação dividida + 0.45CP de alojamento e armazém = 1.8CP (fracionado); 2.8M$/dia / 1.8CP = 1.5 <strong class="notranslate">de eficiência</strong>.<br/>
+      Por outro lado, pegar esse trabalho reduz o custo dividido em CP dos outros trabalhos de Keplan e aumenta a eficiência deles. É difícil mostrar isso de forma curta em Melhores livres.
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        I checked the plantzones page X months ago and it showed best worker is Y and now shows Z, why?
+        Olhei a página Nodes há X meses e o melhor trabalhador era Y. Agora mostra Z, por quê?
       </template>
-      Because central market prices change over time.
+      Porque os preços do mercado central mudam com o tempo.
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        Why can't I use Ancado workers?
+        Por que não consigo usar os trabalhadores de Ancado?
       </template>
-      This is the only ingame town that requires connecting to some other town to be able to function properly. Workerman keeps this requirement but since you can't do arbitrary connections there's a checkbox in Ancado town config that does that for you
+      É a única cidade do jogo que precisa estar ligada a outra cidade para funcionar direito. O Workerman mantém essa regra. Como você não pode fazer ligações livres, há uma opção na configuração da cidade de Ancado que faz isso por você
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        What does <strong class="notranslate">wasm router</strong> checkbox do?
+        O que faz a opção <strong class="notranslate">caminhos por wasm</strong>?
       </template>
-      This is an experimental new way of connecting nodes, better than the old one in most cases.<br/>
-      <details><summary>By default (if not checked) you are using the old order-dependent routing which has the following limitations:</summary>
+      É um jeito novo e experimental de ligar os nodes, melhor que o antigo na maioria dos casos.<br/>
+      <details><summary>Sem essa opção marcada, vale o jeito antigo, que depende da ordem e tem estes limites:</summary>
         <div style="padding-left: 1em;">
           <QnaItem>
             <template #q>
-              Why are node connections so bad? When building path 
-              from town <strong class="notranslate">A</strong> 
-              to node <strong class="notranslate">B</strong>, 
-              it ignores the fact that there is already taken 
-              node <strong class="notranslate">C</strong> on the way.
+              Por que as ligações dos nodes são tão ruins? Ao fazer o caminho da cidade <strong class="notranslate">A</strong> 
+              até o node <strong class="notranslate">B</strong>, ele ignora que já existe o node <strong class="notranslate">C</strong> no meio do caminho.
             </template>
-            Connections are resolved in same order the jobs were given. 
-            The worker who received the job first doesn't know yet about all others, and builds connection in a beeline.
-            Each next worker sees and uses more and more connections made by previous workers in queue.
-            You can push the worker at <strong class="notranslate">B</strong> to the end of queue by restarting his job in workerman (press <strong class="notranslate">stop</strong> and assign again). 
-            His connection will then be built last, with full knowledge of previous connections including the one that activated <strong class="notranslate">C</strong>.
+            As ligações são feitas na mesma ordem em que os trabalhos foram dados. O primeiro trabalhador ainda não sabe dos outros e faz a ligação em linha reta. Cada um dos seguintes vê e usa mais ligações feitas pelos anteriores. Você pode mandar o trabalhador em <strong class="notranslate">B</strong> para o fim da fila reiniciando o trabalho dele no Workerman (aperte <strong class="notranslate">parar</strong> e envie de novo). A ligação dele será feita por último, já conhecendo as anteriores, inclusive a que ativou <strong class="notranslate">C</strong>.
           </QnaItem>
           <QnaItem>
             <template #q>
-              No matter how I change the order of jobs, I still can't achieve the optimal routing I have in mind.
+              Mesmo mudando a ordem dos trabalhos, não consigo o caminho ideal que imaginei.
             </template>
-            Cases like these<br/>
+            Casos como estes<br/>
             <img src="/data/images/steiner.png"><br/>
-            can't be routed optimally by old router, you'll get either B←A→C, A→B→C or A→C→B all costing 4 CP.<br/>
-            To get both B and C with 3 CP you need to mark S as <strong class="notranslate">zero-cost (invested for droprate)</strong>.
+            não são resolvidos da melhor forma pelo jeito antigo: você vai ter B←A→C, A→B→C ou A→C→B, todos com 4 CP.<br/>
+            Para ter B e C com 3 CP, marque S como <strong class="notranslate">custo zero (investido para a taxa de drop)</strong>.
           </QnaItem>
         </div>
       </details>
@@ -136,149 +119,145 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
 
     <QnaItem>
       <template #q>
-        How does the giant bonus work? Is it not just average goblin yield increased by 68.4%?
+        Como funciona o bônus do gigante? Não é só a produção média do goblin mais 68.4%?
       </template>
-      It is not, because of rounding down, which makes giants worse than expected. Low yield nodes are more affected by rounding, since <code>floor(1*1.684)=1</code>.
+      Não, por causa do arredondamento para baixo, que deixa os gigantes piores que o esperado. Os nodes de baixa produção sofrem mais com isso, porque <code>floor(1*1.684)=1</code>.
       <ul>
-        <li>yields of a specific item at a specific plantzone follow a <a href="https://en.wikipedia.org/wiki/Binomial_distribution">binomial</a> distribution with parameters <i>n</i> (number of rolls) and <i>p</i> (roll success chance)</li>
-          <ul><li>some of them were leaked at some point, some inferred by observation</li></ul>
-        <li>for goblins and humans, the <i>np</i> product is straight up the average yield per cycle 
+        <li>a produção de um item num node segue uma distribuição <a href="https://en.wikipedia.org/wiki/Binomial_distribution">binomial</a> com os parâmetros <i>n</i> (número de sorteios) e <i>p</i> (chance de sucesso do sorteio)</li>
+          <ul><li>alguns deles vazaram em algum momento, outros foram deduzidos por observação</li></ul>
+        <li>para goblins e humanos, o produto <i>np</i> é diretamente a produção média por ciclo 
           <ul>
-            <li>doesn't matter if it's 10 rolls with 0.8 chance each or 100 rolls with 0.08 chance each,
-            long term it will average out to 8 items per cycle</li>
+            <li>tanto faz se são 10 sorteios com 0.8 de chance ou 100 sorteios com 0.08: a longo prazo, a média será de 8 itens por ciclo</li>
           </ul>
         </li>
-        <li>for giants, it's more complicated:</li>
+        <li>para gigantes, é mais complicado:</li>
         <ul>
           <li>
-            <details><summary>build the distribution of non-giant yields and their chances (need at least a rough estimate of both <i>n</i> and <i>p</i>)</summary>
+            <details><summary>monte a distribuição da produção sem gigante e as chances dela (é preciso ter pelo menos uma estimativa de <i>n</i> e <i>p</i>)</summary>
               <img src="/data/images/yields_gob.webp">
             </details>
           </li>
           <li>
-            <details><summary>build the distribution of giant yields by keeping the same observations, but increase each integer yield 68.4% rounded down</summary>
+            <details><summary>monte a distribuição da produção do gigante com as mesmas observações, mas aumente cada valor inteiro em 68.4%, arredondando para baixo</summary>
               <img src="/data/images/yields_gia.webp">
             </details>
           </li>
-          <li>do a weighted sum back into average yield per cycle specifically for giants, which turns out less than 1.684<i>np</i>, but how much less depends on <i>n</i> and <i>p</i></li>
+          <li>faça a média ponderada para voltar à produção média por ciclo do gigante, que fica abaixo de 1.684<i>np</i>, e o quanto fica abaixo depende de <i>n</i> e <i>p</i></li>
         </ul>
       </ul>
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        What are stat ranks?
+        O que é a posição dos atributos?
       </template>
-      Worker stat consist of innate stats (those he was born with, always the same) and those gained through levelups (random in a range).<br/>
-      If levelup range for a given stat is 1.0-2.0, rolling 1.4 is 40% rank, and rolling 1.9 is 90% rank.<br/>
-      Rank 50% level 3 worker means 2 avg rolls (1.5+1.5=3.0), or one min roll and one max roll (1.0+2.0=3.0), or any combination of rolls giving 3.0 total stat increase.<br/>
-      Rank 100% level 40 worker means 39 max rolls in a row (2.0*39=78.0).<br/>
-      "+stat per level" skills are not accounted for when calculating rank, so you can potentially have >100% rank (by having >78.0 stat gained through levelups).
+      Os atributos do trabalhador têm uma parte inicial (de nascença, sempre igual) e uma parte ganha ao subir de nível (aleatória dentro de um intervalo).<br/>
+      Se o intervalo de um atributo por nível é 1.0-2.0, tirar 1.4 é posição 40%, e tirar 1.9 é posição 90%.<br/>
+      Posição 50% num trabalhador de nível 3 quer dizer 2 sorteios médios (1.5+1.5=3.0), ou um mínimo e um máximo (1.0+2.0=3.0), ou qualquer combinação que some 3.0.<br/>
+      Posição 100% num trabalhador de nível 40 quer dizer 39 sorteios máximos seguidos (2.0*39=78.0).<br/>
+      As habilidades de "+atributo por nível" não entram no cálculo da posição, então dá para passar de 100% (com mais de 78.0 ganhos ao subir de nível).
     </QnaItem>
 
     <QnaItem>
       <template #q>
-        Where does the drop data come from and how old?
+        De onde vêm os dados de drop e de quando são?
       </template>
-      1. Unlucky drops up to Eternal Winter: from an anonymous source somewhere on the internet,
-      timestamped late 2021. I checked ~50 top profit nodes ingame and they matched, so the rest are assumed good.<br/>
-      2. Unlucky drops in Eternal Winter: observed near mid 2022.<br/>
-      3. Lucky drops across all regions: observed in june 2023.<br/>
-      4. Morning Land drops: observed at summer 2023 - regular nodes are fine, excavations are approximate, too rare to judge confidently (see <a href="https://discord.com/channels/371035077037129729/404532586246045696/1284834924381212704">table</a>).<br/>
-      5. Seoul drops: observed non-thoroughly in september 2024, when in doubt picked values most similar to existing node drops from (1).<br/>
-      6. Ulukita drops: observed in june 2025.<br/>
-      7. Edania drops: observed in august 2025.<br/>
-      8. 31+4 patch: observed in june 2026.<br/>
-      I've been adjusting all of the above over time when relevant changes were published in patch notes, like "increased yields at node X by Y%".
+      1. Drops sem sorte até o Inverno Sem Fim: de uma fonte anônima da internet, do fim de 2021. Conferi no jogo ~50 dos nodes mais lucrativos e eles bateram, então suponho que o resto esteja certo.<br/>
+      2. Drops sem sorte no Inverno Sem Fim: observados perto da metade de 2022.<br/>
+      3. Drops com sorte em todas as regiões: observados em junho de 2023.<br/>
+      4. Drops da Terra do Amanhecer: observados no verão do hemisfério norte de 2023. Os nodes comuns estão bons, e as escavações são aproximadas, raras demais para ter certeza (veja a <a href="https://discord.com/channels/371035077037129729/404532586246045696/1284834924381212704">tabela</a>).<br/>
+      5. Drops de Seul: observados sem muito rigor em setembro de 2024. Na dúvida, usei os valores mais parecidos com os drops de (1).<br/>
+      6. Drops de Ulukita: observados em junho de 2025.<br/>
+      7. Drops de Edania: observados em agosto de 2025.<br/>
+      8. Atualização 31+4: observada em junho de 2026.<br/>
+      Fui ajustando tudo isso com o tempo, quando as notas de atualização traziam mudanças, como "produção do node X aumentada em Y%".
     </QnaItem>
 
-    <h2>Tips & tricks</h2>
+    <h2>Dicas e truques</h2>
     <ul style="padding-left: 16px;">
       <li>
-        <details><summary>Anywhere you see a right facing triangle, click to expand</summary>
-          after it turns downwards, click again to hide
+        <details><summary>Sempre que vir um triângulo apontando para a direita, clique para abrir</summary>
+          quando ele apontar para baixo, clique de novo para fechar
         </details>
       </li>
-      <li>Also hover over <abbr class="tooltip" title="water is wet">ℹ</abbr>'s and other <abbr class="tooltip" title="water is blue">dot-underlined</abbr> things to see useful info</li>
-      <li>Spend some time on item valuation in <RouterLink to="/settings">Settings</RouterLink>: set <strong class="notranslate">Custom</strong> value above market price for bottlenecked stuff, reduce the value for mats you don't want</li>
-      <li>Home page > <strong class="notranslate">Empire</strong> pane has some useful stats. Get rid of <strong class="notranslate">Worst Taken</strong> and acquire <strong class="notranslate">Best Untaken</strong></li>
-      <li>Use <strong class="notranslate">optimize</strong> button inside a working worker's editor and see what skills to roll to maximize profit, then <strong class="notranslate">revert</strong> back</li>
+      <li>Passe também o mouse sobre os <abbr class="tooltip" title="a água é molhada">ℹ</abbr> e outras coisas <abbr class="tooltip" title="a água é azul">com sublinhado pontilhado</abbr> para ver informações úteis</li>
+      <li>Gaste um tempo definindo o valor dos itens em <RouterLink to="/settings">Configurações</RouterLink>: ponha o preço <strong class="notranslate">personalizado</strong> acima do mercado para o que falta para você, e reduza o valor dos materiais que não quer</li>
+      <li>O painel Início > <strong class="notranslate">Império</strong> tem números úteis. Livre-se dos <strong class="notranslate">Piores em uso</strong> e pegue os <strong class="notranslate">Melhores livres</strong></li>
+      <li>Use o botão <strong class="notranslate">otimizar</strong> no editor de um trabalhador ativo para ver quais habilidades buscar para o lucro máximo, e depois <strong class="notranslate">desfazer</strong> para voltar</li>
         <ul>
-          <li>if you're not max level though, level up with 🠕 button first to see what the "endgame" optimal skills are as opposed to currently optimal skills</li>
-          <li>you can also change the type of worker (expert↔artisan or even goblin↔giant) here and the stats will be recalculated as if levelled from scratch with same stat rolls</li>
+          <li>se você não está no nível máximo, suba o nível antes com o botão 🠕 para ver as habilidades ideais do fim do jogo, e não só as melhores de agora</li>
+          <li>aqui você também pode mudar o tipo de trabalhador (profissional↔artesão ou até goblin↔gigante), e os atributos são recalculados como se ele tivesse subido do zero com os mesmos sorteios</li>
         </ul>
-      <li>If you have nodes invested for grinding, mark them with <strong class="notranslate">zero-cost connection</strong> checkbox - this will make nearby plantzones more desirable</li>
+      <li>Se você tem nodes investidos para farmar, marque-os com a opção <strong class="notranslate">ligação com custo zero</strong>. Os nodes próximos ficam mais atraentes</li>
         <ul>
-          <li>just like with ordinary nodes, order matters - if grinding connections (shown in orange) don't want to chain properly, try to reorder them (ex: activate Olun before Crypt). Order is shown in <strong class="notranslate">Total CP</strong> pane</li>
-          <li>if a zero-cost autoconnects to a wrong town, assign intermediate zero-costs along the path you want (usually just 1 dummy halfway is enough)</li>
+          <li>como nos nodes comuns, a ordem importa. Se as ligações de farm (em laranja) não se encadeiam bem, tente mudar a ordem (ex.: ative Olun antes da Cripta). A ordem aparece no painel <strong class="notranslate">Total de CP</strong> </li>
+          <li>se um custo zero se ligar à cidade errada, marque custos zero no meio do caminho que você quer (em geral, 1 na metade já basta)</li>
         </ul>
-      <li>Use <strong class="notranslate">import</strong> and <strong class="notranslate">export</strong> buttons in <strong class="notranslate">All towns/workers list</strong> to:
+      <li>Use os botões <strong class="notranslate">importar</strong> e <strong class="notranslate">exportar</strong> em <strong class="notranslate">Lista de cidades e trabalhadores</strong> para:
         <ul>
-          <li>compare different builds</li>
-          <li>restore to a known state when messed up</li>
-          <li>share your setup with other people</li>
-          <li>pull actual worker stats from your PC (ty @Aman, @Thell, @Sbreeng, @thirtyeight):</li>
+          <li>comparar impérios diferentes</li>
+          <li>voltar a um estado conhecido se algo der errado</li>
+          <li>mostrar o seu império para outras pessoas</li>
+          <li>pegar os atributos reais dos trabalhadores no seu PC (obrigado, @Aman, @Thell, @Sbreeng, @thirtyeight):</li>
           <ul>
-            <li>download and install <a href="https://www.python.org/">Python</a> 3.9+</li>
-            <li>download the <a href="https://pastebin.com/XpbwtqPA">cache2json</a> script, and run it through Python</li>
-            <li>now head back to Workerman Home page > All towns/workers list > import the json file you just created by running the script</li>
+            <li>baixe e instale o <a href="https://www.python.org/">Python</a> 3.9+</li>
+            <li>baixe o script <a href="https://pastebin.com/XpbwtqPA">cache2json</a> e rode com o Python</li>
+            <li>volte ao Início do Workerman > Lista de cidades e trabalhadores > importe o arquivo json que o script acabou de criar</li>
           </ul>
-          <li>in case wrong or outdated jobs are retrieved, pay attention to what the script prints, is it using an incorrect or outdated cache file?</li>
-          <li>warning: if the totals in top right corner show ? after the import, you probably exceeded the F2P town limits for lodging/storage. look for towns marked red in <strong class="notranslate">All towns/workers</strong> list and adjust their <strong class="notranslate">config > P2W</strong> numbers</li>
-          <li>note: the script doesn't really fetch <i>current</i> jobs, but the jobs associated with ingame "restart job" button of each worker.</li>
+          <li>se vierem trabalhos errados ou antigos, veja o que o script escreve: ele está usando um arquivo de cache errado ou antigo?</li>
+          <li>atenção: se os totais no canto superior direito mostrarem ? depois de importar, você provavelmente passou do limite de alojamento/armazém sem compras. Procure as cidades em vermelho na <strong class="notranslate">Lista de cidades e trabalhadores</strong> e ajuste os números em <strong class="notranslate">configurar > comprados</strong> </li>
+          <li>obs.: o script não busca os trabalhos <i>atuais</i>, e sim os do botão "reiniciar trabalho" de cada trabalhador no jogo.</li>
           <ul>
-            <li>even if the worker is stopped but has "restart job" <img src="/data\images\restart.png" class="icon"> and "clear restart" <img src="/data\images\clear_restart.png" class="icon"> buttons ingame active, his job is cached.</li>
-            <li>you can have two ingame workers with same cached job (but only one actually working). there is zero protection against that in workerman. don't leave dangling jobs - use "clear restart" ingame button.</li>
-            <li>even after firing/selling the ingame worker, his job remains cached.</li>
-            <li>the only way to remove cached jobs of fired workers seems to be: delete the cache file while the game is running and wait for it to be recreated (during load screen).</li>
+            <li>mesmo com o trabalhador parado, se os botões "reiniciar trabalho" <img src="/data\images\restart.png" class="icon"> e "limpar reinício" <img src="/data\images\clear_restart.png" class="icon"> estão ativos no jogo, o trabalho dele está guardado.</li>
+            <li>dois trabalhadores do jogo podem ter o mesmo trabalho guardado (só um trabalha de verdade). o workerman não protege contra isso. não deixe trabalhos soltos: use o botão "limpar reinício" do jogo.</li>
+            <li>mesmo depois de demitir/vender o trabalhador no jogo, o trabalho dele continua guardado.</li>
+            <li>o único jeito de apagar os trabalhos de trabalhadores demitidos parece ser: apagar o arquivo de cache com o jogo aberto e esperar ele ser refeito (na tela de carregamento).</li>
           </ul>
         </ul>
       </li>
-      <li>Workloads (and therefore profits) depend on <RouterLink to="/resources">Resources</RouterLink>. 
-        The default value works well for highly contested nodes (they are popular for a reason - you probably want them too).
-        Some niche nodes however can report up to 2x higher profit if you enter their real Resource values.
+      <li>As cargas de trabalho (e, portanto, os lucros) dependem dos <RouterLink to="/resources">Recursos</RouterLink>. O valor padrão serve bem para os nodes disputados (eles são populares por um motivo, e você provavelmente quer esses também). Mas alguns nodes menos procurados podem render até 2x mais se você digitar os valores reais de recurso.
         <ul>
-          <li>Each green bar ingame does not belong to single resource node, but to a piece of land (aka RegionGroup), which may can contain multiple resource nodes, so they share the resource %.</li>
+          <li>Cada barra verde do jogo não é de um node só, e sim de um pedaço de terra (o RegionGroup, grupo de regiões), que pode ter vários nodes. Eles dividem a mesma % de recurso.</li>
           <ul>
             <li>
-              <details><summary>RegionGroup borders can be somewhat seen on ingame map > Resource view, though some people say they can't (probably depends on graphics settings).</summary>
+              <details><summary>As bordas dos grupos de regiões aparecem um pouco no mapa do jogo > visão de recursos, mas algumas pessoas dizem que não veem (deve depender dos gráficos).</summary>
                 <img src="/data\images\regiongroup.png">
               </details>
             </li>
           </ul>
-          <li>If you want to be really meticulous about it, switch to floating mode (in <RouterLink to="/resources">Resources</RouterLink> > Advanced) and track the ingame resources change over time. More observations - more accuracy.</li>
+          <li>Para ser bem rigoroso, use o modo variável (em <RouterLink to="/resources">Recursos</RouterLink> > Avançado) e anote como os recursos do jogo mudam com o tempo. Quanto mais observações, mais precisão.</li>
           <ul>
-            <li>With floating resources, daily profit is calculated via the chance of reaching relevant workload breakpoints on each cycle. Detailed view available in edit worker dialog.</li>
-            <li>Workloads shown in ~XXX format refer to median (50% chance) value. This is for reference only and is not used in profit calculations, the whole dataset is.</li>
-            <li>You can opt in to use floating resource only for specific RegionGroups.</li>
+            <li>Com recursos variáveis, o lucro por dia usa a chance de alcançar cada faixa de carga de trabalho em cada ciclo. Os detalhes estão na janela de editar trabalhador.</li>
+            <li>As cargas no formato ~XXX são a mediana (50% de chance). Servem só de referência e não entram no lucro, que usa todos os dados.</li>
+            <li>Você pode usar o recurso variável só em alguns grupos de regiões.</li>
           </ul>
         </ul>
       </li>
       <li>
-        Try <a href="https://github.com/Thell/bdo-empire">bdo-empire</a> which takes a while to run, but creates an empire from scratch given a target amount of CP (and its output can be imported back into workerman)
+        Experimente o <a href="https://github.com/Thell/bdo-empire">bdo-empire</a>, que demora um pouco, mas cria um império do zero para a quantidade de CP que você pedir (e o resultado pode ser importado no workerman)
         <ul>
-          <li>It uses Calpheon as stash for all workers, so after the import you may need to reassign stashes (to whatever your main town is, or spread out across multiple towns)</li>
+          <li>Ele usa Calpheon como armazém de todos os trabalhadores. Depois de importar, talvez você precise mudar os armazéns (para a sua cidade principal, ou para várias cidades)</li>
         </ul>
       </li>
     </ul>
 
 
-    <h2>Changelog</h2>
+    <h2>Histórico de mudanças</h2>
     <ul style="padding-left: 16px;">
-      <li>A worker can now only get skills he can get ingame</li>
-      <li>[2026-12-10 patch] worker skill simplification</li>
-      <li>Empire > Best Untaken: configurable depth</li>
-      <li>fall back to arsha.io prices for items not served by bdolytics</li>
-      <li>[2026-08-13 patch] Edania pt2 with 14 plantzones</li>
+      <li>Um trabalhador agora só pode ter as habilidades que pode ter no jogo</li>
+      <li>[atualização 2026-12-10] simplificação das habilidades dos trabalhadores</li>
+      <li>Império > Melhores livres: profundidade ajustável</li>
+      <li>usa os preços do arsha.io para os itens que o bdolytics não tem</li>
+      <li>[atualização 2026-08-13] Edania parte 2, com 14 nodes</li>
         <ul>
-          <li>✓ connections</li>
-          <li>✓ walk distances</li>
-          <li>✓ housecraft</li>
-          <li>✓ droprates v7 (cycles observed: 3990)</li>
+          <li>✓ ligações</li>
+          <li>✓ distâncias a pé</li>
+          <li>✓ casas</li>
+          <li>✓ taxas de drop v7 (ciclos observados: 3990)</li>
         </ul>
-      <li>[2026-07-02 patch] thrifty skill reworked</li>
-      <li>[2026-06-04 patch] plantzone changes (droprates v8 based on 35k observed cycles)
-      <details><summary>31 new</summary>
+      <li>[atualização 2026-07-02] habilidade Econômico refeita</li>
+      <li>[atualização 2026-06-04] mudanças nos nodes (taxas de drop v8, com 35k ciclos observados)
+      <details><summary>31 novos</summary>
         <LinkToNode :nodeKey="2082"/>,
         <LinkToNode :nodeKey="2081"/>,
         <LinkToNode :nodeKey="2077"/>,
@@ -310,81 +289,81 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
         <LinkToNode :nodeKey="2072"/>,
         <LinkToNode :nodeKey="2071"/>,
         <LinkToNode :nodeKey="2064"/>
-      </details> <details><summary>4 changed</summary>
+      </details> <details><summary>4 mudados</summary>
         <LinkToNode :nodeKey="201"/>,
         <LinkToNode :nodeKey="202"/>,
         <LinkToNode :nodeKey="1675"/>,
         <LinkToNode :nodeKey="1676"/>
       </details> 
       </li>
-      <li>[2026-06-04 patch] some node and house CP costs reduced</li>
-      <li>price spinner follows CM steps and supports k/m/b suffix</li>
-      <li>[2026-03-26 patch] new Frozen Halo node</li>
-      <li>[2026-01-08 patch] trade wagons carry 2x weight, price per LT reduced 10x</li>
-      <li>[2025-08-28 patch] updated Edania housing</li>
-      <li>[2025-07-21 patch] added new Edania area with 15 plantzones</li>
+      <li>[atualização 2026-06-04] custo em CP reduzido em alguns nodes e casas</li>
+      <li>o campo de preço segue os passos do mercado central e aceita os sufixos k/m/b</li>
+      <li>[atualização 2026-03-26] novo node Órbita Congelada</li>
+      <li>[atualização 2026-01-08] as carroças de comércio levam 2x o peso, e o preço por LT caiu 10x</li>
+      <li>[atualização 2025-08-28] casas de Edania atualizadas</li>
+      <li>[atualização 2025-07-21] nova área de Edania, com 15 nodes</li>
         <ul>
-          <li>✓ connections</li>
-          <li>✓ walk distances</li>
-          <li>✓ housecraft</li>
-          <li>✓ droprates v7 (cycles observed: ~2400)</li>
+          <li>✓ ligações</li>
+          <li>✓ distâncias a pé</li>
+          <li>✓ casas</li>
+          <li>✓ taxas de drop v7 (ciclos observados: ~2400)</li>
         </ul>
-      <li>a consistent fast way to build optimal connections (orderless) by @Thell</li>
-      <li>sticky table headers</li>
-      <li>show product icon for workshop jobs</li>
-      <li>[2025-05-29 patch] there are now 5 trade wagons instead of 1</li>
-      <li>[2025-05-22 patch] Reduced CP costs of houses</li>
-      <li>[2025-05-22 patch] Reduced CP costs of nodes</li>
-      <li>[2025-05-22 patch] Added 12 plantzones in Ulukita + 4 around Keplan</li>
+      <li>um jeito rápido e constante de fazer as melhores ligações (sem depender da ordem), de @Thell</li>
+      <li>cabeçalhos fixos nas tabelas</li>
+      <li>mostra o ícone do produto nos trabalhos de oficina</li>
+      <li>[atualização 2025-05-29] agora há 5 carroças de comércio em vez de 1</li>
+      <li>[atualização 2025-05-22] Custo em CP das casas reduzido</li>
+      <li>[atualização 2025-05-22] Custo em CP dos nodes reduzido</li>
+      <li>[atualização 2025-05-22] 12 nodes novos em Ulukita + 4 perto de Keplan</li>
         <ul>
-          <li>droprates: v6 (cycles observed: ~22k)</li>
+          <li>taxas de drop: v6 (ciclos observados: ~22k)</li>
         </ul>
-      <li>Plantzones page > <strong class="notranslate">hide taken</strong> checkbox</li>
-      <li>In Empire > Best untaken, <strong class="notranslate">stash</strong> dropbox has new <strong class="notranslate">ignore storage cost</strong> option.</li>
-      <li>In Empire > Best untaken and selected Plantzone pane, <strong class="notranslate">stash</strong> dropbox has new <strong class="notranslate">cheapest storage 🧊</strong> option.</li>
+      <li>Página Nodes > opção <strong class="notranslate">esconder ocupados</strong> </li>
+      <li>Em Império > Melhores livres, a lista <strong class="notranslate">Guardar em</strong> tem a opção nova <strong class="notranslate">ignorar o custo do armazém</strong>.</li>
+      <li>Em Império > Melhores livres e no painel do node escolhido, a lista <strong class="notranslate">guardar em</strong> tem a opção nova <strong class="notranslate">armazém mais barato 🧊</strong>.</li>
       <ul>
-        <li>it does apply to <strong class="notranslate">assign</strong> action, but is frozen in a sense that it means cheapest at this point in time, and not a commitment to keep it cheapest going forward (after adding more jobs).</li>
+        <li>ela vale para a ação <strong class="notranslate">enviar</strong>, mas fica congelada: é o mais barato neste momento, e não uma promessa de continuar o mais barato depois (com mais trabalhos).</li>
       </ul>
-      <li><strong class="notranslate">Town config > storage</strong> view shows item source on mouseover</li>
-      <li>Ctrl+F on <strong class="notranslate">Home</strong> page searches for items and node names, Esc to remove highlight. If you need builtin Chrome search it is still accessible through F3</li>
-      <li>[2024-11-21 patch] updated Yukjo houses to have more lodging</li>
-      <li>worker seals don't require town storage space anymore</li>
-      <li>[2024-09-12 patch] added Seoul area with 19 nodes</li>
-      <li>can assign Personal Items in Muzgar > config (do not enter too much, will show <strong class="notranslate">?</strong> in totals)</li>
-      <li>Home page > selected plantzone pane > added "hire+assign" section, which autosuggests best race</li>
-      <li>custom prices import/export</li>
-      <li>workshop tweaks</li>
+      <li><strong class="notranslate">Configurar cidade > armazém</strong> mostra de onde vem o item ao passar o mouse</li>
+      <li>Ctrl+F no <strong class="notranslate">Início</strong> busca itens e nomes de nodes, e Esc tira o destaque. A busca do próprio Chrome continua no F3</li>
+      <li>[atualização 2024-11-21] casas de Yukjo com mais alojamento</li>
+      <li>os selos de trabalhador não ocupam mais espaço no armazém da cidade</li>
+      <li>[atualização 2024-09-12] área de Seul, com 19 nodes</li>
+      <li>dá para informar itens pessoais em Muzgar > configurar (não ponha demais, ou aparece <strong class="notranslate">?</strong> nos totais)</li>
+      <li>Início > painel do node escolhido > nova seção "contratar+enviar", que sugere a melhor raça</li>
+      <li>importar/exportar preços personalizados</li>
+      <li>ajustes nas oficinas</li>
       <ul>
-        <li>worker packing skills now improve profit (please review <strong class="notranslate">$/cycle</strong> column in <RouterLink to="/settings">Settings</RouterLink> > 🏭Workshops config, probably needs to be reduced if you set it to 4x before)</li>
-        <li>skill #1008 (refining) affects crate packing workspeed</li>
-        <li>added intracity distances for workshops (and improved intercity)</li>
-        <li>remote town workshop job requires (creates) a connection</li>
-        <li>Home page > selected town pane has workshop section, sorted by type</li>
+        <li>as habilidades de embalagem agora aumentam o lucro (revise a coluna <strong class="notranslate">$/ciclo</strong> em <RouterLink to="/settings">Configurações</RouterLink> > 🏭Configurar oficinas; ela deve precisar ser reduzida se você tinha posto 4x)</li>
+        <li>a habilidade nº 1008 (refino) afeta a velocidade ao embalar caixas</li>
+        <li>distâncias dentro da cidade para as oficinas (e melhores entre cidades)</li>
+        <li>o trabalho de oficina em outra cidade precisa de (e cria) uma ligação</li>
+        <li>Início > painel da cidade escolhida tem a seção de oficinas, em ordem de tipo</li>
       </ul>
-      <li>fixed unexpected lodging redirect when using "send worker to" dialog > stash dropdown set to a remote town</li>
-      <li>added feed calc to Home > Empire > Daily yields (scroll down)</li>
-      <li>map: added a setting to hide all inactive elements</li>
-      <li>if any of jobs originating in a town has negative income, this town lodgage costs will be split between jobs equally (not proportionally)</li>
-      <li>allowed storage use at oquilla, asparkan, velandir, muzgar (muzgar is also slightly upgradeable)</li>
-      <li>updated all trace plantzones to output same amount of item 5960</li>
-      <li>updated sack 1024 to contain 1x item 5205 and sack 1026 to contain 1x item 5960</li>
-      <li>changed plantzone 1560 to use Lumbering lucky drops despite having Gathering icon, tweaked a couple of trace droprates</li>
-      <li>[2023-05-31 patch] new luck drops (current version: 13 aka the final one. data collection stopped)</li>
+      <li>corrigido o alojamento que mudava sozinho em "enviar trabalhador" > guardar em outra cidade</li>
+      <li>conta de ração em Início > Império > Produção por dia (role para baixo)</li>
+      <li>mapa: opção para esconder tudo que está inativo</li>
+      <li>se algum trabalho de uma cidade der prejuízo, o custo das casas dela é dividido igualmente entre os trabalhos (e não na proporção)</li>
+      <li>permitido usar armazém em Okilua, Asparkan, Velandir e Muzgar (Muzgar também pode ser um pouco ampliada)</li>
+      <li>todos os nodes de vestígios dão a mesma quantidade do item 5960</li>
+      <li>o saco 1024 agora tem 1x do item 5205, e o saco 1026, 1x do item 5960</li>
+      <li>o node 1560 usa os drops com sorte de Cortar Lenha apesar do ícone de Coleta; ajustes em duas taxas de vestígios</li>
+      <li>[atualização 2023-05-31] novos drops com sorte (versão atual: 13, a final. a coleta de dados parou)</li>
         <ul>
-          <li>all nodes of kind 4 (plant growing): all luck drops replaced with 0.3x item 1024</li>
-          <li>all nodes of kind 6 (plant gathering): all luck drops replaced with 0.13x item 1024</li>
-          <li>all nodes of kind 7 (mining): all luck drops replaced with 3.5x item 1025</li>
-          <li>all nodes of kind 8 (lumbering): all luck drops replaced with 1x item 5005, 0.5x 5006, 0.15x 5007, 2.1x 5008, 1x 5011</li>
-          <li>all nodes of kind 11 (dried fish): all luck drops replaced with 0.17x item 1027, 0.77x 6501</li>
-          <li>all nodes of kind 15 (excavation): all luck drops replaced with 4x item 1026</li>
-          <li>nodes 1675, 1677, 1776: unlucky drop increased to 8 (not mentioned in patch notes, maybe happened on an earlier date)</li>
-          <li>nodes 1565, 1779: added 2x luck procs</li>
+          <li>todos os nodes do tipo 4 (cultivo de plantas): drops com sorte trocados por 0.3x do item 1024</li>
+          <li>todos os nodes do tipo 6 (coleta de plantas): drops com sorte trocados por 0.13x do item 1024</li>
+          <li>todos os nodes do tipo 7 (mineração): drops com sorte trocados por 3.5x do item 1025</li>
+          <li>todos os nodes do tipo 8 (cortar lenha): drops com sorte trocados por 1x do item 5005, 0.5x 5006, 0.15x 5007, 2.1x 5008, 1x 5011</li>
+          <li>todos os nodes do tipo 11 (peixe desidratado): drops com sorte trocados por 0.17x do item 1027, 0.77x 6501</li>
+          <li>todos os nodes do tipo 15 (escavação): drops com sorte trocados por 4x do item 1026</li>
+          <li>nodes 1675, 1677, 1776: drop sem sorte aumentado para 8 (não está nas notas, talvez tenha mudado antes)</li>
+          <li>nodes 1565, 1779: sorte em dobro</li>
         </ul>
-      <li>added TW language</li>
-      <li>Plantzones page > added town filter</li>
-      <li>[2024-01-31 patch] extended Ulukita area (still 0 plantzones)</li>
-      <li>added JP language</li>
-      <li>[2023-11-08 patch] replaced junk yields with ores at <details><summary>10 excavation nodes. yields are approximate</summary>
+      <li>idioma TW</li>
+      <li>Página Nodes > filtro por cidade</li>
+      <li>[atualização 2024-01-31] área de Ulukita ampliada (ainda com 0 nodes)</li>
+      <li>idioma JP</li>
+      <li>[atualização 2023-11-08] itens sem valor trocados por minérios em <details><summary>10 nodes de escavação. a produção é aproximada</summary>
         <LinkToNode :nodeKey="144"/>,
         <LinkToNode :nodeKey="480"/>, 
         <LinkToNode :nodeKey="488"/>, 
@@ -397,7 +376,7 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
         <LinkToNode :nodeKey="1688"/>
       </details></li>
         
-      <li>[2023-11-08 patch] increased lumbering byproducts yields by set multipliers at <details><summary>17 lumbering nodes</summary>
+      <li>[atualização 2023-11-08] mais subprodutos de Cortar Lenha, com multiplicadores fixos, em <details><summary>17 nodes de Cortar Lenha</summary>
         <LinkToNode :nodeKey="142"/>,
         <LinkToNode :nodeKey="167"/>, 
         <LinkToNode :nodeKey="183"/>, 
@@ -416,10 +395,10 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
         <LinkToNode :nodeKey="1820"/>,
         <LinkToNode :nodeKey="1821"/>
       </details></li>
-      <li>[2023-11-01 patch] increased all trace yields</li>
+      <li>[atualização 2023-11-01] mais produção de todos os vestígios</li>
         <ul>
           <li>
-            <details><summary>Main continent: x2</summary>
+            <details><summary>Continente principal: x2</summary>
               <LinkToNode :nodeKey="144"/>,
               <LinkToNode :nodeKey="480"/>, 
               <LinkToNode :nodeKey="488"/>, 
@@ -439,7 +418,7 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
             </details>
           </li>
           <li>
-            <details><summary>Morning land: x5</summary>
+            <details><summary>Terra do Amanhecer: x5</summary>
               <LinkToNode :nodeKey="1807"/>, 
               <LinkToNode :nodeKey="1808"/>, 
               <LinkToNode :nodeKey="1809"/>, 
@@ -448,10 +427,10 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
             </details>
           </li>
         </ul>
-      <li>[2023-11-01 patch] increased all sap yields</li>
+      <li>[atualização 2023-11-01] mais produção de todas as seivas</li>
         <ul>
           <li>
-            <details><summary>Maple & Pine Sap: x1.5</summary>
+            <details><summary>Seiva de bordo e de pinheiro: x1.5</summary>
               <LinkToNode :nodeKey="443"/>,
               <LinkToNode :nodeKey="910"/>,
               <LinkToNode :nodeKey="1216"/>,
@@ -459,13 +438,13 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
             </details>
           </li>
           <li>
-            <details><summary>Snowfield Cedar Sap: x5</summary>
+            <details><summary>Seiva de cedro da neve: x5</summary>
               <LinkToNode :nodeKey="1771"/>,
               <LinkToNode :nodeKey="1780"/>
             </details>
           </li>
           <li>
-            <details><summary>Other Sap: x2</summary>
+            <details><summary>Outras seivas: x2</summary>
               <LinkToNode :nodeKey="160"/>,
               <LinkToNode :nodeKey="840"/>,
               <LinkToNode :nodeKey="901"/>,
@@ -490,204 +469,202 @@ import LinkToNode from "../components/lo/LinkToNode.vue";
             </details>
           </li>
         </ul>
-      <li>implemented manual output redirection (available at any worker level for easier prototyping)</li>
-      <li>added separate VP setting to add 16 P2W slots to every town</li>
-      <li>[2023-08-23 patch] added new Ulukita area with 0 plantzones</li>
-      <li>added KR language</li>
-      <li>[2023-03-10 patch] item 4206 yields tripled at 3 plantzones</li>
-      <li>housing config > items are now sorted exactly as ingame</li>
-      <li>home page > added worker icon, level, and optional stat rank (also always shown in editor)</li>
-      <li>added lodgage costs to Empire > Best Untaken</li>
-      <li>skip unknown (event?) plantzone jobs when importing - will display as an idle worker instead</li>
-      <li>Empire > Best Untaken selects best species automatically</li>
-      <li>[2023-06-05 patch] added node 1833</li>
-      <li>[2023-05-31 patch] big rework</li>
+      <li>dá para escolher à mão onde guardar a produção (em qualquer nível de trabalhador, para facilitar os testes)</li>
+      <li>opção separada do Pacote Econômico, que soma 16 espaços comprados em todas as cidades</li>
+      <li>[atualização 2023-08-23] nova área de Ulukita, com 0 nodes</li>
+      <li>idioma KR</li>
+      <li>[atualização 2023-03-10] produção do item 4206 triplicada em 3 nodes</li>
+      <li>configurar casas > os itens ficam na mesma ordem do jogo</li>
+      <li>Início > ícone, nível e, se quiser, posição dos atributos do trabalhador (sempre mostrada no editor)</li>
+      <li>custo das casas em Império > Melhores livres</li>
+      <li>trabalhos em nodes desconhecidos (de evento?) são pulados ao importar, e o trabalhador aparece como parado</li>
+      <li>Império > Melhores livres escolhe a melhor raça sozinho</li>
+      <li>[atualização 2023-06-05] node 1833</li>
+      <li>[atualização 2023-05-31] grande mudança</li>
         <ul>
-          <li>level cap 40, +2 skill slots</li>
-          <li>humans got +3 luck</li>
-          <li>giants got +68.4% yield of <s>all</s> all unlucky drops, rounded down</li>
+          <li>nível máximo 40, +2 espaços de habilidade</li>
+          <li>humanos ganharam +3 de sorte</li>
+          <li>gigantes ganharam +68.4% de produção de <s>todos</s> todos os drops sem sorte, arredondados para baixo</li>
         </ul>
-      <li>fixed warehouse slot calculations to require lucky items too + 1 slot required to be free</li>
-      <li>[2023-06-14 patch] added LotML area with 24 nodes</li>
-      <li>in darkmode, buttons are now actually dark</li>
-      <li>[2023-05-31 patch] added sack items with auto-calculated prices</li>
+      <li>corrigida a conta de espaços do armazém, que passa a pedir também os itens com sorte + 1 espaço livre</li>
+      <li>[atualização 2023-06-14] área da Terra do Amanhecer, com 24 nodes</li>
+      <li>no modo escuro, os botões agora são escuros de verdade</li>
+      <li>[atualização 2023-05-31] itens de saco com preço calculado automaticamente</li>
         <ul>
-          <li>item 1024 = equal chance of 1x any fruit</li>
-          <li>item 1025 = equal chance of 1x any gem</li>
-          <li>item 1026 = equal chance of 1x any trace</li>
-          <li>item 1027 = equal chance of 1x any coral</li>
+          <li>item 1024 = chance igual de 1x qualquer fruta</li>
+          <li>item 1025 = chance igual de 1x qualquer gema</li>
+          <li>item 1026 = chance igual de 1x qualquer vestígio</li>
+          <li>item 1027 = chance igual de 1x qualquer coral</li>
         </ul>
-      <li>you don't buy houses anymore, optimal lodging & storage provided automatically</li>
+      <li>você não compra mais casas: o melhor alojamento e armazém são escolhidos automaticamente</li>
         <ul>
-          <li>check town <strong class="notranslate">config</strong> to see which houses to buy</li>
-          <li>be careful to not exceed the town limits, profits will show <strong class="notranslate">NaN</strong>'s and <strong class="notranslate">?</strong>'s if you do, and whole town marked red in town list</li>
-          <li>for easier prototyping, idle workers do not consume lodging</li>
+          <li>veja <strong class="notranslate">configurar</strong> na cidade para saber quais casas comprar</li>
+          <li>cuidado para não passar do limite da cidade: os lucros mostram <strong class="notranslate">NaN</strong> e <strong class="notranslate">?</strong>, e a cidade inteira fica vermelha na lista</li>
+          <li>para facilitar os testes, trabalhadores parados não ocupam alojamento</li>
         </ul>
-      <li>[2023-05-03 patch] reduced 10 fences cost to 80 CP</li>
-      <li>reimplemented workshop jobs to stay after worker reimport</li>
+      <li>[atualização 2023-05-03] custo de 10 cercas reduzido para 80 CP</li>
+      <li>os trabalhos de oficina continuam depois de importar os trabalhadores de novo</li>
         <ul>
-          <li>each house can be set up in <RouterLink to="/settings">Settings</RouterLink> &gt; <strong class="notranslate">Workshops config</strong> and stored separately from worker data</li>
-          <li>previously assigned <strong class="notranslate">🏭Workshop</strong> jobs have been converted into <strong class="notranslate">✍️Custom</strong> jobs</li>
+          <li>cada casa pode ser ajustada em <RouterLink to="/settings">Configurações</RouterLink> &gt; <strong class="notranslate">Configurar oficinas</strong> e fica guardada fora dos dados dos trabalhadores</li>
+          <li>os trabalhos de <strong class="notranslate">🏭Oficina</strong> que já existiam viraram trabalhos do tipo <strong class="notranslate">✍️Personalizado</strong>.</li>
         </ul>
-      <li>on town/node click, map pans to its location</li>
-      <li>removed 13 nodes that are invisible ingame</li>
-      <li>added a ranking of untaken nodes in Empire pane</li>
-      <li>[2023-02-21 patch] updated node CP costs</li>
-      <li>job efficiency now includes lodging cost: eff = income / (connectionCost + lodgingCost)</li>
+      <li>ao clicar numa cidade ou node, o mapa vai até lá</li>
+      <li>removidos 13 nodes que não aparecem no jogo</li>
+      <li>lista dos melhores nodes livres no painel Império</li>
+      <li>[atualização 2023-02-21] custos em CP dos nodes atualizados</li>
+      <li>a eficiência do trabalho agora inclui o alojamento: efic = ganho / (custoDaLigação + custoDoAlojamento)</li>
         <ul>
-          <li>lodging costs are shared proportionally to job income values, same way as connections</li>
+          <li>o custo do alojamento é dividido na proporção do ganho, como nas ligações</li>
         </ul>
-      <li>added more worker types + seamless transition between</li>
-      <li>can specify a zero-cost connection in node properties (when invested for droprate)</li>
-      <li>individual plantzone efficiency via cashflow</li>
+      <li>mais tipos de trabalhador + troca direta entre eles</li>
+      <li>dá para marcar uma ligação com custo zero no painel do node (quando investido para a taxa de drop)</li>
+      <li>eficiência de cada node pelo fluxo de prata</li>
         <ul>
-          <li>ex: if a connection node is simultaneously used by a 4M$/day job and a 1M$/day job, they own it in 80/20 fashion</li>
+          <li>ex.: se um node de ligação serve ao mesmo tempo a um trabalho de 4M$/dia e a um de 1M$/dia, eles o dividem em 80/20</li>
         </ul>
-      <li>added farming and workshop job types in Send Worker dialog</li>
-      <li>/plantzones page tweaks</li>
+      <li>trabalhos de cultivo e de oficina na janela Enviar trabalhador</li>
+      <li> ajustes na página /plantzones</li>
       <ul>
-          <li>node name link navigates to its map location (upd: with permalinks)</li>
-          <li>item link navigates to its settings price row</li>
-          <li>shows item names to allow in-browser search</li>
-          <li>selects nearest town by CP instead of distance</li>
+          <li>o link do nome do node leva ao lugar dele no mapa (e agora pode ser compartilhado)</li>
+          <li>o link do item leva à linha de preço dele nas configurações</li>
+          <li>mostra os nomes dos itens, para a busca do navegador funcionar</li>
+          <li>escolhe a cidade mais próxima pelo CP, e não pela distância</li>
         </ul>
-      <li>removed Blue Maned Lion's Manor</li>
-      <li>~floating resources support</li>
-      <li>selecting a node highlights connection path</li>
-      <li>worker job assignment moves to the end of connection queue</li>
-      <li>worker editor: added button to suggest best skills for current job</li>
-      <li>map: color active/inactive links</li>
-      <li>updated connection algorithm to encourage existing paths reuse</li>
-      <li>[2022-10-26 patch] updated house CP costs</li>
-      <li>worker revert button, plantzone luck effect indicator</li>
-      <li>configurable default worker for hire</li>
-      <li>send worker dialog: show worker stats</li>
-      <li>worker editor: when on job, show profit changes while editing</li>
-      <li>node info: show/edit the resource%</li>
-      <li>Ancado lodging now requires other town connection (nearest chosen automatically)</li>
-      <li>added nodes 911..914 & 1604 (ty @Ayashi)</li>
-      <li>added total daily items summary</li>
-      <li>added workers+lodging import/export to json file</li>
-      <li>[2022-09-21 patch] updated several node distances</li>
-      <li>added worker management</li>
-      <li>combined repeated items in node 1035 (ty @Yazel)</li>
-      <li>[2022-08-31 patch] modified nodes 463 & 487 for lucky drop 5422 instead of 5402</li>
+      <li>removida a Mansão do Leão de Juba Azul</li>
+      <li> suporte a ~recursos variáveis</li>
+      <li>ao escolher um node, o caminho da ligação fica destacado</li>
+      <li>um trabalho novo vai para o fim da fila de ligações</li>
+      <li>editor de trabalhador: botão que sugere as melhores habilidades para o trabalho atual</li>
+      <li>mapa: cores nas ligações ativas/inativas</li>
+      <li>as ligações novas aproveitam mais os caminhos que já existem</li>
+      <li>[atualização 2022-10-26] custos em CP das casas atualizados</li>
+      <li>botão de desfazer no trabalhador, indicador do efeito da sorte no node</li>
+      <li>trabalhador padrão ajustável ao contratar</li>
+      <li>janela de enviar trabalhador: mostra os atributos</li>
+      <li>editor de trabalhador: com trabalho ativo, mostra a mudança no lucro enquanto você edita</li>
+      <li>painel do node: mostra/edita a % de recurso</li>
+      <li>o alojamento de Ancado agora precisa de ligação com outra cidade (a mais próxima é escolhida automaticamente)</li>
+      <li>nodes 911 a 914 e 1604 (obrigado, @Ayashi)</li>
+      <li>resumo do total de itens por dia</li>
+      <li>importar/exportar trabalhadores+alojamento em arquivo json</li>
+      <li>[atualização 2022-09-21] distância de vários nodes atualizada</li>
+      <li>gestão de trabalhadores</li>
+      <li>itens repetidos juntados no node 1035 (obrigado, @Yazel)</li>
+      <li>[atualização 2022-08-31] nodes 463 e 487 com drop com sorte 5422 em vez de 5402</li>
     </ul>
 
 
 
 
 
-    <h2>Todo</h2>
+    <h2>A fazer (lista do autor)</h2>
     <ul style="padding-left: 16px;">
-      <li>"unable to resolve housing" warning should have the town name clickable</li>
-      <li>"how much more $ a lucky cycle brings vs unlucky" is outdated: does not take the giant bonus into account</li>
-      <li>make empire > best untaken use existing workers as an option</li>
-      <li>workshop name should include node name instead of affiliated town</li>
-      <li>remote workshops require node connections, check if shared correctly</li>
-      <li>stacking outputs from everywhere in 1 town makes that town less efficient - incorrect</li>
-      <li>copy workshops button - stop including connection CP</li>
-      <li>show qty in town pane - yield tooltip</li>
-      <li>empty personal items are treated as 1 personal item</li>
-      <li>personal items increase worker CP</li>
-      <li>crates - show mat usage per day</li>
-      <li>monk's branch rate is sus on plantzones where it is both unlucky and lucky</li>
-      <li>worker send dialog > stash > ulukita towns = error</li>
-      <li>leveling a worker up/down needs to be faster</li>
-      <li>[2024-11-21 patch] palace stuff maybe</li>
-      <li>add "max P2W" button to set all worker slots / storage space to max pearlable</li>
+      <li> o aviso de casas insuficientes deveria ter o nome da cidade clicável</li>
+      <li>"quanto $ a mais um ciclo com sorte rende" está desatualizado: não considera o bônus do gigante</li>
+      <li>opção de usar os trabalhadores que já existem em império > melhores livres</li>
+      <li>o nome da oficina deveria trazer o nome do node, e não o da cidade</li>
+      <li>oficinas em outra cidade precisam de ligação; conferir se ela é dividida direito</li>
+      <li>juntar a produção de todo lugar em 1 cidade deixa essa cidade menos eficiente, o que está errado</li>
+      <li>botão de copiar oficinas: parar de incluir o CP da ligação</li>
+      <li>mostrar a quantidade no painel da cidade - dica da produção</li>
+      <li>itens pessoais em branco contam como 1 item pessoal</li>
+      <li>itens pessoais aumentam o CP do trabalhador</li>
+      <li>caixas - mostrar o uso de materiais por dia</li>
+      <li>a taxa do Galho do Monge é suspeita nos nodes em que ele é drop com e sem sorte</li>
+      <li>enviar trabalhador > guardar em > cidades de Ulukita = erro</li>
+      <li>subir/descer o nível de um trabalhador precisa ser mais rápido</li>
+      <li>[atualização 2024-11-21] talvez coisas do palácio</li>
+      <li>botão "máximo comprado" para pôr todas as vagas/espaços no máximo que dá para comprar com pérolas</li>
         <ul>
-          <li>what's "max pearlable"?</li>
+          <li>qual é o "máximo comprável"?</li>
         </ul>
-      <li>worker ranks are in linear stat space, should probably rework it to use "chance of achieving" space
+      <li>a posição dos atributos usa uma escala linear; talvez deva usar a "chance de conseguir"
         <ul>
-          <li>ex: 98.55 workspeed giant shows as 56% rank when actually it is top 10% in "chance of achieving" space</li>
+          <li>ex.: um gigante com 98.55 de velocidade de trabalho aparece na posição 56%, mas está entre os 10% melhores na "chance de conseguir"</li>
         </ul>
       </li>
-      <li>for some reason mousemove while hovering a node triggers continuous recalculations</li>
-      <li>change (again) the job resource sharing principle when negative profit jobs are involved</li>
+      <li>por algum motivo, mexer o mouse sobre um node refaz as contas o tempo todo</li>
+      <li>mudar (de novo) a divisão de recursos quando há trabalhos com prejuízo</li>
         <ul>
-          <li>when positive profit jobs A, B and negative profit jobs C, D are sharing the same resource,
-            A and B should split half of the resource proprtionally to their profits, while
-            C and D should split the remaining half of the resource equally
+          <li>quando os trabalhos A e B, com lucro, e C e D, com prejuízo, dividem o mesmo recurso, A e B deveriam dividir metade dele na proporção do lucro, e C e D, a outra metade em partes iguais
           </li>
         </ul>
-      <li>home > when hovering an inactive plantzone, show the profit estimate (with optimal worker from optimal town?)</li>
-      <li>need to rethink default "random art gob" hire since gobs are not BiS anymore</li>
+      <li>início > ao passar o mouse num node inativo, mostrar a estimativa de lucro (com o melhor trabalhador da melhor cidade?)</li>
+      <li>repensar a contratação padrão de "goblin artesão aleatório", porque goblins não são mais os melhores</li>
         <ul>
-          <li>a quick popup would be nice right after clicking <strong>hire</strong> asking 👺 or 🐢</li>
-          <li>need to get a list of hireables per town to hire town-specific kind of 👺</li>
+          <li>seria bom uma janelinha logo depois de clicar em <strong>contratar</strong> perguntando 👺 ou 🐢</li>
+          <li>falta a lista de quem dá para contratar em cada cidade, para contratar o 👺 certo de cada uma</li>
           <ul>
-            <li>investigate via worker registration items (id 64000+)</li>
+            <li>investigar pelos itens de registro de trabalhador (id 64000+)</li>
           </ul>
         </ul>
-      <li>totals pane > split out personal items storage CP</li>
+      <li>painel de totais > separar o CP de armazém dos itens pessoais</li>
         <ul>
-          <li>make multiple queries to housecraft and compare</li>
+          <li>fazer várias buscas de casas e comparar</li>
         </ul>
-      <li>handle lodging/storage in steps (like in AstroAllano's sheet) instead of linear sharing</li>
+      <li>tratar alojamento/armazém em degraus (como na planilha de AstroAllano), e não em divisão linear</li>
         <ul>
-          <li>same idea with connections</li>
+          <li>a mesma ideia para as ligações</li>
         </ul>
-      <li>worker editor > hide charkeys not hireable in current town</li>
-      <li>smart worker↔job rearrangement within a town</li>
+      <li>editor de trabalhador > esconder os tipos que não dá para contratar na cidade atual</li>
+      <li>troca inteligente de trabalhador↔trabalho dentro da cidade</li>
         <ul>
-          <li>take both innate stat, current skills and potential reroll prospects into account</li>
+          <li>considerar os atributos iniciais, as habilidades atuais e as possíveis trocas</li>
         </ul>
-      <li>on first run, pick server using geoip</li>
-      <li>some of morningland workers' levelup stats still unknown, using values from older cities</li>
-      <li>[2023-05-31 patch]</li>
+      <li>na primeira vez, escolher o servidor pela localização</li>
+      <li>alguns atributos por nível dos trabalhadores da Terra do Amanhecer ainda são desconhecidos; uso os valores das cidades antigas</li>
+      <li>[atualização 2023-05-31]</li>
         <ul>
-          <li>implement species-restricted plantzones and workshops</li>
+          <li>nodes e oficinas restritos por raça</li>
         </ul>
-      <li>when exporting/importing, show what exactly is being -ported (maybe even choose with checkboxes?)</li>
-      <li>show real house positions in housecraft viewer</li>
-      <li>when optimizing skills, try to keep new skill of same type at same position as old one</li>
+      <li>ao exportar/importar, mostrar o que exatamente vai junto (talvez até escolher com opções?)</li>
+      <li>mostrar a posição real das casas no visualizador de casas</li>
+      <li>ao otimizar habilidades, tentar manter a nova no mesmo lugar da antiga do mesmo tipo</li>
         <ul>
-          <li>don't optimize +2 wspd into +2 wspd with no benefit</li>
+          <li>não trocar +2 de velocidade por outra +2 sem ganho</li>
         </ul>
-      <li>add lodging/storage support to workshop system</li>
-      <li>on item icon hover: show tooltip with name and price</li>
-      <li>workerlist: show drops instead of pzname</li>
-      <li>grade towns/workers graphically with bar charts</li>
-      <li>map tweaks
+      <li>alojamento/armazém no sistema de oficinas</li>
+      <li>ao passar o mouse no ícone do item: mostrar nome e preço</li>
+      <li>lista de trabalhadores: mostrar os drops em vez do nome do node</li>
+      <li>comparar cidades/trabalhadores com gráficos de barras</li>
+      <li>ajustes no mapa
         <ul>
-          <li>node hover: highlight potential path to town</li>
-          <li>deal with missing tiles</li>
+          <li>passar o mouse num node: destacar o caminho possível até a cidade</li>
+          <li>tratar os pedaços que faltam no mapa</li>
         </ul>
       </li>
-      <li>profit calculation: include feed cost</li>
-      <li>map: optionally show RegionGroups</li>
-      <li>unify job description strings - node 1565 should say "silk production" like ingame workerlist</li>
-      <li>introduce skill roll chances somehow</li>
+      <li>conta do lucro: incluir o custo da ração</li>
+      <li>mapa: mostrar os grupos de regiões, se quiser</li>
+      <li>unificar os nomes dos trabalhos: o node 1565 deveria dizer "produção de seda", como na lista do jogo</li>
+      <li>incluir de algum jeito a chance de tirar cada habilidade</li>
       <ul>
-        <li>help decide which skills should and should not be rerolled?</li>
-        <li>ex: for existing worker skill, show if it's going to get better or worse after 5 rerolls</li>
+        <li>ajudar a decidir quais habilidades trocar?</li>
+        <li>ex.: para cada habilidade atual, mostrar se deve melhorar ou piorar depois de 5 trocas</li>
       </ul>
-      <li>detect unsellable items using current market offers divided by lifetime volume</li>
+      <li>achar itens que não vendem, com as ofertas atuais do mercado divididas pelo volume total</li>
       <ul>
-        <li>different items have different lifetime though</li>
+        <li>mas cada item está no jogo há um tempo diferente</li>
       </ul>
-      <li>detect and apply price floors and ceilings (±7.5%)</li>
-      <li>show the age of last market fetch</li>
-      <li>apparently OBS in Capture Window mode does not capture basic HTML tooltips, only custom rolled CSS ones</li>
-      <li>try precalculating the best species (with skills) for each town-plantzone pair</li>
+      <li>achar e usar os pisos e tetos de preço (±7.5%)</li>
+      <li>mostrar há quanto tempo os preços foram buscados</li>
+      <li>parece que o OBS, em Captura de Janela, não grava as dicas comuns do HTML, só as feitas em CSS</li>
+      <li>tentar calcular antes a melhor raça (com habilidades) para cada par de cidade e node</li>
         <ul>
-          <li>this will not work - luck skill decisions depend on lucky items prices</li>
-          <li>it is however possible to precalculate all skills that are not luck, so only 3 skills require placement in runtime</li>
-          <li>can add a button "calculate now" though; tie to price snapshot hash?</li>
-          <li>could allow for correct and fast 👺/🐢 in node pane and elsewhere</li>
+          <li>isso não funciona: escolher sorte depende do preço dos itens com sorte</li>
+          <li>mas dá para calcular antes todas as habilidades que não são de sorte, e só 3 ficam para a hora</li>
+          <li>dá para ter um botão "calcular agora"; ligar ao retrato dos preços?</li>
+          <li>permitiria mostrar 👺/🐢 certo e rápido no painel do node e em outros lugares</li>
         </ul>
     </ul>
 
-    <h2>Misc</h2>
-    <p><RouterLink to="/workshops">House Usage</RouterLink></p>
-    <p><RouterLink to="/housecraft">HouseCraft Viewer</RouterLink></p>
-    <p><RouterLink to="/droprates">Droprates</RouterLink></p>
-    <p><RouterLink to="/fishsize">Fishsize</RouterLink></p>
-    <p><RouterLink to="/routertests">Router Tests</RouterLink></p>
-    <p><RouterLink to="/regionmap">RegionGroup Map</RouterLink></p>
-    <p><RouterLink to="/lodging">All Towns Lodging (deprecated)</RouterLink></p>
+    <h2>Outras páginas</h2>
+    <p><RouterLink to="/workshops">Uso das casas</RouterLink></p>
+    <p><RouterLink to="/housecraft">Visualizador de casas</RouterLink></p>
+    <p><RouterLink to="/droprates">Taxas de drop</RouterLink></p>
+    <p><RouterLink to="/fishsize">Tamanho dos peixes</RouterLink></p>
+    <p><RouterLink to="/routertests">Testes de caminhos</RouterLink></p>
+    <p><RouterLink to="/regionmap">Mapa dos grupos de regiões</RouterLink></p>
+    <p><RouterLink to="/lodging">Alojamento de todas as cidades (antigo)</RouterLink></p>
   </div>
 
 </template>

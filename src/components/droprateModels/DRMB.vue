@@ -536,15 +536,13 @@ makeChartBHist() {
 </script>
 
 <template>
-  <span class="title">Model B</span>
-  <span>: majority (1-λ) of points are zero, but
-  λ points are from a binomial distribution with such <i>np</i>, that
-  λ<i>np</i> = M</span>
+  <span class="title">Modelo B</span>
+  <span>: a maioria dos pontos (1-λ) é zero, mas λ pontos vêm de uma distribuição binomial com <i>np</i>, em que λ<i>np</i> = M</span>
 
   <template v-if="modelB">
-    <p>Sweeping through <i>np</i> values in
+    <p>Testando <i>np</i> valores no
     {{ formatFixed(this.sweep_lo, 2) }}…{{ formatFixed(this.sweep_hi, 2) }}
-    range:</p>
+    intervalo:</p>
     
     <div>
       <div style="float:left;">
@@ -556,7 +554,7 @@ makeChartBHist() {
             <table>
               <tr><th></th><th>np</th><th>n</th><th>MSE</th><th v-if="0">χ²</th><th>p-val</th></tr>
               <tr v-if="modelBSweep.result">
-                <td>Best fit:</td>
+                <td>Melhor ajuste:</td>
                 <td>{{ formatFixed(modelBSweep.result.np, 3) }}</td>
                 <td>{{ modelBSweep.result.n }}</td>
                 <td>{{ formatFixed(modelBSweep.result.loss.mse, 2) }}</td>
@@ -586,28 +584,28 @@ makeChartBHist() {
           <v-chart :option="makeChartBHist" />
         </div>
         <div>
-          Bin 0 has 1-λ ≈ {{ formatFixed(stats.unlucky.len) }} samples removed, {{ formatFixed(histogramLuckOnly.arr[0][1]) }} remaining<br/>
-          Depending on actual λ could potentially be {{ formatFixed(histogramLuckOnly.err[0][1]) }}…{{ formatFixed(histogramLuckOnly.err[0][2]) }} remaining
+          O grupo 0 tem 1-λ ≈ {{ formatFixed(stats.unlucky.len) }} amostras retiradas, {{ formatFixed(histogramLuckOnly.arr[0][1]) }} restantes<br/>
+          Conforme o λ real, poderiam ser {{ formatFixed(histogramLuckOnly.err[0][1]) }}…{{ formatFixed(histogramLuckOnly.err[0][2]) }} restantes
           <p v-if="npRangeForBinary">
-            Corresponding range for <i>np</i>: {{ formatFixed(npRangeForBinary.min, 3) }}…{{ formatFixed(npRangeForBinary.max, 3) }}
+            Intervalo correspondente para <i>np</i>: {{ formatFixed(npRangeForBinary.min, 3) }}…{{ formatFixed(npRangeForBinary.max, 3) }}
           </p>
         </div>
       </div>
       <div v-else>
-        bad parameters
+        parâmetros inválidos
       </div>
       
       <div style="clear:both;"></div>
     </div>
 
     <div>
-      <p class="fsxs">MSE: <i>Σ (observed - model)²</i>, discard nothing ← this is used for fitting</p>
+      <p class="fsxs">MSE: <i>Σ (observado - modelo)²</i>, sem descartar nada ← usado no ajuste</p>
       <template v-if="npRangeForBinary">
-        <p class="fsxs">p-val: <a href="https://en.wikipedia.org/wiki/Binomial_test">exact</a></p>
+        <p class="fsxs">p-val: <a href="https://en.wikipedia.org/wiki/Binomial_test">exato</a></p>
       </template>
       <template v-else>
-        <p class="fsxs">χ²: discard bins where model &lt; 3, then <i>Σ (observed - model)² / model</i></p>
-        <p class="fsxs">p-val: <i>1 - chisquare.cdf(χ², bins - 1 - dof)</i> ← on small datasets this depends too much on previous step discards</p>
+        <p class="fsxs">χ²: descarta os grupos com modelo &lt; 3, depois <i>Σ (observado - modelo)² / modelo</i></p>
+        <p class="fsxs">p-val: <i>1 - chisquare.cdf(χ², bins - 1 - dof)</i> ← com poucos dados, isto depende demais do descarte anterior</p>
       </template>
       
     </div>

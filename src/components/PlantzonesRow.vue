@@ -38,31 +38,31 @@ export default {
 
     takenInfo() {
       const assigned = this.userStore.workedPlantzones.has(this.e.key.toString())
-      if (!assigned) return {icon: '❌', text: "not assigned"}
+      if (!assigned) return {icon: '❌', text: "sem trabalhador"}
 
       if (this.actualWorker.tnk != this.e.tnk) {
-        let text = `town used: ${this.gameStore.nodeName(this.actualWorker.tnk)}\n` + 
-                   `suggested: ${this.gameStore.nodeName(this.e.tnk)}`
+        let text = `cidade usada: ${this.gameStore.nodeName(this.actualWorker.tnk)}\n` + 
+                   `sugerida: ${this.gameStore.nodeName(this.e.tnk)}`
         if (this.actualWorker.tnk in this.e.alt_towns_profits) {
           const ratio = this.e.dailyPerCp / this.e.alt_towns_profits[this.actualWorker.tnk]
-          text += ` (${formatFixed(ratio * 100 - 100)}% better)`
+          text += ` (${formatFixed(ratio * 100 - 100)}% melhor)`
         }
         return {icon: '⚠️', text}
       }
       
       if (this.actualWorker.charkey != this.e.charkey) {
-        let text = `worker used: ${this.gameStore.uloc.char[this.actualWorker.charkey]}\n` + 
-                   `suggested: ${this.gameStore.uloc.char[this.e.charkey]}`
+        let text = `trabalhador usado: ${this.gameStore.uloc.char[this.actualWorker.charkey]}\n` + 
+                   `sugerido: ${this.gameStore.uloc.char[this.e.charkey]}`
         let icon = '⚠️'
         if (this.actualWorker.charkey in this.e.alt_workers_profits) {
           const ratio = this.e.priceDaily / this.e.alt_workers_profits[this.actualWorker.charkey]
           if (ratio < 1.1) icon = '✔️'
-          text += ` (${formatFixed(ratio * 100 - 100)}% better)`
+          text += ` (${formatFixed(ratio * 100 - 100)}% melhor)`
         }
         return {icon, text}
       }
 
-      return {icon: '✔️', text: "all good"}
+      return {icon: '✔️', text: "tudo certo"}
     },
   },
 
@@ -105,12 +105,12 @@ export default {
       </div>
     </td>
     <td class="tac">
-      <abbr class="tooltip nound" :title="e.alt_towns.map(obj => `${gameStore.nodeName(obj.tnk)}: ${formatFixed(obj.dailyPerCp, 2)} M$/day/CP → ${formatFixed(100*obj.dailyPerCp/e.dailyPerCp)}%`).join('\n')">{{ gameStore.nodeName(e.tnk) }}</abbr>
+      <abbr class="tooltip nound" :title="e.alt_towns.map(obj => `${gameStore.nodeName(obj.tnk)}: ${formatFixed(obj.dailyPerCp, 2)} M$/dia/CP → ${formatFixed(100*obj.dailyPerCp/e.dailyPerCp)}%`).join('\n')">{{ gameStore.nodeName(e.tnk) }}</abbr>
     </td>
     <td class="tac">{{ formatFixed(e.dist, 0) }}</td>
     <td class="tac">{{ e.cp }}</td>
     <td class="tac">
-      <abbr class="tooltip nound" :title="e.alt_workers.map(obj => `${gameStore.uloc.char[obj.charkey]}: ${formatFixed(obj.priceDaily, 2)} M$/day → ${formatFixed(100*obj.priceDaily/e.priceDaily)}%`).join('\n')">{{ {'goblin':'👺','giant':'🐢', 'human':'👨'}[e.kind] }}</abbr>
+      <abbr class="tooltip nound" :title="e.alt_workers.map(obj => `${gameStore.uloc.char[obj.charkey]}: ${formatFixed(obj.priceDaily, 2)} M$/dia → ${formatFixed(100*obj.priceDaily/e.priceDaily)}%`).join('\n')">{{ {'goblin':'👺','giant':'🐢', 'human':'👨'}[e.kind] }}</abbr>
     </td>
     <td class="tac">{{ formatFixed(e.wspd+5, 1) }}</td>
     <td class="tac">

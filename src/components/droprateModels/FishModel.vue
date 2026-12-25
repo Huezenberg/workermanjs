@@ -300,7 +300,7 @@ export default {
           max: this.mode_relative ? (this.stats.max < 5 ? this.stats.max + 1 : null) : this.avg_size * 3,
         },
         yAxis: { 
-          name: '% of total',
+          name: '% do total',
           nameGap: 11,
           axisLine: { onZero: false } ,
           axisLabel: {
@@ -322,7 +322,7 @@ export default {
             },
           },
           {
-            name: 'curve Σ',
+            name: 'Σ das curvas',
             type: 'line',
             datasetIndex: 1,
             encode: { x: 0, y: 1 },
@@ -337,7 +337,7 @@ export default {
           source: asPercentages(bell)
         })
         chartOption.series.push({
-          name: `curve ${i}`,
+          name: `curva ${i}`,
           type: 'line',
           datasetIndex: 2 + i,
           encode: { x: 0, y: 1 },
@@ -355,7 +355,7 @@ export default {
 
 <template>
   <div>
-    <button v-for="(_, index) in presets" @click="loadPreset(index)">preset{{ index }}</button>
+    <button v-for="(_, index) in presets" @click="loadPreset(index)">modelo pronto{{ index }}</button>
 
     <table>
       <tr v-for="(_, index) in curves">
@@ -370,7 +370,7 @@ export default {
         />
       </tr>
     </table>
-    <button @click="addCurve">add curve</button>
+    <button @click="addCurve">adicionar curva</button>
   </div>
 
   <div id="chartHisto" style="float:left;" v-if="modelC.bell">

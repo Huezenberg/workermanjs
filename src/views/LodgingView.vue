@@ -41,14 +41,14 @@ export default {
 <template>
   <main>
     
-    Total lodging slots: {{ userStore.haveLodging.slots.total }}<br/>
-    Total CP spent: {{ userStore.haveLodging.cp.total }}<br/>
+    Total de vagas de alojamento: {{ userStore.haveLodging.slots.total }}<br/>
+    Total de CP gasto: {{ userStore.haveLodging.cp.total }}<br/>
 
     <table>
       <tr>
         <th></th>
-        <th>Town / House</th>
-        <th>Lodging</th>
+        <th>Cidade / Casa</th>
+        <th>Alojamento</th>
         <th>CP</th>
       </tr>
       <template v-for="(o, tk) in gameStore.lodgingPerTown">
@@ -69,7 +69,7 @@ export default {
           <td>
             <input type="checkbox" v-model="userStore.lodgingTaken[house.key]">
           </td>
-          <td><a :href="'https://bdocodex.com/us/npc/'+house.key">{{ gameStore.uloc.char[house.key] }}</a></td>
+          <td><a :href="'https://bdocodex.com/pt/npc/'+house.key">{{ gameStore.uloc.char[house.key] }}</a></td>
           <td>{{ house.lodgingSpaces }}</td>
           <td>{{ house.CP }}</td>
         </tr>

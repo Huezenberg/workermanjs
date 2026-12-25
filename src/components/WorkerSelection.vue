@@ -80,12 +80,11 @@ export default {
 <template>
   <template v-if="hk">
     
-    <div>Nearest idle workers for {{ gameStore.uloc.char[hk] }} {{ workshop.label ? '"'+workshop.label+'"' : '' }} 
-      ({{ workshop.manualWorkload }} workload, {{ workshop.manualCycleIncome }} $/cycle,
-      type: {{ workshop.industry }} 
-      <abbr class="tooltip" title="see Settings > 🏭Workshops">ℹ</abbr>):
+    <div>Trabalhadores parados mais próximos para {{ gameStore.uloc.char[hk] }} {{ workshop.label ? '"'+workshop.label+'"' : '' }} 
+      ({{ workshop.manualWorkload }} de carga de trabalho, {{ workshop.manualCycleIncome }} $/ciclo, tipo: {{ workshop.industry }} 
+      <abbr class="tooltip" title="veja Configurações > 🏭Oficinas">ℹ</abbr>):
       <template v-if="freeWorkers.length == 0">
-        None
+        Nenhum
       </template>
     </div>
     
@@ -93,14 +92,14 @@ export default {
     <template v-if="freeWorkers.length">
     <table>
       <tr>
-        <th>town</th>
-        <th>worker</th>
-        <th>walk</th>
-        <th>cycles/day</th>
-        <th>+M$/day</th>
+        <th>cidade</th>
+        <th>trabalhador</th>
+        <th>distância</th>
+        <th>ciclos/dia</th>
+        <th>+M$/dia</th>
         <th>+CP</th>
-        <th>M$/day/CP</th>
-        <th>action</th>
+        <th>M$/dia/CP</th>
+        <th>ação</th>
       </tr>
       <template v-for="e in freeWorkers">
         <tr v-if="e.profit.distance < 1E6">
@@ -119,9 +118,9 @@ export default {
             {{ formatFixed(e.profit.priceDaily, 2) }}
           </td>
           <td>
-            <abbr class="tooltip" :title="'connection cost:\n'+Array.from(e.path, nk => `${routingStore.routing.autotakenNodes.has(nk) ? 0 : gameStore.nodes[nk].CP} ${gameStore.uloc.node[nk]}`).join('\n')">
+            <abbr class="tooltip" :title="'custo da ligação:\n'+Array.from(e.path, nk => `${routingStore.routing.autotakenNodes.has(nk) ? 0 : gameStore.nodes[nk].CP} ${gameStore.uloc.node[nk]}`).join('\n')">
               {{ e.mapCp }}
-            </abbr>+<abbr class="tooltip" title="see Settings > 🏭Workshops">
+            </abbr>+<abbr class="tooltip" title="veja Configurações > 🏭Oficinas">
               {{ e.houseCp }}
             </abbr>+<abbr class="tooltip" :title="e.infraTooltip">
               {{ e.townCp }}
@@ -132,7 +131,7 @@ export default {
           </td>
           <td>
             <button @click="assign(e.w, hk)">
-              assign
+              enviar
             </button>
           </td>
         </tr>

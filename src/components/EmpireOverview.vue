@@ -101,9 +101,9 @@ export default {
 
 <template>
   <nav style="margin-top: 0.5rem; margin-bottom: 0.5rem;">
-    <span @click="activeTab = 'daily'" :class="{tab: 1, green: activeTab != 'daily'}">Daily Yields</span>
-    <span @click="activeTab = 'worst'" :class="{tab: 1, green: activeTab != 'worst'}">Worst Taken</span>
-    <span @click="activeTab = 'best'" :class="{tab: 1, green: activeTab != 'best'}">Best Untaken</span>
+    <span @click="activeTab = 'daily'" :class="{tab: 1, green: activeTab != 'daily'}">Produção por dia</span>
+    <span @click="activeTab = 'worst'" :class="{tab: 1, green: activeTab != 'worst'}">Piores em uso</span>
+    <span @click="activeTab = 'best'" :class="{tab: 1, green: activeTab != 'best'}">Melhores livres</span>
   </nav>
 
   <div v-if="activeTab == 'daily'">
@@ -111,7 +111,7 @@ export default {
       <thead>
         <tr>
           <th>Item</th>
-          <th>Qty</th>
+          <th>Qtd.</th>
           <th>M$</th>
         </tr>
       </thead>
@@ -130,38 +130,38 @@ export default {
       </tbody>
     </table>
 
-    Cycles total:<br/>
-    🗺️plantzones: {{ formatFixed(userStore.cyclesTally.pz) }}<br/>
+    Total de ciclos:<br/>
+    🗺️nodes: {{ formatFixed(userStore.cyclesTally.pz) }}<br/>
     <template v-if="userStore.cyclesTally.workshop > 0">
-      🏭workshops: {{ formatFixed(userStore.cyclesTally.workshop) }}<br/>
+      🏭oficinas: {{ formatFixed(userStore.cyclesTally.workshop) }}<br/>
     </template>
-    🌻farming: <abbr class="tooltip" title="no idea, depends on weather">0</abbr><br/>
-    = {{ formatFixed(userStore.cyclesTally.chicken) }} chicken/day
+    🌻cultivo: <abbr class="tooltip" title="não dá para saber, depende do clima">0</abbr><br/>
+    = {{ formatFixed(userStore.cyclesTally.chicken) }} frangos/dia
   </div>
 
 
   <template v-if="activeTab == 'worst'">
     <span class="fsxs">
-      Sorted by efficiency with your currently assigned worker. Might be the node is alright but is using a bad worker!
+      Em ordem de eficiência, com o trabalhador que você enviou. O node pode ser bom e estar com um trabalhador ruim!
     </span>
     <table class="stickyhead">
       <thead>
         <tr>
-          <th rowspan="2">town</th>
-          <th rowspan="2">job</th>
-          <th rowspan="2">M$/day</th>
+          <th rowspan="2">cidade</th>
+          <th rowspan="2">trabalho</th>
+          <th rowspan="2">M$/dia</th>
           <th colspan="2">CP</th>
           <th rowspan="2">
-            efficiency
-            <abbr class="tooltip" title="profit divided by CP">ℹ</abbr>
+            eficiência
+            <abbr class="tooltip" title="lucro dividido pelo CP">ℹ</abbr>
           </th>
         </tr>
         <tr>
           <th class="rowspanned colspanned">
-            &nbsp;job <abbr class="tooltip" title="cost of the node (for plantzones) OR cost of the house (for workshops)">ℹ</abbr>
+            &nbsp;trabalho <abbr class="tooltip" title="custo do node OU custo da casa (nas oficinas)">ℹ</abbr>
           </th>
           <th class="colspanned">
-            town <abbr class="tooltip" title="worker lodging + material storage">ℹ</abbr>
+            cidade <abbr class="tooltip" title="alojamento do trabalhador + armazém dos materiais">ℹ</abbr>
           </th>
         </tr>
       </thead>
@@ -202,20 +202,18 @@ export default {
 
   <template v-if="activeTab == 'best'">
     <span class="fsxs">
-      Compares
+      Compara
       <select v-model="selectedSearchRange" class="fsxs">
         <option>12</option>
         <option>24</option>
         <option>36</option>
         <option>48</option>
       </select>
-      nearest (by CP) untaken nodes of each town. 
-      Uses stats of median 40lvl artisans. 
-      Stash at:
+      nodes livres mais próximos (em CP) de cada cidade. Usa os atributos medianos de artesãos de nível 40. Guardar em:
       <select v-model="selectedRedirect" class="fsxs">
-        <option value="-2">ignore storage cost</option>
-        <option value="-1">worker hometown</option>
-        <option value="0">cheapest storage 🧊</option>
+        <option value="-2">ignorar o custo do armazém</option>
+        <option value="-1">cidade do trabalhador</option>
+        <option value="0">armazém mais barato 🧊</option>
         <option v-for="tnk in gameStore.townsWithRedirectableStorage" :value="tnk">
           {{ gameStore.uloc.node[tnk] }}
         </option>
@@ -225,13 +223,13 @@ export default {
     <table class="stickyhead">
       <thead>
         <tr>
-          <th>🛏️town</th>
-          <th>job</th>
-          <th>worker</th>
-          <th>+M$/day</th>
+          <th>🛏️cidade</th>
+          <th>trabalho</th>
+          <th>trabalhador</th>
+          <th>+M$/dia</th>
           <th>+CP</th>
-          <th>M$/day/CP</th>
-          <th v-if="0">+efficiency</th>
+          <th>M$/dia/CP</th>
+          <th v-if="0">+eficiência</th>
         </tr>
       </thead>
       <tbody>
@@ -258,7 +256,7 @@ export default {
             
           </td>
           <td class="tac">
-            <abbr v-if="j.alt_workers" class="tooltip nound" :title="j.alt_workers.map(obj => `${gameStore.uloc.char[obj.charkey]}: ${formatFixed(obj.priceDaily, 2)} M$/day = ${formatFixed(100*obj.priceDaily/j.priceDaily)}%`).join('\n')">{{ {'goblin':'👺','giant':'🐢', 'human':'👨'}[j.kind] }}</abbr>
+            <abbr v-if="j.alt_workers" class="tooltip nound" :title="j.alt_workers.map(obj => `${gameStore.uloc.char[obj.charkey]}: ${formatFixed(obj.priceDaily, 2)} M$/dia = ${formatFixed(100*obj.priceDaily/j.priceDaily)}%`).join('\n')">{{ {'goblin':'👺','giant':'🐢', 'human':'👨'}[j.kind] }}</abbr>
           </td>
           <td class="tac">
             {{ formatFixed(j.priceDaily, 2) }}

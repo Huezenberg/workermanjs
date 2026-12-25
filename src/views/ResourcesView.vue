@@ -115,7 +115,7 @@ export default {
   <ModalDialog v-model:show="importDialogVisible">
     <form @submit.prevent="fileImport($event)">
       <input type="file" accept=".json" @click="fileImport()" />
-      <button>import</button>
+      <button>importar</button>
     </form>
   </ModalDialog>
 
@@ -126,7 +126,7 @@ export default {
       :workload="floatingDialogWkld"
       v-model:show="floatingDialogVisible"
     /><br/>
-    Test on node:
+    Testar no node:
     <select v-model="floatingDialogWkld">
       <option 
         v-for="pzk in gameStore.regionGroups[floatingDialogRgroup]" 
@@ -136,7 +136,7 @@ export default {
       </option>
     </select>
     <br/>
-    With workspeed:
+    Com velocidade de trabalho:
     <input 
       type="range" 
       class="vmid"
@@ -149,22 +149,22 @@ export default {
   </ModalDialog>
 
   <div id="toptext">
-    <p>These values are shown ingame as green bars at world map > resource view.</p>
-    <p>However, the client has several resource bars hidden/misplaced, for those you can check the current workload in worker assignment panel ingame and infer the resource% from that.</p>
-    <p>Low (exhausted) resource means workloads of relevant nodes are increased (up to 2x of base) so each job takes longer to complete.</p>
-    <p>If unspecified here, 0% resource will be used (= max workload = longest cycle = min cycles per day = min profit)</p>
+    <p>Estes valores aparecem no jogo como barras verdes em mapa-múndi > visão de recursos.</p>
+    <p>Mas o jogo esconde ou desloca várias barras. Para essas, veja no jogo a carga de trabalho atual na janela de envio do trabalhador e deduza a % de recurso a partir dela.</p>
+    <p>Recurso baixo (esgotado) aumenta a carga de trabalho dos nodes (até 2x a base), e cada trabalho demora mais.</p>
+    <p>Se nada for informado aqui, vale 0% de recurso (= carga máxima = ciclo mais longo = menos ciclos por dia = lucro mínimo)</p>
     
     <details>
-      <summary>Advanced</summary>
-      <button @click="importDialogVisible = true">import</button>
-      <button @click="fileExport()">export</button>
-      <button @click="clear()">clear</button>
+      <summary>Avançado</summary>
+      <button @click="importDialogVisible = true">importar</button>
+      <button @click="fileExport()">exportar</button>
+      <button @click="clear()">limpar</button>
       <label>
-        <input type="checkbox" v-model="userStore.allowFloating">allow floating resources
+        <input type="checkbox" v-model="userStore.allowFloating">permitir recursos variáveis
       </label>
       <span v-if="userStore.allowFloating">
-        <button @click="setAllFloating(true)">all floating</button>
-        <button @click="setAllFloating(false)">all constant</button>
+        <button @click="setAllFloating(true)">todos variáveis</button>
+        <button @click="setAllFloating(false)">todos fixos</button>
       </span>
     </details>
   </div>
@@ -173,8 +173,8 @@ export default {
     <thead>
       <tr>
         <th>RG</th>
-        <th>Resource %</th>
-        <th>Contains nodes with workload (base → current)</th>
+        <th>% de recurso</th>
+        <th>Nodes incluídos, com a carga de trabalho (base → atual)</th>
       </tr>
     </thead>
     <tbody>
@@ -191,12 +191,12 @@ export default {
             </label>
           </template>
           <template v-if="userStore.allowFloating && userStore.useFloatingResources[rgk]">
-            floating<br/>
+            variável<br/>
             ~{{ formatFixed(userStore.medianResources[rgk], 2) }}
-            <button @click="showDialog(rgk)">edit</button>
+            <button @click="showDialog(rgk)">editar</button>
           </template>
           <template v-else>
-            constant<br/>
+            fixo<br/>
             <input type="number" v-model.number="userStore.regionResources[rgk]" min="0" max="100" step="0.01" class="w42em">
           </template>
         </td>

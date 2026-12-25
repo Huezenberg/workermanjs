@@ -324,20 +324,20 @@ export default {
 
       <table class="borderless">
         <tr>
-          <td>name:</td>
+          <td>nome:</td>
           <td>
             <input v-model="workerEditing.label" style="width:10em;">
-            lvl.{{ workerEditing.level }} 
+            nv.{{ workerEditing.level }} 
             <button @click="levelupMe(workerEditing.level+1)">🠕</button>
             <button @click="recalcStats(workerEditing.charkey, workerEditing.level-1)">🠗</button>
             <button v-if="0" @click="levelupMe(40)" class="tooltip-btn" data-tooltip="random to max">🠕🠕</button>
             <div style="float:right;">
-              <button v-if="wasChanged && workerInitial" @click="revert()">revert</button>
+              <button v-if="wasChanged && workerInitial" @click="revert()">desfazer</button>
             </div>
           </td>
         </tr>
         <tr>
-          <td>type:</td>
+          <td>tipo:</td>
           <td>
             <template v-if="prerelease_charkind">
               <select @change="recalcStats($event.target.value, workerEditing.level)" :value="workerEditing.charkey">
@@ -354,7 +354,7 @@ export default {
 
 
         <tr v-if="workerEditing.job && gameStore.jobIsPz(workerEditing.job)">
-          <td>stash:</td>
+          <td>guardar em:</td>
           <td>
             <select v-model="workerEditing.job.storage">
               <option v-for="tnk in gameStore.townsWithRedirectableStorage" :value="tnk">
@@ -366,11 +366,11 @@ export default {
 
 
         <tr>
-          <td>job:</td>
+          <td>trabalho:</td>
           <td>
             
             <template v-if="gameStore.jobIsIdle(workerEditing.job)">
-              idle
+              parado
             </template>
 
             <template v-else-if="gameStore.jobIsPz(workerEditing.job)">
@@ -389,7 +389,7 @@ export default {
               ✍️
               <input class="workshop-label-input" v-model="workerEditing.job.label"/>
               @
-              <input type="number" class="float4" step="0.1" v-model.number="workerEditing.job.profit"/>M$/day
+              <input type="number" class="float4" step="0.1" v-model.number="workerEditing.job.profit"/>M$/dia
               <input type="number" class="float4" v-model.number="workerEditing.job.cp"/>CP
             </template>
 
@@ -409,10 +409,10 @@ export default {
               /
               {{ userStore.userWorkshops[workerEditing.job.hk].manualWorkload }}
 
-              <abbr class="tooltip" title="see Settings > 🏭Workshops">ℹ</abbr>
+              <abbr class="tooltip" title="veja Configurações > 🏭Oficinas">ℹ</abbr>
 
               <span class="fsxs">
-                [type: {{ userStore.userWorkshops[workerEditing.job.hk].industry }}]
+                [tipo: {{ userStore.userWorkshops[workerEditing.job.hk].industry }}]
               </span>
 
             </template>
@@ -421,30 +421,30 @@ export default {
               ✍️
               <input class="workshop-label-input" v-model="workerEditing.job.label"/>
               @
-              <input type="number" class="float4" step="0.1" v-model.number="workerEditing.job.profit"/>M$/day
+              <input type="number" class="float4" step="0.1" v-model.number="workerEditing.job.profit"/>M$/dia
               <input type="number" class="float4" v-model.number="workerEditing.job.cp"/>CP
             </template>
 
             <template v-else>
-              UNKNOWN_JOBTYPE
+              TRABALHO_DESCONHECIDO
             </template>
             
           </td>
         </tr>
 
         <tr v-if="workerEditing.job && gameStore.jobIsPz(workerEditing.job) || gameStore.jobIsWorkshop(workerEditing.job)">
-          <td>cycle:</td>
+          <td>ciclo:</td>
           <td>
             {{ formatFixed(24*60 / initialProfit.cyclesDaily, 1) }} 
             <span v-if="newProfit.cyclesDaily != initialProfit.cyclesDaily">
               → {{ formatFixed(24*60 / newProfit.cyclesDaily, 1) }}
             </span>
-            minutes
+            minutos
           </td>
         </tr>
 
         <tr v-if="workerEditing.job">
-          <td>$/day:</td>
+          <td>$/dia:</td>
           <td>
             <template v-if="gameStore.jobIsPz(workerEditing.job) || gameStore.jobIsWorkshop(workerEditing.job)">
               {{ spaceSep(initialProfit.priceDaily) }} 
@@ -464,19 +464,19 @@ export default {
         <tr><td colspan="2">
           <table class="borderless" v-if="gameStore.ready">
             <tr>
-              <th>stats:</th>
-              <th class="fsxs">rank</th>
-              <th>sheet</th>
+              <th>atributos:</th>
+              <th class="fsxs">posição</th>
+              <th>ficha</th>
               <th>+</th>
-              <th>skill</th>
+              <th>habilidade</th>
               <th>=</th>
               <th>final</th>
               <th></th>
             </tr>
             <tr class="center">
               <td rowspan="3">
-                <button @click="setStatsMedian()" class="fsxxs">median</button><br/>
-                <button @click="setStatsRandom()" class="fsxxs">random</button>
+                <button @click="setStatsMedian()" class="fsxxs">mediano</button><br/>
+                <button @click="setStatsRandom()" class="fsxxs">aleatório</button>
               </td>
               <td class="fsxs">
                 {{ formatFixed(statRank.wspd_rank*100, 1) }}%
@@ -513,15 +513,15 @@ export default {
           </table>
         </td></tr>
         <tr class="center">
-          <td>skills:</td>
+          <td>habilidades:</td>
           <td>
             <div style="float:right;">
               <button @click="workerEditing.skills = []">
-                clear
+                limpar
               </button>
               {{  }}
               <button :disabled="!canOptimize" @click="suggestBestSkills()">
-                optimize
+                otimizar
               </button>
             </div>
           </td>
@@ -546,7 +546,7 @@ export default {
       
       <template v-if="gameStore.ready && workerEditing.job && gameStore.jobIsPz(workerEditing.job) && workerEditing.job.pzk in gameStore.plantzones && gameStore.plantzones[workerEditing.job.pzk].regiongroup && userStore.allowFloating">
         <input type="checkbox" v-model="userStore.useFloatingResources[gameStore.plantzones[workerEditing.job.pzk].regiongroup]">
-        use floating resource for this regionGroup
+        usar recurso variável neste grupo de regiões
       </template>
     </div>
 

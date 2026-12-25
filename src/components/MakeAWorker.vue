@@ -149,16 +149,16 @@ export default {
 
 <template>
   <div>
-    <h4>Nearest towns with hireable workers:</h4>
+    <h4>Cidades mais próximas com trabalhadores para contratar:</h4>
     
     <table v-if="this.nearestTownsHireable">
       <tr>
-        <th>🛏️town</th>
-        <th>walk</th>
-        <th>make new level 40 artisan <abbr class="tooltip" title="with median stats and a single +5🔨 skill">ℹ</abbr></th>
-        <th>+CP <abbr class="tooltip" title="node connection + town housing = total">ℹ</abbr></th>
-        <th>M$/day/CP</th>
-        <th>action</th>
+        <th>🛏️cidade</th>
+        <th>distância</th>
+        <th>criar um artesão novo de nível 40 <abbr class="tooltip" title="com atributos medianos e só uma habilidade de +5🔨">ℹ</abbr></th>
+        <th>+CP <abbr class="tooltip" title="ligação do node + casas da cidade = total">ℹ</abbr></th>
+        <th>M$/dia/CP</th>
+        <th>ação</th>
       </tr>
       <tr v-for="nt in this.nearestTownsHireable">
         <td>
@@ -170,7 +170,7 @@ export default {
         <td>
           <select v-model="selectedWorkerIndices[nt.tnk]">
             <option v-for="ksp, n in nt.workerKinds" :value="n">
-              {{ gameStore.uloc.char[ksp.stats.charkey] }} ({{ formatFixed(ksp.PZSE.profit.priceDaily, 2) }} M$/day)
+              {{ gameStore.uloc.char[ksp.stats.charkey] }} ({{ formatFixed(ksp.PZSE.profit.priceDaily, 2) }} M$/dia)
             </option>
           </select>
         </td>
@@ -183,19 +183,19 @@ export default {
           {{ formatFixed(nt.workerKinds[selectedWorkerIndices[nt.tnk]].PZSE.dailyPerCp, 3) }}
         </td>
         <td>
-          <button v-if="userStore.workedPlantzones.has(pzk.toString())" title="plantzone already occupied" disabled="true">hire+assign</button>
-          <button v-else-if="isNaN(nt.workerKinds[selectedWorkerIndices[nt.tnk]].PZSE.townCp)" title="Can't find housing, try P2W" disabled="true">hire+assign</button>
-          <button v-else-if="isNaN(nt.workerKinds[selectedWorkerIndices[nt.tnk]].PZSE.profit.dist)" title="No walk path" disabled="true">hire+assign</button>
-          <button v-else-if="gameStore.tnk2tk(nt.tnk) && gameStore.tnk2tk(nt.tnk) == 619 && !userStore.activateAncado" title="Ancado needs to be explicitly activated (see town config) to house workers" disabled="true">hire+assign</button>
+          <button v-if="userStore.workedPlantzones.has(pzk.toString())" title="este node já está ocupado" disabled="true">contratar+enviar</button>
+          <button v-else-if="isNaN(nt.workerKinds[selectedWorkerIndices[nt.tnk]].PZSE.townCp)" title="Não encontrei alojamento, tente vagas compradas" disabled="true">contratar+enviar</button>
+          <button v-else-if="isNaN(nt.workerKinds[selectedWorkerIndices[nt.tnk]].PZSE.profit.dist)" title="Sem caminho a pé" disabled="true">contratar+enviar</button>
+          <button v-else-if="gameStore.tnk2tk(nt.tnk) && gameStore.tnk2tk(nt.tnk) == 619 && !userStore.activateAncado" title="Ancado precisa ser ativado (veja a configuração da cidade) para alojar trabalhadores" disabled="true">contratar+enviar</button>
           <button v-else @click="assignWorker(nt.workerKinds[selectedWorkerIndices[nt.tnk]].PZSE)">
-            hire+assign
+            contratar+enviar
           </button>
         </td>
       </tr>
       
     </table>
     <span v-else>
-      None
+      Nenhuma
     </span>
     
     

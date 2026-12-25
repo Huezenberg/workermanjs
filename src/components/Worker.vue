@@ -42,7 +42,7 @@ export default {
 <template>
   <tr>
     <td>
-      <button @click="$emit('fire')">fire</button>
+      <button @click="$emit('fire')">demitir</button>
     </td>
     <td>
       {{ userStore.workerLabel(w) }}
@@ -74,7 +74,7 @@ export default {
     </td>
       
     <td class="center">
-      <button @click="$emit('edit')">edit</button>
+      <button @click="$emit('edit')">editar</button>
     </td>
 
     <td>
@@ -89,24 +89,24 @@ export default {
         </template>
         @
         <template v-if="userStore.displayProfitPerCp">
-          {{ formatFixed(userStore.workerIncomePerCp(w), 2) }} M$/day/CP
+          {{ formatFixed(userStore.workerIncomePerCp(w), 2) }} M$/dia/CP
         </template>
         <template v-else>
-          {{ formatFixed(userStore.workerIncome(w), 2) }} M$/day
+          {{ formatFixed(userStore.workerIncome(w), 2) }} M$/dia
         </template>
       </template>
       <template v-else>
-        idle
+        parado
       </template>
     </td>
 
     <td class="center">
-      <button v-if="w.job" @click="w.job = null">stop</button>
+      <button v-if="w.job" @click="w.job = null">parar</button>
       <template v-else>
         <div v-if="unsendable">
-          <button title="Ancado needs to be explicitly activated (see town config) to house workers" disabled="true">send</button>
+          <button title="Ancado precisa ser ativado (veja a configuração da cidade) para alojar trabalhadores" disabled="true">enviar</button>
         </div>
-        <button v-else @click="$emit('send')">send</button>
+        <button v-else @click="$emit('send')">enviar</button>
       </template>
     </td>
 

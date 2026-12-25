@@ -205,7 +205,7 @@ export default {
         grid: { left: 30, top: 30, right: 30, bottom: 40 },
         xAxis: [
           {
-            name: 'workload',
+            name: 'carga de trabalho',
             nameGap: 22,
             //inverse: true,
             //scale: true,
@@ -278,9 +278,9 @@ export default {
             const wld = p[0].value[1]
             const chance = p[0].value[2]
             const minutes = p[0].value[3]
-            return `${minutes*10} minute tier<br/>`+
-              `workload ≤ ${wld.toFixed(1)}<br/>`+
-              `resource ≥ ${mod.toFixed(1)}<br/>`+
+            return `${minutes*10} minutos<br/>`+
+              `carga de trabalho ≤ ${wld.toFixed(1)}<br/>`+
+              `recurso ≥ ${mod.toFixed(1)}<br/>`+
               `chance ${chance.toFixed(1)}%`
           },
         },
@@ -297,7 +297,7 @@ export default {
         },*/
         grid: { left: 30, top: 30, right: 30, bottom: 40 },
         xAxis: {
-          name: 'chance %',
+          name: '% de chance',
           nameLocation: 'center',
           nameGap: 22,
           type: 'value',
@@ -318,7 +318,7 @@ export default {
         },
         yAxis: [
           {
-            name: 'resource',
+            name: 'recurso',
             nameGap: 10,
             //inverse: true,
             //scale: true,
@@ -377,7 +377,7 @@ export default {
             const wld = p[0].value[1]
             const chance = p[0].value[2]
             const tier = p[0].value[3]
-            return `${formatFixed(chance, 1)}% chance to get<br/>${formatFixed(mod, 1)} or more resource %, or<br/>${formatFixed(wld, 1)} or less workload, or<br/>${formatFixed(tier*10, 1)} min → ${Math.ceil(tier)*10} min cycle`
+            return `${formatFixed(chance, 1)}% de chance de ter<br/>${formatFixed(mod, 1)}% ou mais de recurso, ou<br/>${formatFixed(wld, 1)} ou menos de carga de trabalho, ou<br/>${formatFixed(tier*10, 1)} min → ${Math.ceil(tier)*10} min de ciclo`
           },
           backgroundColor: 'var(--color-background)', 
           borderColor: 'var(--color-border)',
@@ -412,10 +412,10 @@ export default {
 </script>
 
 <template>
-  Observations at RG{{ this.rgk }}:
-  <abbr class="tooltip" title="Enter comma-separated resource values (0..100 range) observed evenly across all worker-active time.
-The order does not matter, but repeat occurence of same value does.
-You can sneak in newlines and comments like `evening,0,0.1,2, morning,3,22,0` - text will be stored, but ignored in calculations.">ℹ</abbr><br/>
+  Observações no RG{{ this.rgk }}:
+  <abbr class="tooltip" title="Digite os valores de recurso separados por vírgula (de 0 a 100), observados em intervalos iguais durante todo o tempo de trabalho.
+A ordem não importa, mas a repetição do mesmo valor importa.
+Você pode usar quebras de linha e comentários como `noite,0,0.1,2, manhã,3,22,0`: o texto é guardado, mas ignorado nas contas.">ℹ</abbr><br/>
   <textarea 
     :value="this.userStore.regionResources2[this.rgk]"
     @input="event => updStore(event.target.value)" 
@@ -424,18 +424,18 @@ You can sneak in newlines and comments like `evening,0,0.1,2, morning,3,22,0` - 
   <div>
     <v-chart class="chart hmid" :option="chartOption" />
   </div>
-  <span style="line-height: 200%;">Breakpoints:</span>
+  <span style="line-height: 200%;">Faixas:</span>
   <table class="fsxs tar">
     <tr>
-      <th>work time</th>
+      <th>tempo de trabalho</th>
       <td v-for="r in tierResources.filter(r => r.time)">{{ 10 * r.tier }} min</td>
     </tr>
     <tr>
-      <th>workload ≤</th>
+      <th>carga de trabalho ≤</th>
       <td v-for="r in tierResources.filter(r => r.time)">{{ formatFixed(r.wld, 2) }}</td>
     </tr>
     <tr>
-      <th>resource ≥</th>
+      <th>recurso ≥</th>
       <td v-for="r in tierResources.filter(r => r.time)">{{ formatFixed(100 * r.mod, 2) }}</td>
     </tr>
     <tr>
