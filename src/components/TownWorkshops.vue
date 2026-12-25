@@ -70,18 +70,18 @@ export default {
 
 <template>
   <details v-if="Object.keys(filteredHouses).length">
-    <summary>Workshops</summary>
+    <summary>Oficinas</summary>
 
     <div class="vscroll30">
       <table class="stickyhead">
         <thead>
           <tr>
-            <th>house</th>
-            <th>type</th>
-            <th>workload</th>
-            <th>$/cycle</th>
+            <th>casa</th>
+            <th>tipo</th>
+            <th>carga de trabalho</th>
+            <th>$/ciclo</th>
             <th>CP</th>
-            <th colspan="3">worker</th>
+            <th colspan="3">trabalhador</th>
           </tr>
         </thead>
         <tbody>
@@ -101,24 +101,24 @@ export default {
               <td><input type="number" class="float4" v-model.number="v.manualCp"/></td>
               <td>
                 <div v-for="w in filteredWorkers.filter(w => w.job.hk == hk)">
-                  <button @click="this.$emit('editWorker', w)">edit</button>
+                  <button @click="this.$emit('editWorker', w)">editar</button>
                   {{ userStore.workerLabel(w) }}
                   @
                   <template v-if="userStore.displayProfitPerCp">
-                    {{ formatFixed(userStore.workerIncomePerCp(w), 2) }} M$/day/CP
+                    {{ formatFixed(userStore.workerIncomePerCp(w), 2) }} M$/dia/CP
                   </template>
                   <template v-else>
-                    {{ formatFixed(userStore.workerIncome(w), 2) }} M$/day
+                    {{ formatFixed(userStore.workerIncome(w), 2) }} M$/dia
                   </template>
-                  <button @click="w.job = null">stop</button>
+                  <button @click="w.job = null">parar</button>
                 </div>
 
                 <div v-if="v.industry == 'mass'">
-                  <button @click="this.$emit('selectWorker', Number(hk))">add</button>
+                  <button @click="this.$emit('selectWorker', Number(hk))">adicionar</button>
                 </div>
 
                 <div v-else-if="filteredWorkers.filter(w => w.job.hk == hk).length == 0">
-                  <button @click="this.$emit('selectWorker', Number(hk))">send</button>
+                  <button @click="this.$emit('selectWorker', Number(hk))">enviar</button>
                 </div>
                 
               </td>

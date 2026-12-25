@@ -362,14 +362,14 @@ export default {
     <div id="menu">
       <div style="display: none;">{{ dropratesStore.selected_pzk }} {{ dropratesStore.selected_ik }} {{ dropratesStore.selected_specie }}</div>
       
-      <p class="fsxs">Left: droprate parameters currently used in workerman</p>
-      <p class="fsxs">Right: observations used to find out current serverside parameters</p>
+      <p class="fsxs">À esquerda: as taxas de drop usadas hoje no Workerman</p>
+      <p class="fsxs">À direita: as observações usadas para descobrir as taxas atuais do servidor</p>
 
       <template v-for="nodedata, pzk in alldata">
         <RouterLink v-if="pzk in gameStore.plantzoneStatic" tag="a" :to="{path: './', hash: '#node' + pzk}">
           {{ pzk }} {{ gameStore.plantzoneName(pzk) }}
         </RouterLink>
-        <span v-else>{{ pzk }}</span>
+        <span v-else>{{ {'all nodes where X is both lucky and unlucky': 'todos os nodes em que X cai com e sem sorte', 'all of kind 6 (plant gathering) nodes': 'todos os nodes do tipo 6 (coleta de plantas)'}[pzk] ?? pzk }}</span>
         <table>
           <tr>
             <th class="fsxs">n</th>
@@ -377,7 +377,7 @@ export default {
             <th class="fsxs">npᴸ</th>
             <th class="fsxs">item</th>
             <th class="fsxs">normal</th>
-            <th class="fsxs">giant</th>
+            <th class="fsxs">gigante</th>
           </tr>
           <tr v-for="nodeitemdata, ik in nodedata">
             <td class="fsxs">
@@ -405,10 +405,10 @@ export default {
             </td>
             <td v-for="specie in ['normal', 'giant']" class="center">
               <template v-if="specie in nodeitemdata">
-                <button :title="`item ${ik} ${specie}`" v-if="pzk != dropratesStore.selected_pzk || ik != dropratesStore.selected_ik || specie != dropratesStore.selected_specie" @click="activate(pzk, ik, specie)">
+                <button :title="`item ${ik} ${specie == 'giant' ? 'gigante' : 'normal'}`" v-if="pzk != dropratesStore.selected_pzk || ik != dropratesStore.selected_ik || specie != dropratesStore.selected_specie" @click="activate(pzk, ik, specie)">
                   {{ Object.values(nodeitemdata[specie]).flat().length }} 
                 </button>
-                <button :title="`item ${ik} ${specie}`" v-else class="pressed">
+                <button :title="`item ${ik} ${specie == 'giant' ? 'gigante' : 'normal'}`" v-else class="pressed">
                   {{ Object.values(nodeitemdata[specie]).flat().length }}
                 </button>
               </template>
@@ -421,21 +421,20 @@ export default {
     <div id="content">
 
       <details>
-        <summary>Dataset: size N = {{ stats.len }}, sum {{ stats.sum }}, 
-          mean M = {{ formatFixed(stats.mean, 3) }}±{{ formatFixed(1.96 * stats.meanErr, 3) }},
+        <summary>Dados: tamanho N = {{ stats.len }}, soma {{ stats.sum }}, média M = {{ formatFixed(stats.mean, 3) }}±{{ formatFixed(1.96 * stats.meanErr, 3) }},
           <template v-if="this.stats.minLuck == this.stats.maxLuck">
             {{ this.stats.maxLuck }}
           </template>
           <template v-else>
             {{ formatFixed(this.stats.minLuck, 2) }}…{{ formatFixed(this.stats.maxLuck, 2) }}
           </template>🍀 → 
-          λ ∈ {{ formatFixed(stats.lucky.shareLo*100, 2) }}…{{ formatFixed(stats.lucky.shareHi*100, 2) }}% cycles were lucky
+          λ ∈ {{ formatFixed(stats.lucky.shareLo*100, 2) }}…{{ formatFixed(stats.lucky.shareHi*100, 2) }}% dos ciclos com sorte
         </summary>
 
         <div>
           <table>
             <tr>
-              <td>mute</td><td>luck</td>
+              <td>esconder</td><td>sorte</td>
             </tr>
             <tr v-for="drops, luck in stats.dataRaw" :class="{ strike: hide_buckets[luck] }">
               <td class="center"><input v-model="hide_buckets[luck]" type="checkbox"></td>
@@ -446,7 +445,7 @@ export default {
         </div>
 
         <p>
-          Possible luck procs observed with 
+          Ciclos com sorte possíveis, observados com 
           <select v-model="generalSigmas">
             <option value="1.5">±1.5σ</option>
             <option value="2">±2σ</option>
@@ -455,17 +454,16 @@ export default {
             <option value="3.5">±3.5σ</option>
             <option value="4">±4σ</option>
           </select>
-          ({{ formatFixed(stats.generalConfidence, 2) }}%)
-          confidence:
+          ({{ formatFixed(stats.generalConfidence, 2) }}%) de confiança:
           <table>
-            <tr><th></th><th>min</th><th>max</th></tr>
+            <tr><th></th><th>mín.</th><th>máx.</th></tr>
             <tr>
-              <td>count</td>
+              <td>contagem</td>
               <td>{{ formatFixed(stats.lucky.lenLo, 2) }}</td>
               <td>{{ formatFixed(stats.lucky.lenHi, 2) }}</td>
             </tr>
             <tr>
-              <td>% of total</td>
+              <td>% do total</td>
               <td>{{ formatFixed(stats.lucky.shareLo*100, 2) }}</td>
               <td>{{ formatFixed(stats.lucky.shareHi*100, 2) }}</td>
             </tr>
@@ -475,16 +473,16 @@ export default {
 
       <div id="settings">
         <!--<input type="checkbox" v-model="dropratesStore.usePooling">Pooling-->
-        Use model:<br/>
+        Usar o modelo:<br/>
       
         <input type="radio" id="option1" value="a" v-model="dropratesStore.selected_model">
-        <label for="option1">A. Same item drop regardless of luck (plants, lumber, ores)<br/></label>
+        <label for="option1">A. O mesmo item cai com ou sem sorte (plantas, madeiras, minérios)<br/></label>
         
         <input type="radio" id="option2" value="b" v-model="dropratesStore.selected_model">
-        <label for="option2">B. Item only drops when luck procs (sacks, lumbering rares)<br/></label>
+        <label for="option2">B. O item só cai com sorte (sacos, raros do corte de lenha)<br/></label>
         
         <input type="radio" id="option3" value="c" v-model="dropratesStore.selected_model">
-        <label for="option3">C. Different drops when luck procs and when not (eggs, honey)<br/></label>
+        <label for="option3">C. Drops diferentes com e sem sorte (ovos, mel)<br/></label>
       </div>
 
       <div id="modelA" v-if="dropratesStore.selected_model=='a'" style="float:left;">

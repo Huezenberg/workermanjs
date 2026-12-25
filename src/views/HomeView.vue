@@ -415,7 +415,7 @@ export default {
   <ModalDialog v-model:show="importDialogVisible">
     <form @submit.prevent="fileImport($event)">
       <input type="file" accept=".json" @click="fileImport()" />
-      <button>import</button><br/>
+      <button>importar</button><br/>
     </form>
   </ModalDialog>
 
@@ -426,7 +426,7 @@ export default {
       :workload="resourceDialogWkld"
       v-model:show="resourceDialogVisible"
     />
-    <div style="width: 24em;">Test with workspeed:
+    <div style="width: 24em;">Testar com velocidade de trabalho:
       <input 
         type="range" 
         class="vmid"
@@ -454,7 +454,7 @@ export default {
       />
         
       <div class="topcenter" v-if="userStore.error">
-        ERROR: {{ userStore.error }}
+        ERRO: {{ userStore.error }}
       </div>
 
       <div v-if="hoverInfo && hoverInfo.object" id="tooltip" :style="{left:hoverInfo.x+'px', top:hoverInfo.y+'px'}">
@@ -463,7 +463,7 @@ export default {
           <ItemIcon v-for="k in this.gameStore.plantzones[hoverInfo.object.key].itemkeys" :ik="Number(k)"/>
         </span>
         <span v-if="this.gameStore.townsConnectionRoots.has(hoverInfo.object.key)">
-          <br/>[town {{ this.gameStore._tnk2tk[hoverInfo.object.key] }}]
+          <br/>[cidade {{ this.gameStore._tnk2tk[hoverInfo.object.key] }}]
         </span>
         <br/>
         <!--{{ hoverInfo.object.fromTownCpCost }}CP → {{this.gameStore.uloc.node[hoverInfo.object.fromTown] }}-->
@@ -471,7 +471,7 @@ export default {
 
       <div id="topleft">
         <details>
-          <summary>Empire</summary>
+          <summary>Império</summary>
           <EmpireOverview
             @panToPaPos="panToPaPos"
           />
@@ -505,37 +505,37 @@ export default {
 
         <div id="totals">
           <details>
-            <summary>Total workers: {{ userStore.countWorkers }}</summary>
+            <summary>Total de trabalhadores: {{ userStore.countWorkers }}</summary>
             <p class="fsxs">
               nodes: {{ userStore.workedPlantzones.size }} <br/>
 
               <template v-if="userStore.workersFarmingCount">
                 <template v-if="!userStore.farmingEnable">
-                  <abbr title="CP not allocated for fences, enable Farming on Settings page" class="tooltip">⚠️</abbr>
+                  <abbr title="O CP das cercas não está na conta. Ative o Cultivo na página Configurações" class="tooltip">⚠️</abbr>
                 </template>
                 <template v-else-if="userStore.workersFarmingCount && userStore.workersFarmingCount < 10">
-                  <abbr title="not all fences being worked, for best results either send 10 workers or none at all" class="tooltip">⚠️</abbr>
+                  <abbr title="nem todas as cercas têm trabalhador. O melhor é enviar 10 trabalhadores ou nenhum" class="tooltip">⚠️</abbr>
                 </template>
-                farming:
+                cultivo:
                 {{ userStore.workersFarmingCount }} <br/> 
               </template>
 
               <template v-if="userStore.workersWorkshopCount">
-                workshops: {{ userStore.workersWorkshopCount }} <br/> 
+                oficinas: {{ userStore.workersWorkshopCount }} <br/> 
               </template>
 
               <template v-if="userStore.workersCustomCount">
-                custom: {{ userStore.workersCustomCount }} <br/> 
+                personalizados: {{ userStore.workersCustomCount }} <br/> 
               </template>
 
               <template v-if="userStore.workersIdleCount">
-                ⚠️ idle: {{ userStore.workersIdleCount }} 
+                ⚠️ parados: {{ userStore.workersIdleCount }} 
               </template>
             </p>
           </details>
 
           <details>
-            <summary>Total CP: {{ formatFixed(userStore.totalCP) }}</summary>
+            <summary>Total de CP: {{ formatFixed(userStore.totalCP) }}</summary>
             <p class="fsxs">
               
               <draggable v-model="userStore.linkOrder" itemKey="id">
@@ -543,7 +543,7 @@ export default {
                   <div class="draggable">
                     {{ index+1 }}.
                     <template v-if="element.name == 'grind'">
-                      invested for droprate: 
+                      investido para a taxa de drop: 
                       <abbr class="tooltip" :title="userStore.grindTakenDesc">
                         {{ routingStore.routing.autotakenGrindNodesCP }}
                       </abbr><br/>
@@ -552,7 +552,7 @@ export default {
                       nodes: {{ routingStore.routing.autotakenWorkerNodesCP }} <br/>
                     </template>
                     <template v-else-if="element.name == 'wagon'">
-                      wagon routes: 
+                      rotas de carroça: 
                       <abbr class="tooltip" :title="[...userStore.wagonRoutes].reduce((acc, rt) => acc + `${gameStore.uloc.node[rt.origin]} - ${gameStore.uloc.node[rt.destination]}\n`, '')">
                         {{ routingStore.routing.autotakenWagonNodesCP }}
                       </abbr><br/>
@@ -561,19 +561,19 @@ export default {
                 </template>
               </draggable>
 
-              lodging/storage: {{ userStore.lodgage }} <br/>
+              alojamento/armazém: {{ userStore.lodgage }} <br/>
                 
               <template v-if="userStore.farmingEnable">
-                farming: {{ userStore.farmingCP }} <br/>
+                cultivo: {{ userStore.farmingCP }} <br/>
               </template>
 
               <template v-if="userStore.workersWorkshopCount">
-                workshops:
+                oficinas:
                 {{ formatFixed(userStore.workshopTotalCP) }} <br/>
               </template>
 
               <template v-if="userStore.workersCustomCount">
-                custom:
+                personalizados:
                 {{ userStore.customTotalCP }} <br/>
               </template>
 
@@ -582,40 +582,40 @@ export default {
           </details>
 
           <details>
-            <summary>Total M$/day: {{ formatFixed(userStore.allJobsTotalDailyProfit, 2) }}</summary>
+            <summary>Total de M$/dia: {{ formatFixed(userStore.allJobsTotalDailyProfit, 2) }}</summary>
             <p class="fsxs">
               nodes: {{ formatFixed(userStore.pzJobsTotalDailyProfit, 2) }} <br/>
               <template v-if="userStore.workersFarmingCount">
-                farming: {{ formatFixed(userStore.farmingTotalProfit, 2) }} <br/>
+                cultivo: {{ formatFixed(userStore.farmingTotalProfit, 2) }} <br/>
               </template>
               <template v-if="userStore.workersWorkshopCount">
-                workshops: {{ formatFixed(userStore.workshopTotalProfit, 2) }} <br/> 
+                oficinas: {{ formatFixed(userStore.workshopTotalProfit, 2) }} <br/> 
               </template>
               <template v-if="userStore.workersCustomCount">
-                custom: {{ formatFixed(userStore.customTotalProfit, 2) }} <br/> 
+                personalizados: {{ formatFixed(userStore.customTotalProfit, 2) }} <br/> 
               </template>
             </p>
           </details>
 
           <details>
-            <summary>Total efficiency: {{ formatFixed(userStore.allJobsDailyProfitPerCp, 3) }}</summary>
-            (M$/day/CP)
+            <summary>Eficiência total: {{ formatFixed(userStore.allJobsDailyProfitPerCp, 3) }}</summary>
+            (M$/dia/CP)
             <p class="fsxs">
               nodes: {{ formatFixed(userStore.pzJobsDailyProfitPerCp, 3) }} <br/> 
               <template v-if="userStore.farmingEnable">
-                farming: {{ formatFixed(userStore.farmingJobsDailyProfitPerCp, 3) }} <br/> 
+                cultivo: {{ formatFixed(userStore.farmingJobsDailyProfitPerCp, 3) }} <br/> 
               </template>
               <template v-if="userStore.workersWorkshopCount">
-                workshops: {{ formatFixed(userStore.workshopJobsDailyProfitPerCp, 3) }} <br/> 
+                oficinas: {{ formatFixed(userStore.workshopJobsDailyProfitPerCp, 3) }} <br/> 
               </template>
               <template v-if="userStore.workersCustomCount">
-                custom: {{ formatFixed(userStore.customJobsDailyProfitPerCp, 3) }} <br/> 
+                personalizados: {{ formatFixed(userStore.customJobsDailyProfitPerCp, 3) }} <br/> 
               </template>
             </p>
           </details>
 
           <input type="checkbox" id="wr_cb" v-model="userStore.wasmRouting">
-            <label for="wr_cb"> wasm routing</label><br/>
+            <label for="wr_cb"> caminhos por wasm</label><br/>
           <!--<input type="checkbox" v-model="userStore.wasm.tryMoreFrontierRings">
           tryMoreFrontierRings<br/>
           <input 
@@ -645,39 +645,39 @@ export default {
 
         <div id="workerlist">
           <details>
-            <summary>All towns/workers list</summary>
+            <summary>Lista de cidades e trabalhadores</summary>
 
-            show:
+            mostrar:
             <label class="switch mauto">
               <input type="checkbox" v-model="userStore.displayWorkerNames">
               <span class="slider"></span>
-              wrkr names
+              nomes dos trabalhadores
             </label>
             <label class="switch mauto">
               <input type="checkbox" v-model="userStore.displayNodeParent">
               <span class="slider"></span>
-              parent node
+              node principal
             </label>
             <label class="switch mauto">
               <input type="checkbox" v-model="userStore.displayWorkerStatsRank" :disabled="userStore.displayWorkerStatsForPz">
               <span class="slider"></span>
-              stat ranks
+              posição dos atributos
             </label>
             <label class="switch mauto">
               <input type="checkbox" v-model="userStore.displayWorkerStatsForPz" :disabled="userStore.displayWorkerStatsRank">
               <span class="slider"></span>
-              stats after skills
+              atributos com habilidades
             </label>
             <label class="switch mauto">
               <input type="checkbox" v-model="userStore.displayProfitPerCp">
               <span class="slider"></span>
-              efficiency
+              eficiência
             </label>
 
-            <button @click="importDialogVisible = true">import</button>
-            <button @click="fileExport()">export</button>
-            <button v-if="0" @click="hireAll()">hire all</button>
-            <button @click="fireAll()">fire all</button>
+            <button @click="importDialogVisible = true">importar</button>
+            <button @click="fileExport()">exportar</button>
+            <button v-if="0" @click="hireAll()">contratar todos</button>
+            <button @click="fireAll()">demitir todos</button>
             
             <table>
               <template v-for="(o, tk) in gameStore.lodgingPerTown">

@@ -3,10 +3,10 @@
 
 <template>
   <div class="q">
-    Q: <slot name="q"></slot>
+    P: <slot name="q"></slot>
   </div>
   <div>
-    A: <slot></slot>
+    R: <slot></slot>
   </div>
 </template>
 

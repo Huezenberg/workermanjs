@@ -69,15 +69,15 @@ export default {
     <tr>
       <th colspan="2">
         <template v-if="o">
-          worker
+          trabalhador
           <button 
             @click="this.$emit('hireWorker', tk)"
           >
-          hire
+          contratar
           </button>
         </template>
         <template v-else>
-          workers not hireable
+          sem trabalhadores para contratar
         </template>
       </th>
 
@@ -92,10 +92,10 @@ export default {
         </span>
         {{  }}
         <template v-if="userStore.displayProfitPerCp">
-          {{ formatFixed(userStore.townsTotalIncome[tk] && userStore.townsTotalIncome[tk].eff, 2) }} M$/day/CP
+          {{ formatFixed(userStore.townsTotalIncome[tk] && userStore.townsTotalIncome[tk].eff, 2) }} M$/dia/CP
         </template>
         <template v-else>
-          {{ formatFixed(userStore.townsTotalIncome[tk] && userStore.townsTotalIncome[tk].income, 1) }} M$/day
+          {{ formatFixed(userStore.townsTotalIncome[tk] && userStore.townsTotalIncome[tk].income, 1) }} M$/dia
         </template>
         &nbsp;
 
@@ -111,7 +111,7 @@ export default {
           CP
           
           <button @click="this.$emit('selectHouses', tk)" :class="{ 'unresolved': gameStore.ready && userStore.townsInfra[tk].success == false }">
-            config
+            configurar
           </button>
           
         </span>

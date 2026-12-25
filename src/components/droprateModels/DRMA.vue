@@ -424,27 +424,27 @@ export default {
 </script>
 
 <template>
-  <span class="title">Model A</span>
-  <span>: all points were taken from a single distribution with <i>np = M</i></span>
-  <p><input type="checkbox" v-model="isGiant"> with giant bonus</p>
-  <p v-if="isGiant">This causes gaps in Unlucky distrubution because giantValue=floor(1.684*ordinaryValue);</p>
+  <span class="title">Modelo A</span>
+  <span>: todos os pontos vêm de uma única distribuição com <i>np = M</i></span>
+  <p><input type="checkbox" v-model="isGiant"> com bônus de gigante</p>
+  <p v-if="isGiant">Isso causa falhas na distribuição Sem sorte, porque valorGigante=floor(1.684*valorComum);</p>
   
   <div>
     <div style="float:left;">
-      Sweeping through <i>np</i> values in 
+      Testando <i>np</i> valores no 
       {{ formatFixed(this.sweepRange.lo, 2) }}…{{ formatFixed(this.sweepRange.hi, 2) }}
-      range:
+      intervalo:
       <div id="chartSweep" v-if="modelASweep.result.np">
         <v-chart :option="makeChartASweep" />
       </div>
       <div v-else>
-        [failed]
+        [falhou]
       </div>
       <div style="padding:1em;">
         <table>
           <tr><th></th><th>np</th><th>n</th><th>MSE</th><th v-if="0">χ²</th><th>p-val</th></tr>
           <tr :class="{ strike: stats.aBad }" v-if="modelASweep.result">
-            <td>Best fit:</td>
+            <td>Melhor ajuste:</td>
             <td>{{ formatFixed(modelASweep.result.np, 4) }}</td>
             <td>{{ formatFixed(modelASweep.result.n) }}</td>
             <td>{{ formatFixed(modelASweep.result.loss.mse, 2) }}</td>
@@ -471,7 +471,7 @@ export default {
         <v-chart :option="makeChartHist" />
       </template>
       <template v-else>
-        [failed to build the requested distribution np={{ modelA.np }} n={{ modelA.n }} ]
+        [não consegui montar a distribuição pedida np={{ modelA.np }} n={{ modelA.n }} ]
       </template>
     </div>
 
@@ -479,13 +479,13 @@ export default {
     <div style="clear:both;"></div>
 
     <br/>
-  <p class="fsxs">MSE: <i>Σ (observed - model)²</i>, discard nothing ← this is used for fitting</p>
+  <p class="fsxs">MSE: <i>Σ (observado - modelo)²</i>, sem descartar nada ← usado no ajuste</p>
   <template v-if="isBinary">
-    <p class="fsxs">p-val: <a href="https://en.wikipedia.org/wiki/Binomial_test">exact</a></p>
+    <p class="fsxs">p-val: <a href="https://en.wikipedia.org/wiki/Binomial_test">exato</a></p>
   </template>
   <template v-else>
-    <p class="fsxs">χ²: discard bins where model &lt; 3, then <i>Σ (observed - model)² / model</i></p>
-    <p class="fsxs">p-val: <i>1 - chisquare.cdf(χ², bins - 1 - dof)</i> ← on small datasets this depends too much on previous step discards</p>
+    <p class="fsxs">χ²: descarta os grupos com modelo &lt; 3, depois <i>Σ (observado - modelo)² / modelo</i></p>
+    <p class="fsxs">p-val: <i>1 - chisquare.cdf(χ², bins - 1 - dof)</i> ← com poucos dados, isto depende demais do descarte anterior</p>
   </template>
 
   </div>

@@ -59,11 +59,11 @@ export default {
   <header>
     <div class="wrapper">
       <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/plantzones">Plantzones</RouterLink>
-        <RouterLink to="/resources">Resources</RouterLink>
-        <RouterLink to="/settings">Settings</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+        <RouterLink to="/">Início</RouterLink>
+        <RouterLink to="/plantzones">Nodes</RouterLink>
+        <RouterLink to="/resources">Recursos</RouterLink>
+        <RouterLink to="/settings">Configurações</RouterLink>
+        <RouterLink to="/about">Sobre</RouterLink>
       </nav>
     </div>
   </header>

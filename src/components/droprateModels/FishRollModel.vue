@@ -189,7 +189,7 @@ export default {
             : this.avg_size * 3,
         },
         yAxis: {
-          name: '% of total',
+          name: '% do total',
           nameGap: 11,
           axisLine: { onZero: false },
           axisLabel: {
@@ -292,7 +292,7 @@ export default {
 <template>
   <div class="controls">
     <label>
-      rolls
+      sorteios
       <select v-model.number="rollCount">
         <option :value="1">1</option>
         <option :value="2">2</option>
@@ -304,13 +304,13 @@ export default {
     </label>
 
     <label>
-      offset
+      deslocamento
       <input type="number" class="w5em" v-model.number="offset" min="0" step="0.1">
     </label>
 
     <label class="square-control">
       <input type="checkbox" v-model="square">
-      square
+      ao quadrado
     </label>
   </div>
 

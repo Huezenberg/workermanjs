@@ -41,16 +41,16 @@ export default {
 
 <template>
   <div id="toptext">
-    <p>Using 150/10/10 worker</p>
+    <p>Usando um trabalhador 150/10/10</p>
   </div>
   
   <table>
     <tr>
-      <th>Node/Town</th>
-      <th>connect</th>
-      <th>distance</th>
-      <th>M$/day</th>
-      <th>M$/day/CP</th>
+      <th>Node/Cidade</th>
+      <th>ligar</th>
+      <th>distância</th>
+      <th>M$/dia</th>
+      <th>M$/dia/CP</th>
     </tr>
 
     <template v-for="pzd, pzk in gameStore.plantzones">

@@ -35,7 +35,7 @@ export const useMarketStore = defineStore({
       this.ready = false
 
       const userStore = useUserStore()
-      const lang = userStore.selectedLang == 'jp' ? 'ja' : userStore.selectedLang
+      const lang = 'en'  // only the prices are used
       const input = encodeURIComponent(JSON.stringify({
         language: lang,
         region: userStore.selectedRegion,
@@ -87,7 +87,7 @@ export const useMarketStore = defineStore({
         const fetchArshaBatch = async itemIds => {
           const params = new URLSearchParams()
           itemIds.forEach(itemId => params.append('id', itemId))
-          params.set('lang', userStore.selectedLang)
+          params.set('lang', 'en')
           const url = `https://api.arsha.io/v2/${arshaRegion}/item?${params}`
           const response = await fetch(url)
           if (!response.ok) {
@@ -159,7 +159,7 @@ export const useMarketStore = defineStore({
 
     itemPriceUrl(ik) {
       const userStore = useUserStore()
-      if (ik in this.apiPrices) return `https://bdolytics.com/${userStore.selectedLang}/market/item/${ik}`
+      if (ik in this.apiPrices) return `https://bdolytics.com/en/market/item/${ik}`
       return userStore.externalItemUrl + ik
     },
 

@@ -429,7 +429,7 @@ export default {
             : Math.max(this.avg_size * 4, this.achievableRange.max),
         },
         yAxis: {
-          name: '% of total',
+          name: '% do total',
           nameGap: 11,
           axisLine: { onZero: false },
           axisLabel: {
@@ -458,7 +458,7 @@ export default {
             lineStyle: { width: 2 },
           },
           {
-            name: `${Math.max(1, this.unconditionalRollsValue)} rolls`,
+            name: `${Math.max(1, this.unconditionalRollsValue)} sorteios`,
             type: 'line',
             datasetIndex: 2,
             encode: { x: 0, y: 1 },
@@ -466,7 +466,7 @@ export default {
             lineStyle: { width: 1 },
           },
           {
-            name: `${Math.max(1, this.unconditionalRollsValue) + 1} rolls`,
+            name: `${Math.max(1, this.unconditionalRollsValue) + 1} sorteios`,
             type: 'line',
             datasetIndex: 3,
             encode: { x: 0, y: 1 },
@@ -474,7 +474,7 @@ export default {
             lineStyle: { width: 1 },
           },
           {
-            name: `${Math.max(1, this.unconditionalRollsValue) + 2} rolls`,
+            name: `${Math.max(1, this.unconditionalRollsValue) + 2} sorteios`,
             type: 'line',
             datasetIndex: 4,
             encode: { x: 0, y: 1 },
@@ -482,7 +482,7 @@ export default {
             lineStyle: { width: 1 },
           },
           {
-            name: `${Math.max(1, this.unconditionalRollsValue) + 3} rolls`,
+            name: `${Math.max(1, this.unconditionalRollsValue) + 3} sorteios`,
             type: 'line',
             datasetIndex: 5,
             encode: { x: 0, y: 1 },
@@ -689,7 +689,7 @@ export default {
 
   <span class="controls">
     <label>
-      unconditional rolls:
+      sorteios garantidos:
       <input
         v-model.number="unconditionalRolls"
         type="number"
@@ -703,7 +703,7 @@ export default {
   </span>
 
   <div class="controls">
-    conditional rolls: if
+    sorteios condicionais: se
     <span class="previous-cutoffs">
       <input
         v-model.number="previousLowerCutoff"
@@ -713,7 +713,7 @@ export default {
         step="0.005"
         aria-label="lower previous-roll cutoff"
       >
-      ≥ previous roll ≥
+      ≥ sorteio anterior ≥
       <input
         v-model.number="previousUpperCutoff"
         type="number"
@@ -724,7 +724,7 @@ export default {
       >
     </span>
     <label>
-      max rolls
+      máx. de sorteios
       <input
         v-model.number="maxRolls"
         type="number"
@@ -737,7 +737,7 @@ export default {
     </label>
 
     <label>
-      offset
+      deslocamento
       <input type="number" class="w5em" v-model.number="offset" min="0" step="0.1">
     </label>
 
@@ -745,18 +745,16 @@ export default {
   </div>
 
 
-  mean M = {{ formatFixed(theoreticalMean, 3) }},
-  achievable range: min = {{ formatFixed(achievableRange.min, 3) }},
-  max = {{ formatFixed(achievableRange.max, 3) }}
+  média M = {{ formatFixed(theoreticalMean, 3) }}, intervalo possível: mín. = {{ formatFixed(achievableRange.min, 3) }}, máx. = {{ formatFixed(achievableRange.max, 3) }}
   <span
     v-if="stats.len > 0"
     role="img"
-    :aria-label="coversObservedRange ? 'covers observed range' : 'does not cover observed range'"
+    :aria-label="coversObservedRange ? 'cobre o intervalo observado' : 'não cobre o intervalo observado'"
   >{{ coversObservedRange ? '✓' : '✗' }}</span>
 
   <div>
     <input type="checkbox" v-model="square">
-    square
+    ao quadrado
   </div>
 
 

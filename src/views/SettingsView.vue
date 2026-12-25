@@ -127,7 +127,7 @@ export default {
   <ModalDialog v-model:show="importDialogVisible">
     <form @submit.prevent="fileImport($event)">
       <input type="file" accept=".json" @click="fileImport()" />
-      <button>import</button>
+      <button>importar</button>
     </form>
   </ModalDialog>
   <ModalDialog v-model:show="workerDialogVisible">
@@ -150,7 +150,7 @@ export default {
         <div class="settings-tile">
           
           <div>
-            Server: <select v-model="userStore.selectedRegion" @change="fetchMarket">
+            Servidor: <select v-model="userStore.selectedRegion" @change="fetchMarket">
               <option>NA</option>
               <option>EU</option>
               <option>RU</option>
@@ -165,52 +165,41 @@ export default {
             </select>
             
             <br/>
-            ⤷ base storage: {{ userStore.baseStorage }}
+            ⤷ armazém inicial: {{ userStore.baseStorage }}
             (<input type="checkbox" id="vp_t" v-model="userStore.storageVP">
-            <label for="vp_t">VP always on</label>) 
+            <label for="vp_t">Pacote Econômico sempre ativo</label>) 
           </div>
 
           <div>
-            Tax: <select v-model="userStore.selectedTax">
+            Imposto: <select v-model="userStore.selectedTax">
               <option value="0.65">0.65 (0)</option>
               <option value="0.65325">0.65325 (1000)</option>
               <option value="0.6565">0.6565 (4000)</option>
               <option value="0.65975">0.65975 (7000)</option>
-              <option value="0.65975">0.69225 (7000 + ring)</option>
-              <option value="0.845">0.845 (0 + VP)</option>
-              <option value="0.84825">0.84825 (1000 + VP)</option>
-              <option value="0.8515">0.8515 (4000 + VP)</option>
-              <option value="0.85475">0.85475 (7000 + VP)</option>
-              <option value="0.88725">0.88725 (7000 + ring + VP)</option>
-              <option value="1">1 (just hoarding)</option>
-            </select>
-          </div>
-
-          <div>
-            Language: <select v-model="userStore.selectedLang" @change="fetchMarket">
-              <option>en</option>
-              <option>ru</option>
-              <option>ko</option>
-              <option>jp</option>
-              <option>tw</option>
+              <option value="0.65975">0.69225 (7000 + anel)</option>
+              <option value="0.845">0.845 (0 + Pacote)</option>
+              <option value="0.84825">0.84825 (1000 + Pacote)</option>
+              <option value="0.8515">0.8515 (4000 + Pacote)</option>
+              <option value="0.85475">0.85475 (7000 + Pacote)</option>
+              <option value="0.88725">0.88725 (7000 + anel + Pacote)</option>
+              <option value="1">1 (só guardar)</option>
             </select>
           </div>
         </div>
 
 
         <div class="settings-tile">
-          <div>Default worker for hire:</div>
+          <div>Trabalhador padrão ao contratar:</div>
           <div>
             <input type="radio" name="dw" id="dw_f" :value="false" v-model="userStore.useDefaultWorker" />
-            <label for="dw_f">Random Artisan Goblin</label>
+            <label for="dw_f">Goblin Artesão aleatório</label>
           </div>
           <div>
             <input type="radio" name="dw" id="dw_t" :value="true" v-model="userStore.useDefaultWorker" />
-            <label for="dw_t">Custom
-              ({{ formatFixed(gameStore.workerStatsOnPlantzone(userStore.defaultWorker).wspd, 2) }}🔨
+            <label for="dw_t">Personalizado ({{ formatFixed(gameStore.workerStatsOnPlantzone(userStore.defaultWorker).wspd, 2) }}🔨
               {{ formatFixed(gameStore.workerStatsOnPlantzone(userStore.defaultWorker).mspd, 2) }}🦶
               {{ formatFixed(gameStore.workerStatsOnPlantzone(userStore.defaultWorker).luck, 2) }}🍀)
-              <button @click="workerDialogVisible = true">edit</button>
+              <button @click="workerDialogVisible = true">editar</button>
             </label>
           </div>
         </div>
@@ -218,9 +207,9 @@ export default {
 
         <div class="settings-tile">
           
-          🌻Farming 
+          🌻Cultivo 
           <input type="checkbox" id="fe_t" v-model="userStore.farmingEnable">
-          <label for="fe_t" style="margin-right: 0.4em;">enable</label>
+          <label for="fe_t" style="margin-right: 0.4em;">ativar</label>
           <span v-if="userStore.farmingEnable">
             <div class="slider-container">
               <span>F2P</span>
@@ -234,51 +223,51 @@ export default {
               >
               <span>P2W</span>
             </div> 
-            (using {{ 80 - userStore.farmingP2WShare }}CP)
+            (usando {{ 80 - userStore.farmingP2WShare }}CP)
             <div style="display: flex;">
               <div>
-                Total profit from 10 large fences (use <a href="https://bit.ly/MagicalFarmingProfit">MFP</a> to estimate):<br/>
+                Lucro total de 10 cercas grandes (use o <a href="https://bit.ly/MagicalFarmingProfit">MFP</a> para estimar):<br/>
                   <input type="number" class="float4" v-model.number="userStore.farmingProfit">
-                  M$/day with 10 workers 
+                  M$/dia com 10 trabalhadores 
                 <br/>
                   <input type="number" class="float4" v-model.number="userStore.farmingBareProfit">
-                  M$/day with 0 workers (half growth speed)
+                  M$/dia sem trabalhadores (metade da velocidade de crescimento)
               </div>
             </div>
           </span>
         </div>
 
         <div class="settings-tile">
-          🏭Workshops
+          🏭Oficinas
           <div>
-            <button @click="workshopsConfigVisible = true">config</button>
-            <button @click="tradingConfigVisible = true">tradecalc</button>
+            <button @click="workshopsConfigVisible = true">configurar</button>
+            <button @click="tradingConfigVisible = true">calculadora de comércio</button>
           </div>
         </div>
 
         <div v-if="0" class="settings-tile">
-          🏛️Palace
+          🏛️Palácio
           <input type="checkbox" id="pe_t" v-model="userStore.palaceEnable">
-          <label for="pe_t">enable (use 5 CP)</label>
+          <label for="pe_t">ativar (usa 5 CP)</label>
           <div v-if="userStore.palaceEnable">
-            One worker profit: 
+            Lucro de um trabalhador: 
             <input type="number" class="float4" v-model.number="userStore.palaceProfit">
-            M$/day
+            M$/dia
           </div>
         </div>
 
 
         <div class="settings-tile">
-          🗺️ Map
+          🗺️ Mapa
           <div>
-            <input type="checkbox" id="vi_hie" v-model="userStore.mapHideInactive"> hide inactive
+            <input type="checkbox" id="vi_hie" v-model="userStore.mapHideInactive"> esconder inativos
           </div>
           <div>
             <input type="number"
               class="w3em"
               min="20"
               max="50"
-              v-model="userStore.mapIconSize"> px icon size
+              v-model="userStore.mapIconSize"> px nos ícones
           </div>
         </div>
 
@@ -287,17 +276,17 @@ export default {
 
 
       <div class="spacer"></div>
-      Market API status:
-      <abbr v-if="marketStore.apiFetching" class="tooltip nound" :title="'fetching'">⏳</abbr>
-      <abbr v-else-if="marketStore.apiAlive" class="tooltip nound" :title="'all prices fetched'">✓</abbr>
-      <abbr v-else-if="marketStore.apiPartial" class="tooltip nound" :title="`not fetched from either provider: ${marketStore.apiMissingCount}`">⚠️</abbr>
-      <abbr v-else class="tooltip nound" :title="'no prices fetched'">❌</abbr>
-      &nbsp;<button @click="reload()">reload</button>
-      <p>By default everything marketable is supposed to be sold on Central Market (with tax).</p>
-      <p>If the item is for self use, select Keep (=untax) and/or enter Custom price: 
-        <button @click="importDialogVisible = true">import</button>
-        <button @click="fileExport()">export</button>
-        <button @click="clearCustomPrices()">clear</button>
+      Preços do mercado:
+      <abbr v-if="marketStore.apiFetching" class="tooltip nound" :title="'buscando'">⏳</abbr>
+      <abbr v-else-if="marketStore.apiAlive" class="tooltip nound" :title="'todos os preços encontrados'">✓</abbr>
+      <abbr v-else-if="marketStore.apiPartial" class="tooltip nound" :title="`sem preço nos dois sites: ${marketStore.apiMissingCount}`">⚠️</abbr>
+      <abbr v-else class="tooltip nound" :title="'nenhum preço encontrado'">❌</abbr>
+      &nbsp;<button @click="reload()">atualizar</button>
+      <p>Por padrão, tudo que o mercado aceita é vendido no Mercado Central (com imposto).</p>
+      <p>Se o item é para seu uso, marque Guardar (= sem imposto) e/ou digite um preço personalizado: 
+        <button @click="importDialogVisible = true">importar</button>
+        <button @click="fileExport()">exportar</button>
+        <button @click="clearCustomPrices()">limpar</button>
       </p>
 
     </div>
@@ -306,10 +295,10 @@ export default {
         <thead>
           <tr>
             <th>Item</th>
-            <th>Market</th>
-            <th>Custom</th>
-            <th>Keep</th>
-            <th>Effective</th>
+            <th>Mercado</th>
+            <th>Personalizado</th>
+            <th>Guardar</th>
+            <th>Efetivo</th>
           </tr>
         </thead>
         <tbody>
@@ -320,7 +309,7 @@ export default {
               </a>
               {{ ' ' }}
               <span v-if="ik in marketStore.calculatedPrices">
-                <abbr class="tooltip" :title="'contains:\n'+Object.entries(marketStore.calculatedPrices[ik]).map(([cik, cqty]) => formatFixed(cqty, 3) + ' ' + gameStore.uloc.item[cik]).join('\n')">ℹ</abbr>
+                <abbr class="tooltip" :title="'contém:\n'+Object.entries(marketStore.calculatedPrices[ik]).map(([cik, cqty]) => formatFixed(cqty, 3) + ' ' + gameStore.uloc.item[cik]).join('\n')">ℹ</abbr>
               </span>
             </td>
             <td class="tar">

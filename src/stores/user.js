@@ -6,7 +6,7 @@ import {searchSorted, formatFixed} from '../util.js'
 export const useUserStore = defineStore({
   id: "user",
   state: () => ({
-    selectedLang: 'en',
+    selectedLang: 'pt',
     selectedRegion: 'RU',
     selectedTax: 0.65,
     customPrices: {},
@@ -18,6 +18,7 @@ export const useUserStore = defineStore({
     
     lodgingP2W: {},
     storageP2W: {},
+    plannedNodes: [],  // nodes chosen by bdo-empire, see routingPlanned
     storageVP: false,
     storagePersonal: {},
     lodgingTaken: {},
@@ -90,6 +91,12 @@ export const useUserStore = defineStore({
 
       const parsed = JSON.parse(localStored)
       let updated = false
+
+      // this build is in Portuguese only
+      if (parsed.selectedLang != 'pt') {
+        parsed.selectedLang = 'pt'
+        updated = true
+      }
 
       if ('counter' in parsed) {
         delete parsed.counter
@@ -393,17 +400,17 @@ export const useUserStore = defineStore({
 
       if (this.townsTotalIncome[tk].hasNegativeJob || townTotalIncome == 0)  {
         ret.value = townInfraCp / townTotalWorkers
-        ret.tooltip = `= total lodgage costs of hometown shared equally between all active jobs from that town:\n` +
+        ret.tooltip = `= custo total das casas da cidade, dividido igualmente entre os trabalhos ativos dela:\n` +
         `${townInfraCp}CP / ${townTotalWorkers}`
       }
       else {
         if (townTotalWorkers == 1) {
           ret.value = townInfraCp
-          ret.tooltip = `= all costs of ${gameStore.nodeName(w.tnk)} lodgage`
+          ret.tooltip = `= todo o custo das casas de ${gameStore.nodeName(w.tnk)}`
         }
         else {
           ret.value = townInfraCp * (income / townTotalIncome)
-          ret.tooltip = `= total lodgage costs of hometown shared proportionally between all active jobs from that town:\n` +
+          ret.tooltip = `= custo total das casas da cidade, dividido na proporção entre os trabalhos ativos dela:\n` +
           `${townInfraCp}CP * (${formatFixed(income, 3)} / ${formatFixed(townTotalIncome, 3)})`
         }
       }
@@ -419,8 +426,8 @@ export const useUserStore = defineStore({
       return s 
     },
 
-    externalNodeUrl: (state) => `https://bdolytics.com/${state.selectedLang}/db/node/`,
-    externalItemUrl: (state) => `https://bdolytics.com/${state.selectedLang}/db/item/`,
+    externalNodeUrl: () => `https://bdocodex.com/pt/node/`,
+    externalItemUrl: () => `https://bdocodex.com/pt/item/`,
     
     // --------- floating resource related
 
@@ -836,7 +843,7 @@ export const useUserStore = defineStore({
         const newStorage = new Set([...state.townsStoreItemkeys[tk], ...itemkeys]).size
         const newInfra = state.townInfra(tk, state.townWorkingWorkers(tk).length+dl, newStorage)
         const gameStore = useGameStore()
-        const infraTooltip = gameStore.uloc.town[tk] + ` housing:\nold: ${Math.max(0, oldInfra.wantLodging)}🛏️ + ${Math.max(0, oldInfra.wantStorage)}📦 = ${formatFixed(oldInfra.cost)} CP\nnew: ${Math.max(0, newInfra.wantLodging)}🛏️ + ${Math.max(0, newInfra.wantStorage)}📦 = ${formatFixed(newInfra.cost)} CP`
+        const infraTooltip = gameStore.uloc.town[tk] + ` casas:\nantes: ${Math.max(0, oldInfra.wantLodging)}🛏️ + ${Math.max(0, oldInfra.wantStorage)}📦 = ${formatFixed(oldInfra.cost)} CP\ndepois: ${Math.max(0, newInfra.wantLodging)}🛏️ + ${Math.max(0, newInfra.wantStorage)}📦 = ${formatFixed(newInfra.cost)} CP`
         return {
           cost: newInfra.cost - oldInfra.cost,
           tooltip: infraTooltip,
@@ -881,9 +888,9 @@ export const useUserStore = defineStore({
           return inner.sameTown
         }
         const tooltip = gameStore.uloc.town[lodgingTk] + 
-          ` lodging:\nold: ${Math.max(0, lodgingOldInfra.wantLodging)}🛏️ + ${Math.max(0, lodgingOldInfra.wantStorage)}📦 = ${formatFixed(lodgingOldInfra.cost)} CP\nnew: ${Math.max(0, lodgingNewInfra.wantLodging)}🛏️ + ${Math.max(0, lodgingNewInfra.wantStorage)}📦 = ${formatFixed(lodgingNewInfra.cost)} CP` + "\n" +
+          ` alojamento:\nantes: ${Math.max(0, lodgingOldInfra.wantLodging)}🛏️ + ${Math.max(0, lodgingOldInfra.wantStorage)}📦 = ${formatFixed(lodgingOldInfra.cost)} CP\ndepois: ${Math.max(0, lodgingNewInfra.wantLodging)}🛏️ + ${Math.max(0, lodgingNewInfra.wantStorage)}📦 = ${formatFixed(lodgingNewInfra.cost)} CP` + "\n" +
           gameStore.uloc.town[storTk] +
-          ` storage:\nold: ${Math.max(0, storageOldInfra.wantLodging)}🛏️ + ${Math.max(0, storageOldInfra.wantStorage)}📦 = ${formatFixed(storageOldInfra.cost)} CP\nnew: ${Math.max(0, storageNewInfra.wantLodging)}🛏️ + ${Math.max(0, storageNewInfra.wantStorage)}📦 = ${formatFixed(storageNewInfra.cost)} CP`
+          ` armazém:\nantes: ${Math.max(0, storageOldInfra.wantLodging)}🛏️ + ${Math.max(0, storageOldInfra.wantStorage)}📦 = ${formatFixed(storageOldInfra.cost)} CP\ndepois: ${Math.max(0, storageNewInfra.wantLodging)}🛏️ + ${Math.max(0, storageNewInfra.wantStorage)}📦 = ${formatFixed(storageNewInfra.cost)} CP`
         return {
           cost: storageCostDelta + lodgingNewInfra.cost - lodgingOldInfra.cost,
           tooltip,
@@ -906,7 +913,7 @@ export const useUserStore = defineStore({
         ret.sum += townInfra.cost
         if (isNaN(townInfra.cost)) {
           const townName = gameStore.uloc.town[tk]
-          ret.error = `unable to resolve housing at ${townName}`
+          ret.error = `não encontrei casas suficientes em ${townName}`
         }
       })
       //console.log('townsInfrastructure', ret)

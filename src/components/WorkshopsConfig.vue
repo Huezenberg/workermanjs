@@ -129,40 +129,38 @@ export default {
 </script>
 
 <template>
-  <h3>🏭Workshops config</h3>
+  <h3>🏭Configurar oficinas</h3>
 
   <table class="sa">
     <tr>
-      <th>House</th>
+      <th>Casa</th>
       <th>
-        label
-        <abbr class="tooltip" title="for display only">ℹ</abbr>
+        nome
+        <abbr class="tooltip" title="só para exibição">ℹ</abbr>
       </th>
       <th>
-        worktype
-        <abbr class="tooltip" title="used to factor in some worker skills.
-also, only Mass Production can employ multiple workers at once.">ℹ</abbr>
+        tipo de trabalho
+        <abbr class="tooltip" title="usado para contar algumas habilidades do trabalhador.
+também, só a produção em massa aceita vários trabalhadores ao mesmo tempo.">ℹ</abbr>
       </th>
       <th>
-        workload
+        carga de trabalho
       </th>
       <th>
-        $/cycle 
-        <abbr title="use Sho's Workshop Profitability Calculator & gpw Trading/Crates Calculator to find out.
-For crates, enter profit per 1 crate - if a worker with +1/+3 packing skill occupies this workshop it will be taken into account." class="tooltip">ℹ</abbr>
+        $/ciclo 
+        <abbr title="use a calculadora de lucro de oficinas de Sho e a de comércio e caixas de gpw para descobrir.
+Para caixas, informe o lucro de 1 caixa. Se um trabalhador com habilidade de embalagem +1/+3 ocupar esta oficina, isso entra na conta." class="tooltip">ℹ</abbr>
       </th>
       <th>
         CP
-        <abbr title="Full cost of operating the workshop, including:
-1) the workshop itself;
-2) house chain to connect the workshop (*after* autoassigned houses shown in Home > town config > Found cost spoiler);
-3) storage for input/output mats, if not provided by (2).
-The only thing to not include here is lodging for the worker who is going to occupy the workshop.
-However, if your workshop house chain does provide lodging, reduce (2) accordingly. 
-The house chain can potentially provide storage and lodging not only for this workshop, but for other workshops of this town. 
-In this case, use average CP value (sum up all workshop-related CP costs and divide by active workshop count)." class="tooltip">ℹ</abbr>
+        <abbr title="Custo total para usar a oficina, com:
+1) a própria oficina;
+2) as casas em sequência até a oficina (*depois* das casas escolhidas automaticamente, mostradas em Início > configurar cidade > Custo encontrado);
+3) o armazém para os materiais que entram e saem, se (2) não bastar.
+Só não inclua aqui o alojamento do trabalhador que vai ocupar a oficina. Mas, se a sequência de casas tiver alojamento, reduza (2) de acordo.
+A sequência de casas pode dar armazém e alojamento também para outras oficinas da cidade. Nesse caso, use o CP médio (some os custos em CP de todas as oficinas e divida pelo número de oficinas ativas)." class="tooltip">ℹ</abbr>
       </th>
-      <th>action</th>
+      <th>ação</th>
     </tr>
 
     <tr v-for="v, hk in userStore.userWorkshops">
@@ -171,85 +169,84 @@ In this case, use average CP value (sum up all workshop-related CP costs and div
       </td>
       <td><input class="w5em" v-model.number="v.label"/></td>
       <td><select v-model="v.industry">
-        <option value="unk">unknown</option>
-        <option value="jewelry">jewelry</option>
-        <option value="mass">mass</option>
-        <option value="weap">weapon</option>
-        <option value="tool">tool</option>
-        <option value="furn">furniture</option>
-        <option value="costume">costume</option>
-        <option value="refine">refine</option>
-        <option value="siege">siege</option>
-        <option value="mount">mount</option>
-        <option value="exclus">exclusive</option>
-        <option value="pack">pack</option>
-        <option value="make">make</option>
-        <option value="pack_produce">pack_produce</option>
-        <option value="pack_herb">pack_herb</option>
-        <option value="pack_mushr">pack_mushr</option>
-        <option value="pack_fish">pack_fish</option>
-        <option value="pack_timber">pack_timber</option>
-        <option value="pack_ore">pack_ore</option>
+        <option value="unk">desconhecido</option>
+        <option value="jewelry">joalheria</option>
+        <option value="mass">em massa</option>
+        <option value="weap">arma</option>
+        <option value="tool">ferramenta</option>
+        <option value="furn">móveis</option>
+        <option value="costume">traje</option>
+        <option value="refine">refino</option>
+        <option value="siege">cerco</option>
+        <option value="mount">montaria</option>
+        <option value="exclus">exclusivo</option>
+        <option value="pack">embalar</option>
+        <option value="make">fabricar</option>
+        <option value="pack_produce">embalar_agrícolas</option>
+        <option value="pack_herb">embalar_ervas</option>
+        <option value="pack_mushr">embalar_cogumelos</option>
+        <option value="pack_fish">embalar_peixe</option>
+        <option value="pack_timber">embalar_madeira</option>
+        <option value="pack_ore">embalar_minério</option>
       </select></td>
       <td><input type="number" class="w5em" v-model.number="v.manualWorkload"/></td>
       <td><input type="number" class="w7em" v-model.number="v.manualCycleIncome"/></td>
       <td><input type="number" class="w5em" v-model.number="v.manualCp"/></td>
-      <td><button @click="deleteWorkshop(hk)">delete</button></td>
+      <td><button @click="deleteWorkshop(hk)">apagar</button></td>
     </tr>
 
   </table>
   
   <div style="float: right;">
-    <button @click="deleteAll()" title="except occupied">delete all</button>
+    <button @click="deleteAll()" title="menos as ocupadas">apagar todas</button>
   </div>
 
-  new entry:<br/>
+  nova oficina:<br/>
   
   <table class="borderless">
     <tr>
-      <td>town</td>
+      <td>cidade</td>
       <td>
         <select v-model="filterTown">
-          <option v-for="tk in filteredTowns" :value="tk">{{ tk>=0 ? gameStore.uloc.town[tk] : 'any'}}</option>
+          <option v-for="tk in filteredTowns" :value="tk">{{ tk>=0 ? gameStore.uloc.town[tk] : 'qualquer'}}</option>
         </select>
       </td>
     </tr>
     <tr>
-      <td>usage</td>
+      <td>uso</td>
       <td>
         <select v-model="filterUsage">
-          <option v-for="u in filteredUsages" :value="u">{{ u>=0 ? gameStore.uloc.housetype[u] + ' ' + u : 'any'}}</option>
+          <option v-for="u in filteredUsages" :value="u">{{ u>=0 ? gameStore.uloc.housetype[u] + ' ' + u : 'qualquer'}}</option>
         </select>
       </td>
     </tr>
     <tr>
-      <td>level</td>
+      <td>nível</td>
       <td>
         <select v-model="filterLevel">
-          <option v-for="l in filteredLevels" :value="l">{{ l>=0 ? l + '+' : 'any'}}</option>
+          <option v-for="l in filteredLevels" :value="l">{{ l>=0 ? l + '+' : 'qualquer'}}</option>
         </select>
       </td>
     </tr>
     <tr>
-      <td>house</td>
+      <td>casa</td>
       <td>
         <select v-model="selectedHouse">
           <option v-for="hk in filteredHouses" :value="hk">{{ hk }} {{ gameStore.uloc.char[hk] }} {{ hk in userStore.userWorkshops ? '✔️' : '' }}</option>
         </select>
         <span v-if="selectedHouse in userStore.userWorkshops" class="fsxs">
-          already in list!
+          já está na lista!
         </span>
       </td>
     </tr>
   </table>
 
   <button :disabled="selectedHouse == -1 || selectedHouse in userStore.userWorkshops" @click="addWorkshop(selectedHouse)">
-    add to my workshops
+    adicionar às minhas oficinas
   </button>
   
   {{  }}
-  <abbr class="tooltip" title="Note that assigning house as workshop does not prevent it from being used for autolodging/autostorage on Home page.
-You need to manually work around this.">ℹ</abbr>
+  <abbr class="tooltip" title="Marcar uma casa como oficina não impede que ela seja usada como alojamento ou armazém automático no Início. Você precisa cuidar disso manualmente.">ℹ</abbr>
 
 </template>
 

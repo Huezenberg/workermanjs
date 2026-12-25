@@ -120,9 +120,9 @@ export default {
           const witemkeys = this.gameStore.plantzones[worker.job.pzk].itemkeys
           if (wstk == tk && witemkeys.has(ik)) {
             const pzk = worker.job.pzk
-            if (from.length == 0) from += " brought by:\n"
+            if (from.length == 0) from += " trazido por:\n"
             const worker_town = this.gameStore.uloc.node[worker.tnk]
-            from += `${worker_town} worker ${worker.label} from ${this.gameStore.parentNodeName(pzk)}\n`
+            from += `trabalhador ${worker.label} de ${worker_town}, em ${this.gameStore.parentNodeName(pzk)}\n`
           }
         }
       })
@@ -138,16 +138,16 @@ export default {
 
     <table v-if="0">
       <tr>
-        <th>jobs</th>
+        <th>trabalhos</th>
         <th>🛏️</th>
         <th>📦</th>
-        <th>M$/day</th>
+        <th>M$/dia</th>
         <th>CP</th>
         <th v-if="0">🗺️</th>
-        <th>M$/day/CP</th>
-        <th>Δeff</th></tr>
+        <th>M$/dia/CP</th>
+        <th>Δefic</th></tr>
       <tr>
-        <td>personal</td>
+        <td>pessoais</td>
         <td></td>
         <td>{{ userStore.storagePersonal[tk] }}</td>
         <td></td>
@@ -185,51 +185,48 @@ export default {
       </tr>
     </table>
 
-    <p><span style="font-size: x-large;">{{ gameStore.uloc.town[tk] }}</span> housing config</p>
+    <p><span style="font-size: x-large;">{{ gameStore.uloc.town[tk] }}</span>: configurar casas</p>
     
     <template v-if="tk == 619">
       <input type="checkbox" v-model="userStore.activateAncado"/>
-      Activate (keep connected to nearest town) <abbr class="tooltip" title="enables `send` buttons from this town
-and makes this town findable 
-via `node menu > nearest towns with...`
-and `empire > best untaken`">ℹ</abbr>
+      Ativar (manter ligada à cidade mais próxima) <abbr class="tooltip" title="libera os botões `enviar` desta cidade e faz a cidade aparecer em `menu do node > cidades mais próximas com...` e em `império > melhores livres`">ℹ</abbr>
     </template>
 
     <div class="section" v-if="tk in gameStore.lodgingPerTown">
-      <h3>🛏️ lodging</h3>
-      {{ userStore.townWorkingWorkers(tk).length }} used by workers<br/>
-      - 1 initial<br/>
+      <h3>🛏️ alojamento</h3>
+      {{ userStore.townWorkingWorkers(tk).length }} usados por trabalhadores<br/>
+      - 1 inicial<br/>
       - <input type="number" class="w3em" min="0" max="20" :disabled="tk == 619 && !userStore.activateAncado" v-model.number="userStore.lodgingP2W[tk]">
-      from P2W<br/>
-      = {{ userStore.townsInfra[tk].wantLodging }} required
-      <span v-if="userStore.townsInfra[tk].warnL">← max possible</span>
-      <span v-if="userStore.townsInfra[tk].errL" class="red">← too much!</span>
+      comprados<br/>
+      = {{ userStore.townsInfra[tk].wantLodging }} necessários
+      <span v-if="userStore.townsInfra[tk].warnL">← máximo possível</span>
+      <span v-if="userStore.townsInfra[tk].errL" class="red">← passou do limite!</span>
       <br/>
       <strong>
-        {{ userStore.townsInfra[tk].lodging }} found
+        {{ userStore.townsInfra[tk].lodging }} encontrados
       </strong>
     </div>
     
     <div class="section">
       <div id="storageParent">
         <div id="storageLeft">
-          <h3>📦 storage</h3>
+          <h3>📦 armazém</h3>
           {{ userStore.townsStoreItemkeys[tk] && userStore.townsStoreItemkeys[tk].size }}
-          worker items<br/>
+          itens dos trabalhadores<br/>
           <template v-if="userStore.townsStoreItemkeys[tk] && userStore.townsStoreItemkeys[tk].size > 0">
-            + 1 Free slot<br/>
+            + 1 espaço livre<br/>
           </template>
           + <input type="number"  class="w42em" min="0" max="192" v-model.number="userStore.storagePersonal[tk]">
-          Personal items<br/>
-          - {{ userStore.baseStorage }} <span class="markInnate underline">initial</span><br/>
+          Itens pessoais<br/>
+          - {{ userStore.baseStorage }} <span class="markInnate underline">iniciais</span><br/>
           - <input type="number" class="w42em" min="0" max="192" v-model.number="userStore.storageP2W[tk]">
-          {{ ' ' }}<span class="markP2W underline">from P2W</span><br/>
-          = {{ userStore.townsInfra[tk].wantStorage }} <span class="markProvided underline">required</span>
-          <span v-if="userStore.townsInfra[tk].warnS"> ← max possible</span>
-          <span v-if="userStore.townsInfra[tk].errS" class="red"> ← too much!</span>
+          {{ ' ' }}<span class="markP2W underline">comprados</span><br/>
+          = {{ userStore.townsInfra[tk].wantStorage }} <span class="markProvided underline">necessários</span>
+          <span v-if="userStore.townsInfra[tk].warnS"> ← máximo possível</span>
+          <span v-if="userStore.townsInfra[tk].errS" class="red"> ← passou do limite!</span>
           <br/>
-          <strong>{{ userStore.townsInfra[tk].storage }} found</strong>
-          {{ userStore.townsInfra[tk].storage - userStore.townsInfra[tk].wantStorage }} <span class="markExtra underline">extra</span>
+          <strong>{{ userStore.townsInfra[tk].storage }} encontrados</strong>
+          {{ userStore.townsInfra[tk].storage - userStore.townsInfra[tk].wantStorage }} <span class="markExtra underline">sobrando</span>
           
         </div>
         <div id="storageItemList">
@@ -254,8 +251,8 @@ and `empire > best untaken`">ℹ</abbr>
     </div>
 
     <details>
-      <summary>Found cost: {{ userStore.townsInfra[tk].cost }} CP</summary>
-      <pre class="fsxs">{{ userStore.townsInfra[tk].success ? houseCraftPickedTooltip(tk) : 'FAILED' }}</pre>
+      <summary>Custo encontrado: {{ userStore.townsInfra[tk].cost }} CP</summary>
+      <pre class="fsxs">{{ userStore.townsInfra[tk].success ? houseCraftPickedTooltip(tk) : 'FALHOU' }}</pre>
       
     </details>
 

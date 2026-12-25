@@ -108,10 +108,10 @@ export default {
             if (!Number.isFinite(size)) return ''
             const counts = params.map(item => {
               const count = item.data[1].toLocaleString(undefined, { maximumFractionDigits: 2 })
-              const unit = curves[item.seriesIndex]?.expected ? 'expected updates' : 'updates'
+              const unit = curves[item.seriesIndex]?.expected ? 'registros esperados' : 'registros'
               return `${item.marker} ${item.seriesName}: ${count} ${unit}`
             })
-            return [`size ≥ ${size.toFixed(3)}`, ...counts].join('<br>')
+            return [`tamanho ≥ ${size.toFixed(3)}`, ...counts].join('<br>')
           },
         },
         xAxis: {
@@ -162,7 +162,7 @@ export default {
 <template>
   <section class="ranking-chart">
     <template v-if="survivalData.length || personalSurvivalData.length">
-      Leaderboard: {{ itemkeyCount }} species, {{ personalAnnouncementsSorted.length }} personal, {{ sizes.length }} region
+      Ranking: {{ itemkeyCount }} espécies, {{ personalAnnouncementsSorted.length }} pessoal, {{ sizes.length }} região
       <label>
         <input v-model="logarithmicYAxis" type="checkbox">
         log(Y)
@@ -171,7 +171,7 @@ export default {
         <v-chart :option="chartOption" :update-options="{ lazyUpdate: true }" autoresize />
       </div>
     </template>
-    <p v-else>No leaderboard sizes for this selection.</p>
+    <p v-else>Sem tamanhos no ranking para esta seleção.</p>
   </section>
 </template>
 

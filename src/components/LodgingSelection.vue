@@ -37,16 +37,16 @@ export default {
 
 <template>
   <template v-if="o">
-    <h3>{{ gameStore.uloc.town[tk] }} lodging config</h3>
+    <h3>{{ gameStore.uloc.town[tk] }}: configurar alojamento</h3>
 
     <template v-if="tk == 619">
       <input type="checkbox" v-model="userStore.activateAncado"/>
-      Connect to nearest town
+      Ligar à cidade mais próxima
     </template>
   
     <table>
       <tr>
-        <th>House</th>
+        <th>Casa</th>
         <th>🛏️</th>
         <th>CP</th>
       </tr>
@@ -57,7 +57,7 @@ export default {
             :disabled="tk == 619 && !userStore.activateAncado" 
             v-model="userStore.lodgingTaken[house.key]">
           {{' '}}
-          <a :href="'https://bdocodex.com/us/npc/'+house.key">
+          <a :href="'https://bdocodex.com/pt/npc/'+house.key">
             {{ gameStore.uloc.char[house.key] }}
           </a>
         </td>
@@ -68,8 +68,7 @@ export default {
       <tr>
         <td>
           <input type="number" :disabled="tk == 619 && !userStore.activateAncado" v-model.number="userStore.lodgingP2W[tk]" class="short">
-          P2W slots →
-          Total:
+          Vagas compradas → Total:
         </td>
         <td>
           {{ userStore.haveLodging.slots.perTown[tk] }}

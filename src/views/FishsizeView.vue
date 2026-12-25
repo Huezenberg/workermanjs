@@ -517,17 +517,17 @@ export default {
 
       <table>
         <tr>
-          <th>ik</th>
-          <th>BS</th>
-          <th>FVS</th>
-          <th>Avg</th>
-          <th>data</th>
+          <th>item</th>
+          <th>TB</th>
+          <th>TV</th>
+          <th>Méd.</th>
+          <th>dados</th>
         </tr>
         <template v-for="[ik, sizes] in menuEntries" :key="ik">
           <tr v-if="sizes.length > 100">
             <td>
               <template v-if="ik.startsWith('by')">
-                <abbr class="tooltip" :title="ik">group</abbr>
+                <abbr class="tooltip" :title="ik">agrupar</abbr>
               </template>
               <template v-else>
                 {{ ik }}
@@ -557,7 +557,7 @@ export default {
 
     <div id="content">
       
-      observed preprocessing:
+      preparo dos dados observados:
       <br/>
       <span class="preprocessing-control">
         <label>
@@ -567,7 +567,7 @@ export default {
             :disabled="selectedFish === 'ALL'"
             @change="mode_relative = $event.target.checked"
           >
-          unscale to Avg=
+          ajustar para Méd.=
         </label>
         <input type="number" v-model="relative_base" step="10" class="w5em">
       </span>
@@ -579,17 +579,13 @@ export default {
           :disabled="!relativeSizesActive"
           @change="mode_unsquare = $event.target.checked"
         >
-        unsquare (take square root)
+        desfazer o quadrado (raiz quadrada)
       </label>
       
 
       <details>
-        <summary>Dataset: 
-          size N = {{ stats.len }},
-          mean M = {{ formatFixed(stats.mean, 3) }}±{{ formatFixed(1.96 * stats.meanErr, 3) }},
-          min = {{ formatFixed(stats.min, 3) }},
-          max = {{ formatFixed(stats.max, 3) }}
-          (<a href="#" @click.prevent="downloadCurrentDataset">download</a>)
+        <summary>Dados: tamanho N = {{ stats.len }}, média M = {{ formatFixed(stats.mean, 3) }}±{{ formatFixed(1.96 * stats.meanErr, 3) }}, mín. = {{ formatFixed(stats.min, 3) }}, máx. = {{ formatFixed(stats.max, 3) }}
+          (<a href="#" @click.prevent="downloadCurrentDataset">baixar</a>)
         </summary>
 
         <table v-if="currentDataset.length <= 10000">
@@ -598,7 +594,7 @@ export default {
           </tr>
         </table>
         <p v-else>
-          your browser will not handle this
+          seu navegador não vai aguentar isto
         </p>
 
       </details>
@@ -609,42 +605,42 @@ export default {
             :class="{ pressed: modelTab === 'rolls' }"
             @click="modelTab = 'rolls'"
           >
-            multiple rolls
+            vários sorteios
           </button>
           <button
             :class="{ pressed: modelTab === 'sum' }"
             @click="modelTab = 'sum'"
           >
-            sum of distributions
+            soma de distribuições
           </button>
         </div>
 
         <div v-show="modelTab === 'rolls'">
           <div class="tabs roll-tabs">
-            <span>number of rolls </span>
+            <span>número de sorteios </span>
             <button
               :class="{ pressed: rollModelTab === 'variable' }"
               @click="rollModelTab = 'variable'"
             >
-              var sum
+              soma var.
             </button>
             <button
               :class="{ pressed: rollModelTab === 'variableMult' }"
               @click="rollModelTab = 'variableMult'"
             >
-              var mult
+              mult. var.
             </button>
             <button
               :class="{ pressed: rollModelTab === 'separateMultiplied' }"
               @click="rollModelTab = 'separateMultiplied'"
             >
-              sep mult
+              mult. sep.
             </button>
             <button
               :class="{ pressed: rollModelTab === 'fixed' }"
               @click="rollModelTab = 'fixed'"
             >
-              fixed
+              fixo
             </button>
           </div>
 

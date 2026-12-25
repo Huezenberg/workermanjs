@@ -240,14 +240,14 @@ export default {
   <main>
     <div class="limit">
       <div id="controls">
-        <p>data from <a href="https://github.com/Thell/bdo-housecraft">Thell/bdo-housecraft</a></p>
+        <p>dados de <a href="https://github.com/Thell/bdo-housecraft">Thell/bdo-housecraft</a></p>
 
         <div id="fluid">
           <div id="sliders">
             <table v-if="this.gameStore.ready">
-              <tr><th></th><th>wanted</th><th>found</th><th>cost</th><th>per CP</th></tr>
+              <tr><th></th><th>pedido</th><th>encontrado</th><th>custo</th><th>por CP</th></tr>
               <tr>
-                <th class="lodging">lodging </th>
+                <th class="lodging">alojamento </th>
                 <th><input 
                   type="range"
                   class="wlong"
@@ -260,7 +260,7 @@ export default {
                 <th>{{ bestLookup ? formatFixed(bestLookup.lodging / lodgingCost, 3) : '?' }}</th>
               </tr>
               <tr>
-                <th class="storage">storage</th>
+                <th class="storage">armazém</th>
                 <th><input 
                   type="range"
                   class="wlong"
@@ -274,9 +274,9 @@ export default {
               </tr>
               <tr>
                 <th colspan="3">
-                  town <select v-model="tk"><option v-for="tk in this.townsWithHouses" :value="tk">{{ gameStore.uloc.town[tk] }}</option></select>
+                  cidade <select v-model="tk"><option v-for="tk in this.townsWithHouses" :value="tk">{{ gameStore.uloc.town[tk] }}</option></select>
                 </th>
-                <th colspan="2">{{ bestLookup ? bestLookup.cost : '?' }} CP total</th>
+                <th colspan="2">{{ bestLookup ? bestLookup.cost : '?' }} CP no total</th>
               </tr>
             </table>
           </div>

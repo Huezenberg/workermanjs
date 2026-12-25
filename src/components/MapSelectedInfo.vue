@@ -136,7 +136,7 @@ export default {
     </div>
     <div id="clickedTownInfo" v-else-if="gameStore.configurableTownsSet.has(clickedNode.key)" class="vscrollable">
       <button @click="this.$emit('selectHouses', gameStore.tnk2tk(clickedNode.key))" :class="{ 'unresolved': gameStore.ready && userStore.townsInfra[gameStore.tnk2tk(clickedNode.key)].success == false }">
-        config
+        configurar
       </button>
     </div>
 
@@ -144,7 +144,7 @@ export default {
       <p>
         {{ gameStore.uloc.node[clickedNode.key] }}
         <template v-if="routingStore.routing.autotakenGrindNodes.has(clickedNode.key)">
-          <s>{{ clickedNode.thisCpCost }}CP</s> <abbr class="tooltip" title="used for grind node">ℹ</abbr>
+          <s>{{ clickedNode.thisCpCost }}CP</s> <abbr class="tooltip" title="usados no node de combate">ℹ</abbr>
         </template>
         <template v-else>
           {{ clickedNode.thisCpCost }}CP
@@ -152,7 +152,7 @@ export default {
       </p>
 
       <p class="fsxs" v-if="clickedNode.key in userStore.currentNodesJobs">
-        shared by active nodejobs:
+        divididos entre os trabalhos ativos:
         <p v-for="job in activeNodeJobs_sorted">
           {{ formatFixed(jobCashFlowPercent(job) * 100) }}% -
           <span 
@@ -167,18 +167,18 @@ export default {
             {{ userStore.userWorkshops[job.worker.job.hk].label }}
           </span>
           @
-          {{ formatFixed(job.profit.priceDaily, 2) }} M$/day
+          {{ formatFixed(job.profit.priceDaily, 2) }} M$/dia
         </p>
       </p>
 
       <input type="checkbox" @change="userStore.modifyGrindTakens($event, clickedNode.key)" :checked="userStore.grindTakenSet.has(clickedNode.key)">
-      grind node (invested for droprate)
+      node de combate (investido para a taxa de drop)
     </div>
 
     <div id="clickedPlantzoneInfo" v-if="gameStore.isPlantzone(clickedNode.key)">
       <template v-if="userStore.grindTakenSet.has(clickedNode.key)">
         <input type="checkbox" @change="userStore.modifyGrindTakens($event, clickedNode.key)" :checked="userStore.grindTakenSet.has(clickedNode.key)">
-        grind node (invested for droprate)
+        node de combate (investido para a taxa de drop)
       </template>
       
       <Plantzone

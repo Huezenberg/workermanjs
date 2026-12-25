@@ -100,53 +100,53 @@ export default {
         </abbr>
       </RouterLink>
       
-      [🍀{{ formatFixed(this.gameStore.plantzones[pzk].lucky ? this.gameStore.plantzones[pzk].luckyValue / this.gameStore.plantzones[pzk].unluckyValue : 1, 2) }}<abbr class="tooltip" title="how much more $ a lucky cycle brings vs unlucky">x</abbr>]
+      [🍀{{ formatFixed(this.gameStore.plantzones[pzk].lucky ? this.gameStore.plantzones[pzk].luckyValue / this.gameStore.plantzones[pzk].unluckyValue : 1, 2) }}<abbr class="tooltip" title="quanto $ a mais um ciclo com sorte rende em relação a um sem sorte">x</abbr>]
     </span>
   </div>
 
   <div>
-    workload:
+    carga de trabalho:
     <template v-if="gameStore.ready && gameStore.plantzones[pzk].regiongroup && userStore.allowFloating && userStore.useFloatingResources[gameStore.plantzones[pzk].regiongroup]">
       ~{{ formatFixed(userStore.medianWorkloads[pzk], 2) }}
-      <button @click="$emit('showResourceDialog', pzk)">review</button><!--📝-->
+      <button @click="$emit('showResourceDialog', pzk)">ver</button><!--📝-->
     </template>
     <template v-else>
       {{ formatFixed(gameStore.plantzones[pzk].activeWorkload, 2) }}
-      ← <input type="number" v-model.number="userStore.regionResources[gameStore.plantzones[pzk].regiongroup]" min="0" max="100" step="0.1" class="w42em" />% resource
+      ← <input type="number" v-model.number="userStore.regionResources[gameStore.plantzones[pzk].regiongroup]" min="0" max="100" step="0.1" class="w42em" />% de recurso
     </template>
   </div>
 
   <div id="plantzoneWorkerInfo">
     <template v-if="userStore.workedPlantzones.has(pzk.toString())">
-      worker: 
+      trabalhador: 
       {{ this.routingStore.pzJobs[pzk].worker.label }}
       @
-      {{ formatFixed(this.routingStore.pzJobs[pzk].profit.priceDaily, 3) }} M$/day
+      {{ formatFixed(this.routingStore.pzJobs[pzk].profit.priceDaily, 3) }} M$/dia
       <template v-if="userStore.workedPlantzones.has(pzk.toString())">
         <button @click="$emit('editWorker', this.routingStore.pzJobs[pzk].worker)">
-          edit
+          editar
         </button>
         <button @click="this.routingStore.pzJobs[pzk].worker.job = null">
-          stop
+          parar
         </button>
       </template>
 
       <br/>
-      connection cost: 
+      custo da ligação: 
       {{ formatFixed(this.routingStore.pzjobsSharedConnectionCP[pzk].value, 3) }} CP 
-      <abbr class="tooltip" :title="'full cost of this node + Σ of connection nodes costs shared proportionally between all active jobs using them\n'+this.routingStore.pzjobsSharedConnectionCP[pzk].tooltip">ℹ</abbr>
+      <abbr class="tooltip" :title="'custo total deste node\n+ Σ dos custos dos nodes de ligação divididos na proporção entre os trabalhos ativos que os usam\n'+this.routingStore.pzjobsSharedConnectionCP[pzk].tooltip">ℹ</abbr>
       <br/>
-      lodgage cost: 
+      custo das casas: 
       {{ formatFixed(userStore.workerSharedLodgageCP(this.routingStore.pzJobs[pzk].worker).value, 3) }} CP 
       <abbr class="tooltip" :title="userStore.workerSharedLodgageCP(this.routingStore.pzJobs[pzk].worker).tooltip">ℹ</abbr>
       <br/>
-      efficiency: {{ formatFixed(userStore.workerIncomePerCp(this.routingStore.pzJobs[pzk].worker), 3) }} M$/day/CP
-      <abbr class="tooltip" title="income / (connectionCost + lodgageCost)">ℹ</abbr>
+      eficiência: {{ formatFixed(userStore.workerIncomePerCp(this.routingStore.pzJobs[pzk].worker), 3) }} M$/dia/CP
+      <abbr class="tooltip" title="ganho / (custoDaLigação + custoDasCasas)">ℹ</abbr>
 
     </template>
 
     <template v-else>
-      worker: none
+      trabalhador: nenhum
     </template>
   </div>
 
@@ -157,12 +157,12 @@ export default {
 
     <div class="spaced-columns">
       <div>
-        <h4>Nearest towns with idle workers: <template v-if="freeWorkers.length == 0">None</template></h4>
+        <h4>Cidades mais próximas com trabalhadores parados: <template v-if="freeWorkers.length == 0">Nenhuma</template></h4>
       </div>
-      <div style="margin-right: 6px;">stash at:
+      <div style="margin-right: 6px;">guardar em:
         <select v-model="selectedRedirect">
-          <option value="-1">worker hometown</option>
-          <option value="0">cheapest storage 🧊</option>
+          <option value="-1">cidade do trabalhador</option>
+          <option value="0">armazém mais barato 🧊</option>
           <option v-for="tnk in gameStore.townsWithRedirectableStorage" :value="tnk">
             {{ gameStore.uloc.node[tnk] }}
           </option>
@@ -174,13 +174,13 @@ export default {
       <table class="stickyhead">
         <thead>
           <tr>
-            <th>town</th>
-            <th>walk</th>
-            <th>worker <abbr class="tooltip" title="same town&stat workers are hidden in this view">ℹ</abbr></th>
-            <th>+M$/day</th>
-            <th>+CP <abbr class="tooltip" title="node connection + town housing = total">ℹ</abbr></th>
-            <th>M$/day/CP</th>
-            <th>action</th>
+            <th>cidade</th>
+            <th>distância</th>
+            <th>trabalhador <abbr class="tooltip" title="trabalhadores da mesma cidade e com os mesmos atributos ficam escondidos aqui">ℹ</abbr></th>
+            <th>+M$/dia</th>
+            <th>+CP <abbr class="tooltip" title="ligação do node + casas da cidade = total">ℹ</abbr></th>
+            <th>M$/dia/CP</th>
+            <th>ação</th>
           </tr>
         </thead>
         <tbody>
@@ -208,11 +208,11 @@ export default {
               {{ formatFixed(e.dailyPerCp, 3) }}
             </td>
             <td>
-              <button v-if="userStore.workedPlantzones.has(pzk.toString())" title="plantzone already occupied" disabled="true">assign</button>
-              <button v-else-if="isNaN(e.townCp)" title="Can't resolve housing" disabled="true">assign</button>
-              <button v-else-if="gameStore.tnk2tk(e.w.tnk) && gameStore.tnk2tk(e.w.tnk) == 619 && !userStore.activateAncado" title="Ancado needs to be explicitly activated (see town config) to house workers" disabled="true">assign</button>
+              <button v-if="userStore.workedPlantzones.has(pzk.toString())" title="este node já está ocupado" disabled="true">enviar</button>
+              <button v-else-if="isNaN(e.townCp)" title="Não encontrei casas suficientes" disabled="true">enviar</button>
+              <button v-else-if="gameStore.tnk2tk(e.w.tnk) && gameStore.tnk2tk(e.w.tnk) == 619 && !userStore.activateAncado" title="Ancado precisa ser ativado (veja a configuração da cidade) para alojar trabalhadores" disabled="true">enviar</button>
               <button v-else @click="userStore.assignWorker(e.w, {kind: 'plantzone', pzk: e.pz.key, storage: e.storageTnk})">
-                assign
+                enviar
               </button>
             </td>
           </tr>

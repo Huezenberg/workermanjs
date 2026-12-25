@@ -213,7 +213,7 @@ export default {
             if (aoc != 1) {
               makeCost.val /= aoc
               makeCost.desc += `----------------------\n`
-              makeCost.desc += `divided by ${aoc}\n`
+              makeCost.desc += `dividido por ${aoc}\n`
             }
 
             //const workshopCostPerCrate = workshopCostDaily * perf.workers / perf.completionsPerDay
@@ -230,10 +230,10 @@ export default {
               ? routeCp * perf.completionsPerDay / this.townStat[origin].completionsPerDayDoubleEnded
               : routeCp * perf.completionsPerDay * tradeInfo.crateWeight / transportLtPerDay
             const routeCpDesc = this.userStore.tradeRouteAlwaysOn[origin]
-              ? `${routeCp}CP * ${formatFixed(perf.completionsPerDay)} / ${formatFixed(this.townStat[origin].completionsPerDayDoubleEnded)} crates`
-              : `${routeCp}CP * ${formatFixed(perf.completionsPerDay * tradeInfo.crateWeight / transportLtPerDay * 100, 3)}% utilization`
+              ? `${routeCp}CP * ${formatFixed(perf.completionsPerDay)} / ${formatFixed(this.townStat[origin].completionsPerDayDoubleEnded)} caixas`
+              : `${routeCp}CP * ${formatFixed(perf.completionsPerDay * tradeInfo.crateWeight / transportLtPerDay * 100, 3)}% de uso`
             tradeInfo.cp = this.userStore.tradeInfraCp[origin] / this.townStat[origin].workers * perf.workers + tradeInfo.routeCp
-            tradeInfo.cpDesc = `${this.userStore.tradeInfraCp[origin]}CP / ${this.townStat[origin].workers} x ${perf.workers} workers + ${routeCpDesc}`
+            tradeInfo.cpDesc = `${this.userStore.tradeInfraCp[origin]}CP / ${this.townStat[origin].workers} x ${perf.workers} trabalhadores + ${routeCpDesc}`
             tradeInfo.eff = tradeInfo.dailyProfit / tradeInfo.cp
 
             const prevRow = ret.towns[origin][ret.towns[origin].length - 1]
@@ -286,7 +286,7 @@ export default {
     recipeCost(rcp, thriftyPercent) {
       //console.log('recipeCost', rcp, thriftyPercent)
       if (!(rcp in this.gameStore.craftInputs)) {
-        const desc = `recipe ${rcp} can't be priced`
+        const desc = `sem preço para a receita ${rcp}`
         console.log(desc)
         return {
           val: NaN,
@@ -437,41 +437,41 @@ export default {
   <div class="container">
     <div class="left">
 
-      <h3 style="display: inline">Active recipes</h3>
+      <h3 style="display: inline">Receitas ativas</h3>
       
       <table>
         <thead>
           <tr>
-            <th>out</th>
-            <th>sell $</th>
+            <th>sai</th>
+            <th>venda $</th>
             <th>
-              <abbr class="tooltip" title="workers">
+              <abbr class="tooltip" title="trabalhadores">
                 w
               </abbr>
             </th>
             <th>
-              <abbr class="tooltip" title="crates/day">
+              <abbr class="tooltip" title="caixas/dia">
                 c/d
               </abbr>
             </th>
             <th>
-              <abbr class="tooltip" title="thrifty %">
+              <abbr class="tooltip" title="% de Econômico">
                 🧪
               </abbr>
             </th>
-            <th>make $</th>
-            <th>wagon $</th>
-            <th>profit $</th>
+            <th>produção $</th>
+            <th>carroça $</th>
+            <th>lucro $</th>
             <th>
-              ROI
-              <abbr class="tooltip" title="profit / (make + wagon)">ℹ</abbr>
+              retorno
+              <abbr class="tooltip" title="lucro / (produção + carroça)">ℹ</abbr>
             </th>
-            <th>M$/day</th>
+            <th>M$/dia</th>
             <th>
               CP
-              <abbr class="tooltip" title="infra + connection">ℹ</abbr>
+              <abbr class="tooltip" title="estrutura + ligação">ℹ</abbr>
             </th>
-            <th>M$/day/CP</th>
+            <th>M$/dia/CP</th>
           </tr>
         </thead>
         <tbody>
@@ -481,10 +481,7 @@ export default {
                 {{ gameStore.uloc.node[origin] }}
               </td>
               <td colspan="4" class="tac">
-                <abbr class="tooltip" title="total town infrastructure 
-(workshops, storage, house connections)
-ON TOP of the houses autoassigned 
-on Home page (lodging is autoassigned)">infra</abbr>{{  }}
+                <abbr class="tooltip" title="estrutura total da cidade (oficinas, armazém, casas de ligação) ALÉM das casas escolhidas automaticamente no Início (o alojamento é automático)">estrutura</abbr>{{  }}
                 <input type="number" class="w33em" v-model.number="userStore.tradeInfraCp[origin]">
                 CP
               </td>
@@ -498,7 +495,7 @@ on Home page (lodging is autoassigned)">infra</abbr>{{  }}
                 </select>
                 
                 <template v-if="townStat[origin].reverseConnection == false">
-                  cost
+                  custo
                   <input 
                     v-model.number="userStore.tradeRouteCp[origin]"
                     type="number" 
@@ -506,9 +503,9 @@ on Home page (lodging is autoassigned)">infra</abbr>{{  }}
                   CP
                   
                   <span class="spacer"></span>
-                  <input type="checkbox" v-model="userStore.tradeRouteAlwaysOn[origin]"> always on
+                  <input type="checkbox" v-model="userStore.tradeRouteAlwaysOn[origin]"> sempre ligado
                 </template>
-                <template v-else>(reusing)</template>
+                <template v-else>(reaproveitado)</template>
               </td>
             </tr>
 
@@ -566,34 +563,34 @@ on Home page (lodging is autoassigned)">infra</abbr>{{  }}
       </table>
 
       <div class="slider-container">
-        Trading&nbsp;
+        Comércio&nbsp;
         <input type="range" v-model.number="userStore.tradingLevel" min="1" max="140" step="1" >
-        &nbsp;{{ tradingLevelString }} → {{ formatFixed(userStore.bargainBonus * 100, 1) }}% bargain
+        &nbsp;{{ tradingLevelString }} → {{ formatFixed(userStore.bargainBonus * 100, 1) }}% de barganha
       </div>
       <div style="float: right;">
-        <button @click="copyToWorkshops()" title="industry, M$/day, CP">copy to workshops</button>
+        <button @click="copyToWorkshops()" title="tipo, M$/dia, CP">copiar para as oficinas</button>
       </div>
       <br/>
       Total:
-      {{ formatFixed(table.total.silver/1000000, 1) }} M$/day,
+      {{ formatFixed(table.total.silver/1000000, 1) }} M$/dia,
       {{ formatFixed(table.total.CP, 2) }} CP,
-      {{ formatFixed(table.total.eff, 3) }} M$/day/CP
+      {{ formatFixed(table.total.eff, 3) }} M$/dia/CP
 
 
 
       <details>
-        <summary>Wagons</summary>
-        Order issuing hours: <input type="number" class="w3em" v-model.number="pcHours">
+        <summary>Carroças</summary>
+        Horas em que você envia pedidos: <input type="number" class="w3em" v-model.number="pcHours">
         <br/>
         <!--At over 100% capacity, cost of transporting 214kLT:-->
         <table>
           <thead>
             <tr>
-              <th>route</th>
-              <th>duration</th>
-              <th>needed</th>
-              <th>capacity</th>
-              <th>utilization</th>
+              <th>rota</th>
+              <th>duração</th>
+              <th>necessárias</th>
+              <th>capacidade</th>
+              <th>uso</th>
             </tr>
           </thead>
           <tbody>
@@ -619,14 +616,14 @@ on Home page (lodging is autoassigned)">infra</abbr>{{  }}
     </div>
 
     <div class="right">
-      <h3>Input prices</h3>
+      <h3>Preços dos materiais</h3>
       <table>
         <thead>
           <tr>
             <th>item</th>
-            <th>custom</th>
-            <th>buy</th>
-            <th>eff</th>
+            <th>personalizado</th>
+            <th>comprar</th>
+            <th>efet.</th>
           </tr>
         </thead>
         <tbody>

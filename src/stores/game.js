@@ -352,25 +352,25 @@ export const useGameStore = defineStore({
       this.vendorPrices = await (await fetch(`data/manual/vendor_prices.json`)).json()      
 
       this.industries = {
-        "unk": "unknown",
-        "jewelry": "jewelry",
-        "mass": "mass production",
-        "weap": "weapon",
-        "tool": "tool",
-        "furn": "furniture",
-        "costume": "costume",
-        "refine": "refine",
-        "siege": "siege",
-        "mount": "mount",
-        "exclus": "exclusive",
-        "pack": "pack",
-        "make": "make",
-        "pack_produce": "pack_produce",
-        "pack_herb": "pack_herb",
-        "pack_mushr": "pack_mushr",
-        "pack_fish": "pack_fish",
-        "pack_timber": "pack_timber",
-        "pack_ore": "pack_ore",
+        "unk": "desconhecido",
+        "jewelry": "joalheria",
+        "mass": "produção em massa",
+        "weap": "arma",
+        "tool": "ferramenta",
+        "furn": "móveis",
+        "costume": "traje",
+        "refine": "refino",
+        "siege": "cerco",
+        "mount": "montaria",
+        "exclus": "exclusivo",
+        "pack": "embalar",
+        "make": "fabricar",
+        "pack_produce": "embalar_agrícolas",
+        "pack_herb": "embalar_ervas",
+        "pack_mushr": "embalar_cogumelos",
+        "pack_fish": "embalar_peixe",
+        "pack_timber": "embalar_madeira",
+        "pack_ore": "embalar_minério",
       }
 
       // for resources view, calculated from pzStatic
@@ -1073,7 +1073,7 @@ export const useGameStore = defineStore({
     plantzoneName(pzk) {
       if (this.ready && pzk in this.plantzoneStatic) {
         const nodeKey = this.plantzoneStatic[pzk].node.key
-        return this.parentNodeName(pzk) + ' ' + this.nodeName(nodeKey)
+        return this.parentNodeName(pzk) + ' - ' + this.nodeName(nodeKey)
       }
       else
         return ""

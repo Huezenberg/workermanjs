@@ -140,9 +140,9 @@ export default {
       v-model="searchQuery" 
       @input="onInput"
       ref="searchInput"
-      placeholder="Search..."
+      placeholder="Buscar..."
     />
-    <button @click="selectItem(emptySet)">reset</button>
+    <button @click="selectItem(emptySet)">limpar</button>
     <ul v-if="searchResults">
       <li v-for="(data, str) in searchResults" 
           @click="selectItem(data.hlSet)">

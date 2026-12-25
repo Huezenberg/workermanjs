@@ -142,7 +142,7 @@ export default {
   <template v-if="w">
     <div class="spaced-columns">
       <div>
-        Send {{ w.label }} 
+        Enviar {{ w.label }} 
         
         (
           <template v-if="userStore.displayWorkerStatsForPz">
@@ -155,13 +155,11 @@ export default {
             {{ formatFixed(w.mspdSheet, 2) }}🦶
             {{ formatFixed(w.luckSheet, 2) }}🍀
           </template>
-        )
-        where?<br/>
-        {{ workerNearestCpPlantzonesProfit.length }} top untaken nodes 
-        near {{ gameStore.uloc.node[w.tnk] }}:
+        ) para onde?<br/>
+        {{ workerNearestCpPlantzonesProfit.length }} melhores nodes livres perto de {{ gameStore.uloc.node[w.tnk] }}:
       </div>
       <div>
-        stash:
+        guardar em:
         <select v-model="selectedRedirect">
           <option v-for="tnk in gameStore.townsWithRedirectableStorageSet" :value="tnk">
             {{ gameStore.uloc.node[tnk] }}
@@ -173,13 +171,13 @@ export default {
     <table>
       <tr>
         <th>node</th>
-        <th>workload</th>
-        <th>walk</th>
-        <th>+M$/day</th>
+        <th>carga de trabalho</th>
+        <th>distância</th>
+        <th>+M$/dia</th>
         <th>+CP</th>
-        <th>M$/day/CP</th>
-        <th v-if="0">+efficiency</th>
-        <th>action</th>
+        <th>M$/dia/CP</th>
+        <th v-if="0">+eficiência</th>
+        <th>ação</th>
       </tr>
 
       <tr v-for="job in workerNearestCpPlantzonesProfit">
@@ -219,15 +217,16 @@ export default {
           {{ formatFixed(job.effDelta, 3, true) }}
         </td>
         <td>
-          <button @click="assignWorkerPz(w, job.pz.key)">assign</button>
+          <button @click="assignWorkerPz(w, job.pz.key)">enviar</button>
         </td>
       </tr>
 
-      <tr><td colspan="7" class="center">Special jobs (not node based)</td></tr>
+      <tr><td colspan="7" class="center">Trabalhos especiais (fora dos nodes)</td></tr>
 
       <tr v-if="userStore.farmingEnable && userStore.workersFarmingCount < 10">
         <td>
-          🌻 Farm <abbr title="see Settings page: singleWorkerProfit = (fullWorkersProfit - noWorkersProfit) / 10" class="tooltip">ℹ</abbr>
+          🌻 Cultivar <abbr title="veja a página Configurações:
+lucroDeUmTrabalhador = (lucroComTodos - lucroSemNenhum) / 10" class="tooltip">ℹ</abbr>
         </td>
         <td class="tac">x</td>
         <td class="tac">x</td>
@@ -246,7 +245,7 @@ export default {
           {{ formatFixed(thisFarmSelectionEntry.effDelta, 3, true) }}
         </td>
         <td>
-          <button @click="assignWorkerFm(w)">assign</button>
+          <button @click="assignWorkerFm(w)">enviar</button>
         </td>
       </tr>
 
@@ -266,10 +265,9 @@ export default {
           {{ formatFixed(e.profit.priceDaily, 2) }}
         </td>
         <td class="tac">
-          <abbr class="tooltip" :title="'connection cost:\n'+Array.from(e.path, nk => `${routingStore.routing.autotakenNodes.has(nk) ? 0 : gameStore.nodes[nk].CP} ${gameStore.uloc.node[nk]}`).join('\n')">
+          <abbr class="tooltip" :title="'custo da ligação:\n'+Array.from(e.path, nk => `${routingStore.routing.autotakenNodes.has(nk) ? 0 : gameStore.nodes[nk].CP} ${gameStore.uloc.node[nk]}`).join('\n')">
             {{ e.mapCp }}
-          </abbr>+<abbr class="tooltip" title="cost of operating the workshop
-(see Settings > 🏭Workshops)">
+          </abbr>+<abbr class="tooltip" title="custo para usar a oficina (veja Configurações > 🏭Oficinas)">
             {{ formatFixed(e.houseCp, 2, false, true) }}
           </abbr>+<abbr :title="e.infraTooltip" class="tooltip">
             {{ e.townCp }}
@@ -282,16 +280,16 @@ export default {
           {{ formatFixed(e.effDelta, 3, true) }}
         </td>
         <td>
-          <button @click="assignWorkerWorkshop(w, e.hk)">assign</button>
+          <button @click="assignWorkerWorkshop(w, e.hk)">enviar</button>
         </td>
       </tr>
 
       <tr>
         <td>
-          ✍️ Custom job
-          <abbr title="enter daily profit and CP cost for this specific job PER ONE WORKER" class="tooltip">ℹ</abbr>
+          ✍️ Trabalho personalizado
+          <abbr title="digite o lucro por dia e o custo em CP deste trabalho, POR TRABALHADOR" class="tooltip">ℹ</abbr>
           <div style="float: right;">
-            &nbsp;label: <input v-model="customLabel" class="workshop-label-input"/>
+            &nbsp;nome: <input v-model="customLabel" class="workshop-label-input"/>
           </div>
         </td>
         <td class="tac">x</td>
@@ -311,7 +309,7 @@ export default {
           {{ formatFixed(userStore.jobEfficiencyDelta(customProfit, customCP+addBedHereInfo.cost), 3, true) }}
         </td>
         <td>
-          <button @click="assignWorkerCustom(w)">assign</button>
+          <button @click="assignWorkerCustom(w)">enviar</button>
         </td>
       </tr>
 

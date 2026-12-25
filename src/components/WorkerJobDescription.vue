@@ -54,7 +54,7 @@ export default {
 
 <template>
   <template v-if="gameStore.jobIsIdle(w.job)">
-    idle
+    parado
   </template>
   <template v-else-if="gameStore.jobIsPz(w.job)">
     {{ pz_text(w) }}
@@ -80,6 +80,6 @@ export default {
     
   </template>
   <template v-else>
-    UNKNOWN_JOBTYPE
+    TRABALHO_DESCONHECIDO
   </template>
 </template>

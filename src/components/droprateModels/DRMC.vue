@@ -372,21 +372,21 @@ export default {
             },
           },
           {
-            name: 'model Σ',
+            name: 'modelo Σ',
             type: 'line',
             datasetIndex: 1,
             encode: { x: 0, y: 1 },
             showSymbol: false,
           },
           {
-            name: 'model U',
+            name: 'modelo U',
             type: 'line',
             datasetIndex: 3,
             encode: { x: 0, y: 1 },
             showSymbol: false,
           },
           {
-            name: 'model L',
+            name: 'modelo L',
             type: 'line',
             datasetIndex: 2,
             encode: { x: 0, y: 1 },
@@ -546,7 +546,7 @@ export default {
               data: [
                 (this.isGiant) ? [
                   {
-                    name: 'low λ, high M',
+                    name: 'λ baixo, M alto',
                     label: { position: 'insideMiddleTop' },
                     coord: [
                       this.sweepRange.u_hi - this.sweepRange.u_init,
@@ -569,7 +569,7 @@ export default {
                   }
                 ]: [
                   {
-                    name: 'low λ, high M',
+                    name: 'λ baixo, M alto',
                     label: { position: 'insideMiddleTop' },
                     coord: [
                       this.sweepRange.u_hi - this.sweepRange.u_init,
@@ -593,7 +593,7 @@ export default {
                 ],
                 [
                   {
-                    name: 'high λ, low M',
+                    name: 'λ alto, M baixo',
                     label: { position: 'insideMiddleBottom' },
                     coord: [
                       this.sweepRange.u_lo - this.sweepRange.u_init, 
@@ -630,21 +630,18 @@ export default {
 </script>
 
 <template>
-  <span class="title">Model C</span>
-  <span>: some points were taken from a distribution L,
-    and the rest from distribution U,<br/>
-  so (1 - λ) npᵁ + λ (npᵁ + npᴸ) = M, where 
-  λ ∈ {{ formatFixed(stats.lucky.shareLo*100, 2) }}…{{ formatFixed(stats.lucky.shareHi*100, 2) }}% and 
-  M ∈ {{ formatFixed(stats.mean - 1.96 * stats.meanErr, 2) }}…{{ formatFixed(stats.mean + 1.96 * stats.meanErr, 2) }}</span><br/>
+  <span class="title">Modelo C</span>
+  <span>: alguns pontos vêm de uma distribuição L, e o resto, de uma distribuição U,<br/>
+  então (1 - λ) npᵁ + λ (npᵁ + npᴸ) = M, em que λ ∈ {{ formatFixed(stats.lucky.shareLo*100, 2) }}…{{ formatFixed(stats.lucky.shareHi*100, 2) }}% e M ∈ {{ formatFixed(stats.mean - 1.96 * stats.meanErr, 2) }}…{{ formatFixed(stats.mean + 1.96 * stats.meanErr, 2) }}</span><br/>
   
-  <p><input type="checkbox" v-model="isGiant"> with giant bonus on Unlucky</p>
-  <p><input type="checkbox" v-model="isGiant_lucky"> with giant bonus on Lucky</p>
+  <p><input type="checkbox" v-model="isGiant"> com bônus de gigante em Sem sorte</p>
+  <p><input type="checkbox" v-model="isGiant_lucky"> com bônus de gigante em Com sorte</p>
 
   <div style="float:left;">
     <div style="width:570px;height:270px;">
       <v-chart :option="makeChartCGrid" v-if="modelCSweep?.result?.npU && bestPval"/>
       <div v-else class="inner">
-        npᵁ=0 or no bestPval
+        npᵁ=0 ou sem melhor p-val
       </div>
     </div>
     
@@ -653,7 +650,7 @@ export default {
         <table>
           <tr><th></th><th>npᵁ</th><th>npᴸ</th><th>n</th><th>MSE</th><th>p-val</th></tr>
           <tr :class="{ strike: stats.dBad }" v-if="modelCSweep.result">
-            <td>Best fit:</td>
+            <td>Melhor ajuste:</td>
             <td>{{ formatFixed(modelCSweep.result.npU, 2) }}</td>
             <td>{{ formatFixed(modelCSweep.result.npL, 2) }}</td>
             <td>{{ modelCSweep.result.n }}</td>
@@ -688,9 +685,9 @@ export default {
   <div style="clear:both;"></div>
 
   <br/>
-  <p class="fsxs">MSE: <i>Σ (observed - model)²</i>, discard nothing ← this is used for fitting</p>
-  <p class="fsxs">χ²: discard bins where model &lt; 3, then <i>Σ (observed - model)² / model</i></p>
-  <p class="fsxs">p-val: <i>1 - chisquare.cdf(χ², bins - 1 - dof)</i> ← on small datasets this depends too much on previous step discards</p>
+  <p class="fsxs">MSE: <i>Σ (observado - modelo)²</i>, sem descartar nada ← usado no ajuste</p>
+  <p class="fsxs">χ²: descarta os grupos com modelo &lt; 3, depois <i>Σ (observado - modelo)² / modelo</i></p>
+  <p class="fsxs">p-val: <i>1 - chisquare.cdf(χ², bins - 1 - dof)</i> ← com poucos dados, isto depende demais do descarte anterior</p>
 </template>
 
 <style scoped>

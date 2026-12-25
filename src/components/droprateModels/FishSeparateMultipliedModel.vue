@@ -193,7 +193,7 @@ export default {
             : Math.max(this.avg_size * 4, this.achievableRange.max),
         },
         yAxis: {
-          name: '% of total',
+          name: '% do total',
           nameGap: 11,
           axisLine: { onZero: false },
           axisLabel: { formatter: value => formatFixed(value, 2) + '%' },
@@ -247,21 +247,21 @@ export default {
 
 <template>
   <div class="controls">
-    <span>r1 ~ Uniform(</span>
+    <span>r1 ~ Uniforme(</span>
     <input v-model.number="min1" type="number" min="0" step="0.01" aria-label="r1 minimum">
     <span>,</span>
     <input v-model.number="max1" type="number" min="0" step="0.01" aria-label="r1 maximum">
     <span>)</span>
   </div>
   <div class="controls">
-    <span>r2 ~ Uniform(</span>
+    <span>r2 ~ Uniforme(</span>
     <input v-model.number="min2" type="number" min="0" step="0.01" aria-label="r2 minimum">
     <span>,</span>
     <input v-model.number="max2" type="number" min="0" step="0.01" aria-label="r2 maximum">
     <span>)</span>
   </div>
   <div class="controls">
-    <span>r3 ~ Uniform(</span>
+    <span>r3 ~ Uniforme(</span>
     <input v-model.number="min3" type="number" min="0" step="0.01" aria-label="r3 minimum">
     <span>,</span>
     <input v-model.number="max3" type="number" min="0" step="0.01" aria-label="r3 maximum">
@@ -269,13 +269,11 @@ export default {
   </div>
 
   <div class="summary">
-    mean M = {{ formatFixed(theoreticalMean, 3) }},
-    achievable range: min = {{ formatFixed(achievableRange.min, 3) }},
-    max = {{ formatFixed(achievableRange.max, 3) }}
+    média M = {{ formatFixed(theoreticalMean, 3) }}, intervalo possível: mín. = {{ formatFixed(achievableRange.min, 3) }}, máx. = {{ formatFixed(achievableRange.max, 3) }}
     <span
       v-if="stats.len > 0"
       role="img"
-      :aria-label="coversObservedRange ? 'covers observed range' : 'does not cover observed range'"
+      :aria-label="coversObservedRange ? 'cobre o intervalo observado' : 'não cobre o intervalo observado'"
     >{{ coversObservedRange ? '✓' : '✗' }}</span>
   </div>
 
